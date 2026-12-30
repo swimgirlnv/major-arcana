@@ -170,3 +170,12 @@
 .reading .chakra-card__body:empty {
   display: none;
 }
+
+.save-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  text-align: center;
+}

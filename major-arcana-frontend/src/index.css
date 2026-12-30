@@ -66,6 +66,21 @@ h3 {
   box-shadow: 2px 2px 0 var(--bark);
 }
 
+.groovy-button:disabled {
+  opacity: 0.75;
+}
+
+.text-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--orange);
+}
+
 /* The colored band at the top of a page, with wave stripes along its bottom */
 .page {
   flex: 1;

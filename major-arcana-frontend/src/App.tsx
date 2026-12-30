@@ -6,6 +6,7 @@ import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
+import JournalEntry from './routes/Journal/JournalEntry';
 import About from './routes/About/About';
 
 // Love Imports
@@ -52,6 +53,7 @@ function App() {
             <Route path="/love" element={<Love />} />
             <Route path="/daily" element={<Daily />} />
             <Route path="/journal" element={<Journal />} />
+            <Route path="/journal/:id" element={<JournalEntry />} />
             <Route path="/about" element={<About />} />
             <Route path="/HTF" element={<HTF />} />
             <Route path="/linearDay" element={<LinearDay />} />

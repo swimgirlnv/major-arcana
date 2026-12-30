@@ -1,11 +1,72 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { QueryDocumentSnapshot } from 'firebase/firestore/lite';
+import { formatDate, JournalEntry, listEntries } from '../../journal';
+import DrawnCardImage from './DrawnCardImage';
+import './Journal.css';
+
 function Journal() {
+  const [entries, setEntries] = useState<JournalEntry[]>([]);
+  const [next, setNext] = useState<QueryDocumentSnapshot>();
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
+
+  const load = async (last?: QueryDocumentSnapshot) => {
+    setStatus('loading');
+    try {
+      const page = await listEntries(last);
+      setEntries((current) => (last ? [...current, ...page.entries] : page.entries));
+      setNext(page.next);
+      setStatus('ready');
+    } catch (error) {
+      console.error(error);
+      setStatus('failed');
+    }
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
   return (
     <div className="page">
       <div className="page-hero journal">
         <h1>Your Tarot Journal</h1>
+        <p>Look back at the readings you've saved, and write down what they meant to you.</p>
       </div>
       <div className="page-body">
-        <h2 className="section-title">Feature coming soon!</h2>
+        {status === 'ready' && entries.length === 0 && (
+          <div className="journal-message">
+            <h2 className="section-title">No saved readings yet</h2>
+            <p>Get a reading, then choose "Save to journal" underneath it.</p>
+            <Link className="groovy-button" to="/daily">Try a daily spread</Link>
+          </div>
+        )}
+        <div className="journal-grid">
+          {entries.map((entry) => (
+            <Link key={entry.id} className="tile journal-tile" to={`/journal/${entry.id}`}>
+              <div className="tile-art">
+                {entry.cards.map((card) => <DrawnCardImage key={card.id} card={card} />)}
+              </div>
+              <div className="tile-text">
+                <h2>{entry.title}</h2>
+                <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
+                <p className="journal-preview">{entry.notes || entry.reading}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="journal-message" aria-live="polite">
+          {status === 'loading' && <p>Opening your journal...</p>}
+          {status === 'failed' && (
+            <>
+              <p>Your journal didn't load. Please try again.</p>
+              <button type="button" className="groovy-button" onClick={() => load(next)}>Try again</button>
+            </>
+          )}
+          {status === 'ready' && next && (
+            <button type="button" className="groovy-button" onClick={() => load(next)}>Show older readings</button>
+          )}
+        </div>
       </div>
     </div>
   );

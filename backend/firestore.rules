@@ -2,6 +2,39 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // The journal. Each person can reach only their own saved readings, and
+    // after saving one can change only its notes.
+    match /users/{uid}/readings/{readingId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validNotes() {
+        return request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 10000;
+      }
+
+      allow read, delete: if isOwner();
+      allow create: if isOwner()
+        && validNotes()
+        && request.resource.data.keys().hasOnly(
+          ['spread', 'title', 'positions', 'cards', 'reading', 'notes', 'createdAt'])
+        && request.resource.data.spread is string
+        && request.resource.data.spread.size() <= 100
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.positions is list
+        && request.resource.data.positions.size() <= 22
+        && request.resource.data.cards is list
+        && request.resource.data.cards.size() == request.resource.data.positions.size()
+        && request.resource.data.reading is string
+        && request.resource.data.reading.size() <= 20000
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner()
+        && validNotes()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
+    }
+
+    // Everything else, such as readingCounts, is for the backend only.
     match /{document=**} {
       allow read, write: if false;
     }
