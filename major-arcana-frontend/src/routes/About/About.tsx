@@ -1,17 +1,21 @@
 import './About.css';
+import logo from '../../assets/logo.webp';
 
 
 function About(){
 
 return (
-    <div className="AboutPage">
-      <img className="logo-img2" alt="logo" src="https://i.imgur.com/9fTXRNl.png"/>
-      <section className="section">
+    <div className="page">
+      <div className="about-hero">
+        <img alt="Major Arcana" src={logo} />
+      </div>
+      <div className="page-body">
+      <section className="prose">
         <h2>Who We Are</h2>
         <p>MajorArcana was founded in 2022 by Brown University CS/Literary Arts Concentrator Becca Waterson with a mission to provide quality tarot readings to people around the world.</p>
         <p>Through the power of AI, we hope to make readings quick, easy, accessible, and fun for users of all levels.</p>
       </section>
-      <section className="section">
+      <section className="prose">
         <h2>Why Tarot</h2>
         <p>
         June 2022, fresh out of CSCI 32 "Introduction to Software Engineering", I wanted to build off of my final project 
@@ -32,6 +36,7 @@ return (
         culmination of my computer science skills gained at Brown.
         </p>
       </section>
+      </div>
     </div>
 )
 }

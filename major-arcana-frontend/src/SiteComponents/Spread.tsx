@@ -7,6 +7,7 @@ import { ArrowBackIcon } from '@chakra-ui/icons';
 import { functions } from '../../firebase';
 import { drawCards } from '../cards';
 import FlipCardPrompt from './FlipCardPrompt';
+import SaveReading from './SaveReading';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
@@ -89,6 +90,17 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
             {allRevealed ? 'Get your reading!' : 'Flip every card to get your reading'}
           </Button>
           <CardBody whiteSpace="pre-wrap" aria-live="polite">{reading}</CardBody>
+          {status === 'done' && (
+            <SaveReading
+              entry={{
+                spread,
+                title,
+                positions,
+                cards: cards.map(({ id, reversed }) => ({ id, reversed })),
+                reading,
+              }}
+            />
+          )}
         </Card>
       </div>
     </div>

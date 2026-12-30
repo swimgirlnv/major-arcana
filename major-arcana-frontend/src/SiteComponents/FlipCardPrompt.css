@@ -1,0 +1,20 @@
+.flip-prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 10px 10px 18px;
+  border: 2px solid var(--bark);
+  border-radius: 18px;
+  background: var(--cream);
+  text-align: left;
+}
+
+.flip-prompt span {
+  flex: 1;
+}
+
+.flip-prompt > :is(svg, button) {
+  flex: none;
+}
