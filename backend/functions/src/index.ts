@@ -4,7 +4,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
-import { CARD_NAMES } from "./cards";
+import { CARDS } from "./cards";
 import { SPREADS } from "./spreads";
 
 initializeApp();
@@ -17,9 +17,17 @@ const DAILY_READINGS_TOTAL = 200;
 
 const SYSTEM_PROMPT = `You are the tarot reader for Major Arcana, a warm and playful tarot website.
 Interpret each card in its position, then close with how the cards fit together.
-Speak directly to the reader as "you". Treat every card as upright.
+Speak directly to the reader as "you". Each card is upright or reversed, and its keywords fit the way it landed.
+When a card is reversed, say so and read it by its reversed meaning, as a nudge rather than bad luck.
 Write 150 to 250 words of plain text in short paragraphs, with no headings, lists or Markdown.
 Offer reflection, not certainty, and don't give medical, legal or financial instructions.`;
+
+type DrawnCard = { id: number; reversed: boolean };
+
+function isDrawnCard(card: unknown): card is DrawnCard {
+  const { id, reversed } = (card ?? {}) as Record<string, unknown>;
+  return typeof id === "number" && Object.hasOwn(CARDS, id) && typeof reversed === "boolean";
+}
 
 function parseRequest(data: unknown): string {
   const { spread: key, cards } = (data ?? {}) as Record<string, unknown>;
@@ -31,14 +39,17 @@ function parseRequest(data: unknown): string {
     !spread ||
     !Array.isArray(cards) ||
     cards.length !== spread.positions.length ||
-    new Set(cards).size !== cards.length ||
-    !cards.every((id) => Number.isInteger(id) && id >= 0 && id < CARD_NAMES.length)
+    !cards.every(isDrawnCard) ||
+    new Set(cards.map((card) => card.id)).size !== cards.length
   ) {
     throw new HttpsError("invalid-argument", "That isn't a valid spread.");
   }
-  const lines = spread.positions.map(
-    (position, i) => `The card representing ${position} is ${CARD_NAMES[cards[i]]}.`,
-  );
+  const lines = spread.positions.map((position, i) => {
+    const { id, reversed } = cards[i];
+    const { name, upright, reverse } = CARDS[id];
+    const drawn = reversed ? `reversed (${reverse})` : `upright (${upright})`;
+    return `The card representing ${position} is ${name}, ${drawn}.`;
+  });
   return [spread.request, ...lines].join("\n");
 }
 

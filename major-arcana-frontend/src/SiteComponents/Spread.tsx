@@ -21,7 +21,7 @@ type Props = {
   positions: string[];
 }
 
-const getReading = httpsCallable<{ spread: string; cards: number[] }, { reading: string }>(
+const getReading = httpsCallable<{ spread: string; cards: { id: number; reversed: boolean }[] }, { reading: string }>(
   functions,
   'getReading',
   { timeout: 120_000 },
@@ -43,7 +43,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
     setStatus('loading');
     setReading('Waiting on the spirits...');
     try {
-      const result = await getReading({ spread, cards: cards.map((card) => card.id) });
+      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })) });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
