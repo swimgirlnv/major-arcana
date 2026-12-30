@@ -6,7 +6,7 @@ function ResourceLibrary(){
 return (
     <div className="ResourceLibrary">
       <div id="card 0" className="library-card">
-        <Card justifyContent='center' alignItems='center' maxWidth='301' minWidth="300">
+        <Card>
           <CardHeader>Labyrinthos Tarot</CardHeader>
           <CardBody>
             <LinkOverlay href="https://labyrinthos.co/" target='blank'>

@@ -1,19 +1,14 @@
-import './Journal.css';
-
-
-function Journal(){
-
-return (
-    <div className="JournalPage text-center">
-      <div className='hero-container'>
-        <div className="tip-hero">
-          <h1>Your Tarot Journal</h1>
-        </div>
+function Journal() {
+  return (
+    <div className="page">
+      <div className="page-hero journal">
+        <h1>Your Tarot Journal</h1>
       </div>
-      <br />
-      <h3> Feature coming soon! </h3>
-
+      <div className="page-body">
+        <h2 className="section-title">Feature coming soon!</h2>
+      </div>
     </div>
-)
+  );
 }
+
 export default Journal;

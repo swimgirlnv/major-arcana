@@ -1,31 +1,17 @@
 import { InfoIcon } from "@chakra-ui/icons"
-import { Alert, AlertDescription, AlertIcon, Box, Button, CloseButton, useDisclosure } from "@chakra-ui/react"
-
+import { CloseButton, IconButton, useDisclosure } from "@chakra-ui/react"
+import './FlipCardPrompt.css'
 
 export default function FlipCardPrompt() {
-  const {
-    isOpen: isVisible,
-    onClose,
-    onOpen,
-  } = useDisclosure({ defaultIsOpen: true })
+  const { isOpen, onClose, onOpen } = useDisclosure({ defaultIsOpen: true })
 
-  return isVisible ? (
-    <Alert justifyContent='space-between' width="100%" backgroundColor='#f5f5f5'>
-      <AlertIcon />
-      <Box>
-        <AlertDescription color="#275c7b">
-          Click on the Major Arcana cards to reveal their meanings, then click on "Get your reading!"
-        </AlertDescription>
-      </Box>
-      <CloseButton
-        alignSelf='flex-start'
-        right={-10}
-        top={-1}
-        onClick={onClose}
-        color="#275c7b"
-      />
-    </Alert>
+  return isOpen ? (
+    <div className="flip-prompt">
+      <InfoIcon />
+      <span>Click on the Major Arcana cards to reveal their meanings, then click on "Get your reading!"</span>
+      <CloseButton aria-label="Hide the instructions" onClick={onClose} />
+    </div>
   ) : (
-    <Button onClick={onOpen} backgroundColor='transparent'><InfoIcon ></InfoIcon></Button>
+    <IconButton aria-label="Show the instructions" variant="ghost" onClick={onOpen} icon={<InfoIcon />} />
   )
 }

@@ -1,4 +1,3 @@
-import './Journal.css';
 
 
 function ContextMenu(){

@@ -1,68 +1,47 @@
-.TipsPage {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: #f5f5f5;
+.CardLibrary,
+.ResourceLibrary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 28px;
+  margin-top: 32px;
 }
 
-.section {
-  width: 80%;
-  margin-bottom: 50px;
+.library-card .chakra-card {
+  height: 100%;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: var(--lift);
 }
 
-.section h2 {
-  font-size: 1.8rem;
-  margin-bottom: 20px;
-}
-
-.section p {
+.library-card .chakra-card__header {
+  padding: 14px 18px;
+  border-bottom: var(--outline);
+  background: var(--gold);
+  font-family: var(--display);
   font-size: 1.2rem;
-  margin-bottom: 10px;
-}
-
-.logo-img2 {
-  max-width: 250px;
-  max-height: 100%;
-  margin: 0;
-}
-
-/* Hero section styles */
-.hero-container {
-  width: 95%;
-  margin: 10px;
-
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.tip-hero {
-  background-color: #275c7b;
-  color: white;
-  padding: 50px;
   text-align: center;
-  width: 95%;
 }
 
-.tip-hero h1 {
-  font-size: 1.7rem;
-  margin-bottom: 20px;
+.library-card:nth-child(4n + 2) .chakra-card__header { background: var(--turquoise); }
+.library-card:nth-child(4n + 3) .chakra-card__header { background: var(--peach); }
+.library-card:nth-child(4n + 4) .chakra-card__header { background: var(--mint); }
+
+.library-card .chakra-card__body {
+  flex: none;
+  padding: 24px 24px 0;
 }
 
-.tip-hero p {
-  font-size: 1rem;
-  margin-bottom: 30px;
+.library-card img {
+  width: 160px;
+  height: 278px;
+  margin: 0 auto;
+  border-radius: 10px;
+  object-fit: fill;
 }
 
-.CardLibrary {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex-wrap: wrap;
-  
-}
-
-.library-card {
-  margin: 10px;
+.library-card .chakra-card__footer {
+  padding: 18px 22px 24px;
 }
