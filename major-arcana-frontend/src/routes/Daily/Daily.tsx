@@ -1,19 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import '../Daily/Daily.css';
-import axios from "axios";
 
-import { Card, CardHeader, CardBody, CardFooter, Button , Image , Text} from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, Button , Image , Text} from '@chakra-ui/react'
 
 
-function Daily(props: any){
-
-const config = {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*"
-    }
-  };
+function Daily(){
 
 let navigate = useNavigate();
 

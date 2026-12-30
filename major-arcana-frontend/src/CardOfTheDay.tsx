@@ -11,7 +11,6 @@ export const AppContext = createContext();
 function CardOfTheDay() {
 
   const [cardID, setCardID] = useState("")
-  const [cardName, setCardName] = useState("")
   const [cardUpright, setCardUpright] = useState("?")
   const [cardReverse, setCardReverse] = useState("?")
   const [cardImage, setCardImage] = useState("https://i.imgur.com/MyvuLmb.png")

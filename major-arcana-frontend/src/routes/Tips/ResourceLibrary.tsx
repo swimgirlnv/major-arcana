@@ -1,5 +1,5 @@
 import './Tips.css';
-import { Card, CardHeader, CardBody, CardFooter, Image, LinkBox, LinkOverlay } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, LinkOverlay } from '@chakra-ui/react'
 
 function ResourceLibrary(){
 

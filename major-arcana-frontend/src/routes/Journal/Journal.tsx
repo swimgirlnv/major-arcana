@@ -1,17 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
 import './Journal.css';
-import axios from "axios";
 
 
-function Journal(props: any){
-
-const config = {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*"
-    }
-  };
+function Journal(){
 
 return (
     <div className="JournalPage text-center">

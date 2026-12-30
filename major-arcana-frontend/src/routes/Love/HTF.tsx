@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 // @ts-ignore
 import axios from "axios";
@@ -9,7 +9,8 @@ import FlipCardPrompt from '../../SiteComponents/FlipCardPrompt';
 import { ArrowBackIcon } from '@chakra-ui/icons';
 import TarotCard from '../../SiteComponents/TarotCard';
 
-function HTF(props: any){
+function HTF(){
+
   const [loaded, setLoaded] = useState(false);
 
   const [cardIDOne, setCardIDOne] = useState("22")
@@ -114,13 +115,13 @@ return (
       </div>
     </div>
     <div className="reading">
-      <Card maxW='lg' minW='lg' boxShadow='none'>
+      <Card maxW='lg' w='100%' boxShadow='none'>
         <CardHeader as={Button} 
         className="CotD" 
         onClick={handleReading} 
         disabled={disabled}
         style={{cursor: disabled ? 'not-allowed' : 'pointer'}}> Get your reading! </CardHeader>
-        <CardBody placeholder='Waiting on the spirits...'>{reading}</CardBody>
+        <CardBody>{reading}</CardBody>
       </Card>
     </div>
 

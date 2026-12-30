@@ -9,12 +9,6 @@ import {
   Button,
 } from '@chakra-ui/react'
 
-import { menuAnatomy } from '@chakra-ui/anatomy'
-import { createMultiStyleConfigHelpers, defineStyle } from '@chakra-ui/react'
-
-const { definePartsStyle, defineMultiStyleConfig } =
-  createMultiStyleConfigHelpers(menuAnatomy.keys)
-
 function TarotSpreads() {
 
  let navigate = useNavigate();
