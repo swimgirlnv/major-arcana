@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { onAuthStateChanged, signOut, User } from "firebase/auth";
+import { auth } from "../firebase";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./Home";
 import Login from "./Login";
@@ -24,22 +27,27 @@ import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
 import Completionist from './routes/Career/Completionist';
 
-import useToken from "./useToken";
-
 function App() {
-  const { token, setToken } = useToken();
+  // undefined until Firebase has checked for a saved login.
+  const [user, setUser] = useState<User | null | undefined>(undefined);
+
+  useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+  const handleLogout = () => signOut(auth);
+
+  if (user === undefined) return null;
 
   return (
     <Router>
       <div id="top-of-page">
-        <TopBar onLogout={() => setToken("")} />
+        {user && <TopBar onLogout={handleLogout} />}
       </div>
       <Routes>
-        {!token ? (
-          <Route path="*" element={<Login setToken={setToken} />} />
+        {!user ? (
+          <Route path="*" element={<Login />} />
         ) : (
           <>
-            <Route path="/" element={<Home onLogout={() => setToken("")} />} />
+            <Route path="/" element={<Home onLogout={handleLogout} />} />
             <Route path="/career" element={<Career />} />
             <Route path="/love" element={<Love />} />
             <Route path="/daily" element={<Daily />} />

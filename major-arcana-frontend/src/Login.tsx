@@ -4,11 +4,7 @@ import { auth } from "../firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import "./Login.css";
 
-type Props = {
-  setToken: (token: string) => void;
-};
-
-const Login: React.FC<Props> = ({ setToken }) => {
+const Login: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(true);
@@ -16,12 +12,9 @@ const Login: React.FC<Props> = ({ setToken }) => {
 
   const handleAuth = async () => {
     try {
-      const userCredential = isLogin
-        ? await signInWithEmailAndPassword(auth, email, password)
-        : await createUserWithEmailAndPassword(auth, email, password);
-
-      const token = await userCredential.user.getIdToken();
-      setToken(token);
+      await (isLogin
+        ? signInWithEmailAndPassword(auth, email, password)
+        : createUserWithEmailAndPassword(auth, email, password));
       navigate("/"); // Redirect to the home page
     } catch (error) {
       console.error("Authentication Error:", error);

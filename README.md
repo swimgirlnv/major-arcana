@@ -1,1 +1,25 @@
-# major-arcana
+# Major Arcana
+
+A tarot website with AI readings. The site is in `major-arcana-frontend` (React and Vite), and the backend is in `backend` (Firebase, with Claude writing the readings).
+
+## Run it locally
+
+You need Node 22, Java 21 or newer (for the Firestore emulator) and the Firebase CLI (`npm install -g firebase-tools`).
+
+1. In `major-arcana-frontend`, copy `.env.example` to `.env`, fill it in, and set `VITE_USE_EMULATORS=true`.
+2. In `backend/functions`, create `.secret.local` with `ANTHROPIC_API_KEY=your-key`. Git ignores this file.
+3. In `backend/functions`, run `npm install` and `npm run build`. Then, in `backend`, run `firebase emulators:start`.
+4. In `major-arcana-frontend`, run `npm install` and `npm run dev`.
+
+Accounts made this way exist only in the emulator. Readings call the real Claude API and cost money.
+
+## Deploy the backend
+
+The Firebase project needs the Blaze plan, a Firestore database, and email/password sign-in turned on. In `backend`:
+
+```
+firebase functions:secrets:set ANTHROPIC_API_KEY
+firebase deploy --only functions,firestore
+```
+
+`backend/functions/src/index.ts` limits readings to 20 a day for each account and 200 a day in total.
