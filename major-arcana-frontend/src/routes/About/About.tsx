@@ -1,17 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
 import './About.css';
-import axios from "axios";
 
 
-function About(props: any){
-
-const config = {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*"
-    }
-  };
+function About(){
 
 return (
     <div className="AboutPage">

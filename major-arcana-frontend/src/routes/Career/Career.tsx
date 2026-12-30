@@ -1,10 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import '../Career/Career.css';
 
-import { Card, CardHeader, CardBody, CardFooter, Button , Image , Text} from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, Button , Image , Text} from '@chakra-ui/react'
 
-function Career(props: any){
+function Career(){
 
 let navigate = useNavigate();
 

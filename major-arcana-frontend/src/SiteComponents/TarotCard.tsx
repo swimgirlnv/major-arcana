@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from "axios";
 import { Card, CardBody, CardHeader, Image } from '@chakra-ui/react';
 

@@ -65,21 +65,23 @@ type CardOptionProps = {
 };
 
 const CardOption: React.FC<CardOptionProps> = ({ onClick, imageSrc, alt }) => (
-  <div>
+  <div style={{ maxWidth: "100%" }}>
     <Card>
       <CardBody
         as={Button}
         onClick={onClick}
         padding="0px"
         width="400px"
-        height="400px"
+        maxWidth="100%"
+        height="auto"
       >
         <Image
           alt={alt}
           className="background-card"
           src={imageSrc}
-          width="400px"
-          height="400px"
+          width="100%"
+          height="auto"
+          sx={{ aspectRatio: "1" }}
         />
       </CardBody>
     </Card>

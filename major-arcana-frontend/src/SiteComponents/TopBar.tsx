@@ -1,7 +1,7 @@
 import './TopBar.css';
 import { useNavigate } from "react-router-dom";
 import TarotSpreads from './TarotSpreads';
-import {background, Button} from '@chakra-ui/react';
+import {Button} from '@chakra-ui/react';
 import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
 
 const brandPrimary = defineStyle({

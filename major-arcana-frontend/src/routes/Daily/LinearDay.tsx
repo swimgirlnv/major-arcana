@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 // @ts-ignore
 import axios from "axios";
 import '../spread.css';
 
-import { Card, CardHeader, CardBody, Button , Image, CardFooter } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, Button } from '@chakra-ui/react'
 import { ArrowBackIcon } from '@chakra-ui/icons'
 
 import FlipCardPrompt from '../../SiteComponents/FlipCardPrompt';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import TarotCard from '../../SiteComponents/TarotCard';
 
-function LinearDay(props: any){
+function LinearDay(){
+
   const [loaded, setLoaded] = useState(false);
 
 
@@ -107,7 +108,7 @@ return (
       </div>
     </div>
     <div className="reading">
-      <Card maxW='lg' minW='lg' boxShadow='none'>
+      <Card maxW='lg' w='100%' boxShadow='none'>
         <CardHeader as={Button} 
         className="CotD" 
         onClick={handleReading} 

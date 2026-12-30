@@ -1,19 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
 import './Tips.css';
-import axios from "axios";
 import CardLibrary from './CardLibrary';
-import ResourceLibrary from './ResourceLibrary';
 
 
-function Tips(props: any){
-
-const config = {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*"
-    }
-  };
+function Tips(){
 
 return (
     <div className="TipsPage text-center">
