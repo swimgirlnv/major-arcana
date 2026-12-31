@@ -17,6 +17,7 @@ import BuildSpread from './routes/Build/BuildSpread';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
+import SoundSwitch from './SiteComponents/SoundSwitch';
 import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
 
@@ -74,6 +75,7 @@ function App() {
         )}
       </Routes>
       <Surprise />
+      {user && <SoundSwitch />}
       <Footer onLogout={user ? handleLogout : undefined} />
     </Router>
   );
