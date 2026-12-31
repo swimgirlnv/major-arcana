@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import "./Home.css";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { CARD_BACK, smallPicture } from "./cards";
 import { formatDate, JournalEntry, listEntries } from "./journal";
@@ -8,6 +8,7 @@ import { getProfile } from "./profile";
 import DrawnCardImage from "./routes/Journal/DrawnCardImage";
 import CardFan from "./SiteComponents/CardFan";
 import SurpriseMe from "./SiteComponents/SurpriseMe";
+import Tour from "./SiteComponents/Tour";
 import { ALL_SPREADS } from "./spreads";
 import logo from "./assets/logo.webp";
 
@@ -32,6 +33,15 @@ function Home() {
   // The newest saved reading, if there is one.
   const [latest, setLatest] = useState<JournalEntry>();
 
+  // Set for someone who just joined, and by the footer.
+  const { state } = useLocation();
+  const navigate = useNavigate();
+
+  const closeTour = (finished: boolean) => {
+    navigate(".", { replace: true, state: null });
+    if (finished) document.querySelector(".daily-card")?.scrollIntoView({ block: "center" });
+  };
+
   useEffect(() => {
     // The page works without a name or a reading.
     getProfile()
@@ -44,6 +54,7 @@ function Home() {
 
   return (
     <div className="page">
+      {state?.welcome && <Tour onClose={closeTour} />}
       <header className="home-hero">
         <div className="home-hero-panel">
           <img className="home-logo" alt="Major Arcana" src={logo} />

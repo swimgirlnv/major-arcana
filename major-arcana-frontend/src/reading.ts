@@ -78,7 +78,7 @@ export const readSpreadPhoto = httpsCallable<{ image: string }, { cards: PhotoCa
 );
 
 // These errors carry a message that the backend wrote for the person.
-const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhausted', 'functions/unavailable'];
+const READER_ERRORS = ['functions/unauthenticated', 'functions/permission-denied', 'functions/resource-exhausted', 'functions/unavailable'];
 
 export function errorText(error: unknown): string {
   return error instanceof FirebaseError && READER_ERRORS.includes(error.code)

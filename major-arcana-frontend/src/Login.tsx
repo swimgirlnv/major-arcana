@@ -1,68 +1,35 @@
-import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { auth } from "../firebase";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { readShareLink } from "./mySpreads";
-import "./Login.css";
+import { useLocation } from 'react-router-dom';
+import { readShareLink } from './mySpreads';
+import AccountForm from './routes/Join/AccountForm';
+import Doorway from './routes/Join/Doorway';
 
-const Login: React.FC = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLogin, setIsLogin] = useState(true);
-  const navigate = useNavigate();
+function Login() {
   const { pathname, hash } = useLocation();
-  const isShared = pathname === "/build" && readShareLink(hash) !== undefined;
-
-  const handleAuth = async () => {
-    try {
-      await (isLogin
-        ? signInWithEmailAndPassword(auth, email, password)
-        : createUserWithEmailAndPassword(auth, email, password));
-      // A friend's link opens the spread. Everyone else goes to the home page.
-      if (!isShared) navigate("/");
-    } catch (error) {
-      console.error("Authentication Error:", error);
-      alert("Authentication failed. Please try again.");
-    }
-  };
+  // The link carries the spread, so a friend without an account can read it.
+  const shared = pathname === '/build' ? readShareLink(hash) : undefined;
 
   return (
-    <div className="login-wrap-wrapper">
-      <div className="login-wrapper">
-        <h1>Welcome to Major Arcana!</h1>
-        {isShared && <div><strong>A friend shared a tarot spread with you. Log in or sign up to open it.</strong></div>}
-        <div>
-          This site is currently only open for use by a select group of initiates, who may log in using their email.
-        </div>
-        <div>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div>
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-        <div className="oauth-wrapper">
-          <button onClick={handleAuth}>{isLogin ? "Login" : "Sign Up"}</button>
-          <button onClick={() => setIsLogin(!isLogin)}>
-            {isLogin ? "Switch to Sign Up" : "Switch to Login"}
-          </button>
-        </div>
-        <div>
-          If you would like to become an initiate or are having trouble, please{" "}
-          <a href="mailto:oracle@majorarcana.net">contact The Oracle</a>!
-        </div>
-      </div>
-    </div>
+    <Doorway title={shared ? 'A friend shared a spread' : 'Welcome to Major Arcana!'} cards={[18, 17, 19]}>
+      {shared && (
+        <section className="shared-spread">
+          <h2>{shared.name || 'A tarot spread'}</h2>
+          <ol>
+            {shared.positions.map((position, i) => <li key={i}>{position || `Card ${i + 1}`}</li>)}
+          </ol>
+        </section>
+      )}
+      <p>
+        {shared
+          ? 'Try it with your own deck, or log in to have your cards read here. '
+          : ''}
+        Major Arcana is invite-only for now. If you're new, ask a friend for the invite link.
+      </p>
+      <AccountForm />
+      <p>
+        Having trouble? <a href="mailto:oracle@majorarcana.net">Contact The Oracle</a>
+      </p>
+    </Doorway>
   );
-};
+}
 
 export default Login;

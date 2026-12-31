@@ -11,7 +11,7 @@ You need Node 22, Java 25 or newer (for the Firestore emulator) and the Firebase
 3. In `backend/functions`, run `npm install` and `npm run build`. Then, in `backend`, run `firebase emulators:start`.
 4. In `major-arcana-frontend`, run `npm install` and `npm run dev`.
 
-Accounts made this way exist only in the emulator. Readings call the real Claude API and cost money.
+Accounts made this way exist only in the emulator. To let one in, set `OWNER_UID` to it (see [Invites](#invites)) and restart the emulators. Readings call the real Claude API and cost money.
 
 ## Publish the site
 
@@ -36,6 +36,20 @@ firebase deploy --only functions,firestore
 ```
 
 `backend/functions/src/claude.ts` limits calls to Claude to 20 a day for each account and 200 a day in total. A reading is one call, finding the cards in a photo is another, and so is each follow-up question.
+
+## Invites
+
+The site is invite-only. The owner's account has an "Invite friends" page (`/invites`) with one link that any number of people can use, and can replace the link or turn it off there. The code in the link is in Firestore at `settings/invite`, never in this repository.
+
+Anyone can still make a Firebase account, but it can't do anything until `join` in `backend/functions/src/members.ts` marks it as a member. The functions and the Firestore rules both check for that. Every function that calls Claude must start with `requireMember`; `countReading` won't compile without the id it returns. Accounts made before `INVITES_BEGAN` become members the next time they open the site.
+
+To say who the owner is, create `backend/functions/.env.<project id>`, which Git ignores, before deploying the functions:
+
+```
+OWNER_UID=the account's User UID, from Firebase console > Authentication > Users
+```
+
+Deploy from a folder that has this file, or nobody will be able to manage the link. The owner has to make the first link. To remove someone, disable their account in Firebase console > Authentication; it stops working within an hour.
 
 ## Add a spread
 
@@ -85,7 +99,7 @@ To publish this, deploy the functions and Firestore rules before the site.
 
 ## Card art
 
-The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. Each minor arcana suit shares one painting.
+The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. It also saves the small copies in `cards/small`, which pages with many cards use so they load faster. Each minor arcana suit shares one painting.
 
 ## The moon and hidden surprises
 

@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { auth } from "../firebase";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Access, getAccess } from "./access";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
@@ -10,6 +11,10 @@ import AllSpreads from './routes/Spreads/AllSpreads';
 import CategoryPage from './routes/Spreads/CategoryPage';
 import Spread from './SiteComponents/Spread';
 import { CATEGORIES, spreadPath } from './spreads';
+
+import Doorway from './routes/Join/Doorway';
+import Join from './routes/Join/Join';
+import NoInvite from './routes/Join/NoInvite';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
@@ -22,6 +27,7 @@ const About = lazy(() => import('./routes/About/About'));
 const PhotoSpread = lazy(() => import('./routes/Photo/PhotoSpread'));
 const BuildSpread = lazy(() => import('./routes/Build/BuildSpread'));
 const Tips = lazy(() => import('./routes/Tips/Tips'));
+const Invites = lazy(() => import('./routes/Invites/Invites'));
 const Quiz = lazy(() => import('./routes/Quiz/Quiz'));
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
 const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
@@ -34,27 +40,74 @@ const SPECIAL_SPREADS: Record<string, typeof Moonlight | undefined> = {
   cosmicMatch: CosmicMatch,
 };
 
-function App() {
-  // undefined until Firebase has checked for a saved login.
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+const handleLogout = () => signOut(auth);
 
-  useEffect(() => onAuthStateChanged(auth, setUser), []);
+function useInviteCode(): string {
+  const { pathname, hash } = useLocation();
+  return pathname === '/join' ? hash.slice(1) : '';
+}
 
-  const handleLogout = () => signOut(auth);
+function LoggedOut() {
+  const code = useInviteCode();
+  return (
+    <>
+      {code ? <Join key={code} code={code} /> : <Login />}
+      <Footer />
+    </>
+  );
+}
 
-  if (user === undefined) return null;
+// Lets members in, and turns an invite link into membership.
+function LoggedIn({ user }: { user: User }) {
+  const code = useInviteCode();
+  const [access, setAccess] = useState<Access>();
+  const [failed, setFailed] = useState(false);
+  // Counts up to check again after a failure.
+  const [attempt, setAttempt] = useState(0);
+  const isMember = access?.member === true;
+
+  useEffect(() => {
+    if (isMember) return;
+    let current = true;
+    setFailed(false);
+    getAccess(user, code)
+      .then((found) => current && setAccess(found))
+      .catch((error) => {
+        console.error(error);
+        if (current) setFailed(true);
+      });
+    return () => {
+      current = false;
+    };
+  }, [user, code, attempt, isMember]);
+
+  if (isMember) return <Site access={access} />;
 
   return (
-    <Router>
-      <ScrollToTop />
-      {user && <TopBar onLogout={handleLogout} />}
+    <>
+      {failed ? (
+        <Doorway title="We couldn't open the door" cards={[9, 16, 12]}>
+          <p>Something went wrong while letting you in. Your account is fine.</p>
+          <button type="button" className="groovy-button" onClick={() => setAttempt(attempt + 1)}>Try again</button>
+          <button type="button" className="text-link" onClick={handleLogout}>Log out</button>
+        </Doorway>
+      ) : access ? (
+        <NoInvite email={user.email} isOld={code !== ''} onLogout={handleLogout} />
+      ) : (
+        <Doorway title="Opening the door" cards={[6, 0, 19]}><p role="status">One moment...</p></Doorway>
+      )}
+      <Footer />
+    </>
+  );
+}
+
+function Site({ access }: { access: Access }) {
+  return (
+    <>
+      <TopBar onLogout={handleLogout} />
       <main className="site-main" tabIndex={-1}>
-      <Suspense fallback={<div className="page" />}>
-      <Routes>
-        {!user ? (
-          <Route path="*" element={<Login />} />
-        ) : (
-          <>
+        <Suspense fallback={<div className="page" />}>
+          <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/spreads" element={<AllSpreads />} />
             {CATEGORIES.map((category) => (
@@ -82,15 +135,31 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/tips" element={<Tips />} />
             <Route path="/quiz" element={<Quiz />} />
+            <Route path="/invites" element={<Invites />} />
+            <Route path="/join" element={<Navigate to="/" replace state={{ welcome: access.isNew }} />} />
             <Route path="*" element={<Navigate to="/" />} />
-          </>
-        )}
-      </Routes>
-      </Suspense>
+          </Routes>
+        </Suspense>
       </main>
       <Surprise />
-      {user && <SoundSwitch />}
-      <Footer onLogout={user ? handleLogout : undefined} />
+      <SoundSwitch />
+      <Footer onLogout={handleLogout} isOwner={access.owner} />
+    </>
+  );
+}
+
+function App() {
+  // undefined until Firebase has checked for a saved login.
+  const [user, setUser] = useState<User | null | undefined>(undefined);
+
+  useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+  if (user === undefined) return null;
+
+  return (
+    <Router>
+      <ScrollToTop />
+      {user ? <LoggedIn key={user.uid} user={user} /> : <LoggedOut />}
     </Router>
   );
 }

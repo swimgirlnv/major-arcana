@@ -2,6 +2,7 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { describeSky } from "./astrology";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { requireMember } from "./members";
 
 const SYSTEM_PROMPT = `You are the astrologer for Major Arcana, a warm and playful tarot website.
 Write a personal horoscope for today from the chart facts you are given, speaking directly to the person as "you".
@@ -28,10 +29,7 @@ function parseDate(value: unknown): string {
 export const getHoroscope = onCall(
   { secrets: [anthropicApiKey], timeoutSeconds: 120, maxInstances: 5 },
   async (request): Promise<{ text: string }> => {
-    if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please log in to get a horoscope.");
-    }
-    const { uid } = request.auth;
+    const uid = requireMember(request);
     const { date, sky } = (request.data ?? {}) as Record<string, unknown>;
     const ref = getFirestore().doc(`users/${uid}/horoscopes/${parseDate(date)}`);
     const prompt = describeSky(sky);

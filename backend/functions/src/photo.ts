@@ -2,6 +2,7 @@ import * as logger from "firebase-functions/logger";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { CARDS } from "./cards";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { requireMember } from "./members";
 import { MAX_PHOTO_CARDS, MAX_POSITION_LENGTH } from "./spreads";
 
 // The site shrinks photos to well under this many base64 characters.
@@ -85,11 +86,9 @@ function toPhotoCards(answer: Answer): PhotoCards {
 export const readSpreadPhoto = onCall(
   { secrets: [anthropicApiKey], timeoutSeconds: 120, maxInstances: 5 },
   async (request): Promise<PhotoCards> => {
-    if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please log in to get a reading.");
-    }
+    const uid = requireMember(request);
     const image = parseImage(request.data);
-    await countReading(request.auth.uid);
+    await countReading(uid);
 
     const answer = await askClaude({
       system: SYSTEM_PROMPT,
