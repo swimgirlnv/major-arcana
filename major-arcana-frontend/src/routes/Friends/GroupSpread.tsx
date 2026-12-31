@@ -4,6 +4,7 @@ import { auth } from '../../../firebase';
 import { CARD_BACK, CARDS } from '../../cards';
 import { friendProblem, listNames } from '../../friends';
 import { getGroup, Group, GROUP_SPREADS, leaveGroup, positionsOf, readGroup, readingText, turnGroupCard } from '../../groups';
+import { LINK_ORIGIN } from '../../links';
 import { READERS } from '../../readers';
 import ConfirmDelete from '../../SiteComponents/ConfirmDelete';
 import PageHero from '../../SiteComponents/PageHero';
@@ -16,9 +17,9 @@ import './Friends.css';
 
 const CHECK_EVERY_MS = 5000;
 
-function CopyLink() {
+function CopyLink({ id }: { id: string }) {
   const [note, setNote] = useState('');
-  const copy = () => navigator.clipboard.writeText(window.location.href).then(
+  const copy = () => navigator.clipboard.writeText(`${LINK_ORIGIN}/friends/spread/${id}`).then(
     () => setNote('Copied!'),
     () => setNote("That didn't copy. You can copy this page's address instead."),
   );
@@ -148,7 +149,7 @@ function GroupSpread() {
               Turn your own card, and any of the group's.
               {waitingFor.length > 0 && isMine && ` Send the link to ${listNames(waitingFor)}, or turn theirs if you're all together.`}
             </p>
-            <CopyLink />
+            <CopyLink id={id} />
           </div>
         )}
         <ol className="journal-cards card-row small group-cards">
