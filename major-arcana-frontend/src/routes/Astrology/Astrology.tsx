@@ -1,44 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { birthChart, Chart, PLANETS, signIndex, SIGNS } from '../../astrology';
-import { CARDS } from '../../cards';
+import { birthChart } from '../../astrology';
 import { deleteProfile, getProfile, Profile } from '../../profile';
 import ConfirmDelete from '../../SiteComponents/ConfirmDelete';
 import { JOURNAL, spreadStop } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
+import { BigThree, ChartIntro, ElementMix, Placements } from './ChartGuide';
 import ChartWheel from './ChartWheel';
 import Horoscope from './Horoscope';
 import ProfileForm from './ProfileForm';
 import '../Journal/Journal.css';
 import './Astrology.css';
-
-const signNames = (signs: number[]) => signs.map((sign) => SIGNS[sign].name).join(' or ');
-
-function BigThree({ chart }: { chart: Chart }) {
-  const signsOf = (planet: string) => chart.placements.find((placement) => placement.planet === planet)!.signs;
-  const parts = [
-    { title: 'Sun', text: 'Who you are at heart', signs: signsOf('Sun') },
-    { title: 'Moon', text: 'Your feelings and instincts', signs: signsOf('Moon') },
-    ...(chart.rising === undefined
-      ? []
-      : [{ title: 'Rising', text: 'How you come across', signs: [signIndex(chart.rising)] }]),
-  ];
-
-  return (
-    <ul className="journal-cards">
-      {parts.map(({ title, text, signs }) => {
-        const card = CARDS[SIGNS[signs[0]].card];
-        return (
-          <li key={title}>
-            <h2>{title}: {signNames(signs)}</h2>
-            {signs.length === 1 && <img src={card.smallImage} alt={card.name} />}
-            <p>{signs.length === 1 ? text : 'Add your birth time and place to find out which.'}</p>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 function Stars({ profile }: { profile: Profile }) {
   const chart = useMemo(() => birthChart(profile), [profile]);
@@ -47,23 +19,22 @@ function Stars({ profile }: { profile: Profile }) {
   return (
     <>
       <Horoscope chart={chart} focus={profile.focus} />
+      <ChartIntro />
       <h2 className="section-title">Your signs and their tarot cards</h2>
       <BigThree chart={chart} />
       <div className="chart-columns">
-        <ChartWheel chart={chart} />
+        <figure className="chart-figure">
+          <ChartWheel chart={chart} />
+          <figcaption>
+            The outer ring is the twelve signs. Each small circle is a planet, with a line to the spot where it
+            was when you were born.
+            {isComplete && ' The blue bar is your rising sign, on the eastern horizon. The signs always run in the same order from there.'}
+          </figcaption>
+        </figure>
         <section>
           <h2 className="section-title">Your birth chart</h2>
-          <ul className="journal-panel placements">
-            {chart.placements.map(({ planet, signs }) => {
-              const { glyph, meaning } = PLANETS.find(({ name }) => name === planet)!;
-              return (
-                <li key={planet}>
-                  <span><span aria-hidden="true">{glyph}{'\uFE0E'} </span><b>{planet} in {signNames(signs)}</b></span>
-                  <span>{meaning}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <p className="chart-hint">Tap a line to see what it means for you.</p>
+          <Placements chart={chart} />
           {!isComplete && (
             <p className="chart-note">
               Add your birth time and place to get your rising sign and put your Moon on the wheel.
@@ -71,6 +42,7 @@ function Stars({ profile }: { profile: Profile }) {
           )}
         </section>
       </div>
+      <ElementMix chart={chart} />
     </>
   );
 }

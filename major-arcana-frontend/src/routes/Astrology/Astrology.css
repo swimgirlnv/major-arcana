@@ -110,12 +110,103 @@
   font-weight: 700;
 }
 
+/* What a chart is */
+.chart-intro {
+  margin-bottom: 64px;
+}
+
+.chart-intro .journal-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 20px 40px;
+}
+
+.chart-intro .section-title {
+  margin-bottom: 20px;
+}
+
+.chart-intro h3 {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+}
+
+/* The sun, moon and rising signs */
+.sign-cards {
+  margin: 32px 0 64px;
+}
+
+.sign-cards li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.sign-cards h3 {
+  width: 100%;
+  padding: 16px 14px;
+  border-bottom: var(--outline);
+  background: var(--mint);
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sign-cards img {
+  width: 130px;
+  height: 223px;
+  margin: 20px 0 0;
+  border-radius: 8px;
+  background: var(--cream);
+  box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
+}
+
+.sign-cards li > div {
+  display: grid;
+  gap: 12px;
+  padding: 16px 22px 24px;
+  line-height: 1.6;
+}
+
+.sign-cards .sign-part {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* The chart */
 .chart-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  align-items: center;
+  align-items: start;
   gap: 40px;
+}
+
+/* Stays in view beside the list when explanations are open. */
+@media (min-width: 900px) {
+  .chart-figure {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.chart-figure figcaption {
+  max-width: 520px;
+  margin: 16px auto 0;
+  line-height: 1.6;
+}
+
+.chart-columns .section-title {
+  margin-bottom: 12px;
+}
+
+.chart-hint {
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 .chart-wheel {
@@ -166,16 +257,129 @@
 }
 
 .placements li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 16px;
-  padding: 8px 0;
   border-bottom: 2px solid var(--mint);
 }
 
 .placements li:last-child {
   border-bottom: 0;
+}
+
+.placements summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.placements summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus */
+.placements summary::after {
+  content: '+';
+  box-sizing: border-box;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--bark);
+  border-radius: 50%;
+  background: var(--gold);
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.placements details[open] summary::after {
+  content: '\2212';
+}
+
+.placements summary:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.placement-glyph {
+  flex: none;
+  width: 1.4em;
+  text-align: center;
+}
+
+.rising-mark {
+  display: inline-block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--blue);
+  vertical-align: middle;
+}
+
+.placement-name {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  line-height: 1.4;
+}
+
+.placement-text {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* The elements */
+.element-mix {
+  margin-top: 64px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.element-mix > .section-title {
+  margin-bottom: 12px;
+}
+
+.element-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 24px 0;
+  list-style: none;
+}
+
+.element-counts li {
+  padding: 14px 12px 18px;
+  border: var(--outline);
+  border-radius: 24px;
+  box-shadow: var(--lift);
+}
+
+@media (max-width: 760px) {
+  .element-counts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+.element-counts .fire { background: var(--tangerine); }
+.element-counts .earth { background: var(--mint); }
+.element-counts .air { background: var(--gold); }
+.element-counts .water { background: var(--turquoise); }
+
+.element-counts li > b {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.element-mix > p {
+  max-width: 70ch;
+  margin: 0 auto 12px;
 }
 
 .chart-note {
