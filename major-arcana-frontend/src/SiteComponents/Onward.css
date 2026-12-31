@@ -1,6 +1,6 @@
 .onward {
   width: 100%;
-  max-width: 1160px;
+  max-width: var(--wide);
   margin: 72px auto 0;
 }
 

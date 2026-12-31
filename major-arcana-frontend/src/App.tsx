@@ -17,7 +17,6 @@ import Join from './routes/Join/Join';
 import NoInvite from './routes/Join/NoInvite';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
-import Surprise from './SiteComponents/Surprise';
 import SoundSwitch from './SiteComponents/SoundSwitch';
 import Footer from './SiteComponents/Footer';
 
@@ -153,7 +152,6 @@ function Site({ access }: { access: Access }) {
           </Routes>
         </Suspense>
       </main>
-      <Surprise />
       <SoundSwitch />
       <Footer onLogout={handleLogout} isOwner={access.owner} />
     </>

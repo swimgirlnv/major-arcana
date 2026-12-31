@@ -21,14 +21,37 @@ export const LOOKS: Record<LevelKey, Look> = {
   world: { card: 21, color: 'soul', about: 'A full cycle, at one dollar for each card in the deck.' },
 };
 
+const dollars = (cents: number) => new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: cents % 100 ? 2 : 0,
+}).format(cents / 100);
+
 // Such as "$3 a month".
-export function priceText({ price, interval }: Level): string {
-  const dollars = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: price % 100 ? 2 : 0,
-  }).format(price / 100);
-  return `${dollars} a ${interval}`;
+export const priceText = ({ price, interval }: Level) => `${dollars(price)} a ${interval}`;
+
+const yearlyPrice = ({ price, interval }: Level) => (interval === 'month' ? price * 12 : price);
+const readingPrice = (level: Level) => yearlyPrice(level) / (level.readings * 12);
+const readingCents = (level: Level) => `${Number(readingPrice(level).toFixed(1))}¢ a reading`;
+
+// What a level saves next to the others: `badge` is the short version, and
+// `detail` says how. A level that saves nothing has only `detail`.
+export function savings(level: Level, levels: Level[]): { badge?: string; detail: string } {
+  // The same readings for more money, paid another way.
+  const twin = levels.find((other) => other.readings === level.readings && yearlyPrice(other) > yearlyPrice(level));
+  if (twin) {
+    return {
+      badge: `Save ${dollars(yearlyPrice(twin) - yearlyPrice(level))} a year`,
+      detail: `${dollars(yearlyPrice(level) / 12)} a month instead of ${dollars(yearlyPrice(twin) / 12)}`,
+    };
+  }
+  const dearest = levels.reduce((a, b) => (readingPrice(b) > readingPrice(a) ? b : a));
+  const percent = Math.floor((1 - readingPrice(level) / readingPrice(dearest)) * 100);
+  if (percent < 1) return { detail: readingCents(level) };
+  return {
+    badge: `Save ${percent}% a reading`,
+    detail: `${readingCents(level)} instead of ${readingCents(dearest).split(' ')[0]}`,
+  };
 }
 
 // Both give the address of a page at Stripe, which takes the payments.

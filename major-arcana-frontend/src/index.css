@@ -21,6 +21,11 @@
   --outline: 3px solid var(--bark);
   --lift: 6px 6px 0 var(--bark);
 
+  /* Everything with a frame, and every row of tiles, is this wide. */
+  --wide: 1152px;
+  /* Side padding that keeps the lines short enough to read in a panel that wide. */
+  --text-inset: max(clamp(20px, 5vw, 40px), calc((100% - 70ch) / 2));
+
   color-scheme: light;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -149,9 +154,73 @@ h3 {
   padding: 40px 24px 72px;
 }
 
+/* A heading with its words beside it */
 .prose {
-  max-width: 720px;
-  margin: 0 auto 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 40px;
+  margin-bottom: 40px;
+  padding: clamp(24px, 4vw, 44px);
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.prose p {
+  grid-column: 2;
+}
+
+.prose h2 {
+  grid-row: 1 / span 9;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Cards or tiles in even rows that reach both edges of the page. A last row
+   that isn't full sits in the middle. */
+.card-row {
+  --columns: 3;
+  --gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  list-style: none;
+}
+
+.card-row > * {
+  flex: none;
+  width: calc((100% - var(--gap) * (var(--columns) - 1)) / var(--columns) - 0.02px);
+}
+
+@media (min-width: 1001px) {
+  .card-row:is(:has(> :nth-child(4):last-child), :has(> :nth-child(7))) {
+    --columns: 4;
+  }
+}
+
+@media (max-width: 1000px) {
+  .card-row {
+    --columns: 2;
+  }
+}
+
+@media (max-width: 660px) {
+  .card-row {
+    --columns: 1;
+  }
+
+  .card-row.small {
+    --columns: 2;
+    --gap: 14px;
+  }
+
+  .prose {
+    display: block;
+  }
 }
 
 .prose h2,
