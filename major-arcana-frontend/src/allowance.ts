@@ -1,14 +1,27 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { httpsCallable } from 'firebase/functions';
 import { auth, functions } from '../firebase';
+import type { Level, LevelKey } from './levels';
 
 // backend/functions/src/allowance.ts does the counting.
 export type Allowance = {
-  // Readings left today.
+  // Readings left this month.
   left: number;
   limit: number;
   // When the count starts over, in milliseconds.
   resetsAt: number;
+  // The free readings that everyone shares are used up for today.
+  resting: boolean;
+  // What the person pays for, or null on the free level.
+  level: LevelKey | null;
+  // When they pay again, or when their level ends if they cancelled.
+  renewsAt: number | null;
+  ending: boolean;
+  // Their last payment didn't go through.
+  unpaid: boolean;
+  // Everything they can choose from.
+  freeReadings: number;
+  levels: Level[];
 };
 
 const callGetAllowance = httpsCallable<void, Allowance>(functions, 'getAllowance');
@@ -26,14 +39,14 @@ function setAllowance(next: Allowance | undefined) {
 
 // Call after anything that uses up a reading. Never throws, because the site
 // works without the number.
-export async function refreshAllowance(): Promise<void> {
+export async function refreshAllowance(): Promise<Allowance | undefined> {
   const uid = auth.currentUser?.uid;
   const call = ++latestCall;
   if (uid !== owner) {
     owner = uid;
     setAllowance(undefined);
   }
-  if (!uid) return;
+  if (!uid) return undefined;
   try {
     const { data } = await callGetAllowance();
     if (call === latestCall) setAllowance(data);
@@ -42,6 +55,7 @@ export async function refreshAllowance(): Promise<void> {
     // An old number would be wrong, so show none.
     if (call === latestCall) setAllowance(undefined);
   }
+  return allowance;
 }
 
 // Does something that uses up a reading, then updates the number.
@@ -69,7 +83,7 @@ export function useAllowance(): Allowance | undefined {
 export function useAllowanceUpdates() {
   useEffect(() => {
     void refreshAllowance();
-    // Someone can come back to a tab from yesterday.
+    // Someone can come back to a tab from last month.
     const handleReturn = () => {
       if (document.visibilityState === 'visible' && (!allowance || Date.now() >= allowance.resetsAt)) {
         void refreshAllowance();
@@ -80,9 +94,6 @@ export function useAllowanceUpdates() {
   }, []);
 }
 
-// When there will be more, such as "at 4:00 PM" or "tomorrow at 1:00 AM".
-export function resetTime({ resetsAt }: Allowance): string {
-  const resets = new Date(resetsAt);
-  const time = resets.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  return resets.toDateString() === new Date().toDateString() ? `at ${time}` : `tomorrow at ${time}`;
-}
+// Such as "February 1".
+export const dayText = (time: number) =>
+  new Date(time).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });

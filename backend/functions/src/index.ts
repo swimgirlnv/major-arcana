@@ -7,6 +7,7 @@ import { parseRequest } from "./reading";
 
 export { deleteAccount } from "./account";
 export { getAllowance } from "./allowance";
+export { manageBilling, startCheckout, stripeWebhook } from "./billing";
 export { askFollowUp } from "./followUp";
 export { getHoroscope } from "./horoscope";
 export { checkInvite, join, manageInvite } from "./members";

@@ -26,7 +26,7 @@ function TopBar({ onLogout }: Props) {
       <NavLink
         className="nav-link profile-link"
         to="/profile"
-        aria-label={left === undefined ? 'Profile' : `Profile, ${left} ${left === 1 ? 'reading' : 'readings'} left today`}
+        aria-label={left === undefined ? 'Profile' : `Profile, ${left} ${left === 1 ? 'reading' : 'readings'} left this month`}
       >
         <span className="profile-word">Profile</span>
         {left !== undefined && <span className="left-badge">{left}</span>}
