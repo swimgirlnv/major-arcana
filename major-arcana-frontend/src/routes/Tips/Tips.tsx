@@ -30,7 +30,7 @@ return (
       </section>
       <section id="library" className="library-section">
         <h2 className="section-title">Library of Cards</h2>
-        <p className="library-lead">Tap a card to find out what it's about.</p>
+        <p className="library-lead">All 78 of them. Tap a card to find out what it's about.</p>
         <CardLibrary />
       </section>
       <Onward title="Ready to try it?" stops={[spreadStop('pastPresentFuture'), QUIZ, SPREADS]} />
