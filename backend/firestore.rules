@@ -2,19 +2,53 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Birth details and choices for horoscopes. Each person can reach only
+    // their own.
+    match /users/{uid}/profile/astrology {
+      function validPlace(place) {
+        return place == null || (place is map
+          && place.keys().hasOnly(['name', 'lat', 'lng', 'timeZone'])
+          && place.name is string && place.name.size() <= 200
+          && place.lat is number && place.lat >= -90 && place.lat <= 90
+          && place.lng is number && place.lng >= -180 && place.lng <= 180
+          && place.timeZone is string && place.timeZone.size() <= 64);
+      }
+      function validProfile(profile) {
+        return profile.keys().hasOnly(
+            ['name', 'birthDate', 'birthTime', 'birthPlace', 'focus', 'useInReadings'])
+          && profile.name is string && profile.name.size() <= 40
+          && profile.birthDate is string
+          && profile.birthDate.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && (profile.birthTime == null || (profile.birthTime is string
+            && profile.birthTime.matches('[0-9]{2}:[0-9]{2}')))
+          && validPlace(profile.birthPlace)
+          && profile.focus in [null, 'love', 'career', 'friends', 'creativity', 'growth']
+          && profile.useInReadings is bool;
+      }
+
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+    }
+
+    // Written by the backend, one a day.
+    match /users/{uid}/horoscopes/{date} {
+      allow read, delete: if isOwner(uid);
+    }
+
     // The journal. Each person can reach only their own saved readings, and
     // after saving one can change only its notes.
     match /users/{uid}/readings/{readingId} {
-      function isOwner() {
-        return request.auth != null && request.auth.uid == uid;
-      }
       function validNotes() {
         return request.resource.data.notes is string
           && request.resource.data.notes.size() <= 10000;
       }
 
-      allow read, delete: if isOwner();
-      allow create: if isOwner()
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
         && validNotes()
         && request.resource.data.keys().hasOnly(
           ['spread', 'title', 'positions', 'cards', 'reading', 'notes', 'createdAt'])
@@ -29,7 +63,7 @@ service cloud.firestore {
         && request.resource.data.reading is string
         && request.resource.data.reading.size() <= 20000
         && request.resource.data.createdAt == request.time;
-      allow update: if isOwner()
+      allow update: if isOwner(uid)
         && validNotes()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
     }

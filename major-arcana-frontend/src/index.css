@@ -119,6 +119,7 @@ h3 {
 .page-hero.daily { background: var(--gold); }
 .page-hero.love { background: var(--peach); }
 .page-hero.journal { background: var(--mint); }
+.page-hero.stars { background: var(--turquoise); }
 .page-hero.tips { background: var(--blue); color: var(--cream); }
 
 .page-body {
@@ -228,6 +229,7 @@ button.tile:hover .tile-art img:nth-child(3) { transform: rotate(26deg); }
 .tile.career .tile-text { background: var(--turquoise); }
 .tile.daily .tile-text { background: var(--gold); }
 .tile.love .tile-text { background: var(--peach); }
+.tile.stars .tile-text { background: var(--mint); }
 
 .tile.soon {
   border-style: dashed;

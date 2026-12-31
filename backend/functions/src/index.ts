@@ -1,10 +1,13 @@
 import { initializeApp } from "firebase-admin/app";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
+import { describeSigns } from "./astrology";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
 import { CARDS } from "./cards";
 import { SPREADS } from "./spreads";
 
 initializeApp();
+
+export { getHoroscope } from "./horoscope";
 
 const SYSTEM_PROMPT = `You are the tarot reader for Major Arcana, a warm and playful tarot website.
 Interpret each card in its position, then close with how the cards fit together.
@@ -21,7 +24,7 @@ function isDrawnCard(card: unknown): card is DrawnCard {
 }
 
 function parseRequest(data: unknown): string {
-  const { spread: key, cards } = (data ?? {}) as Record<string, unknown>;
+  const { spread: key, cards, astrology } = (data ?? {}) as Record<string, unknown>;
   const spread =
     typeof key === "string" && Object.hasOwn(SPREADS, key)
       ? SPREADS[key]
@@ -41,6 +44,8 @@ function parseRequest(data: unknown): string {
     const drawn = reversed ? `reversed (${reverse})` : `upright (${upright})`;
     return `The card representing ${position} is ${name}, ${drawn}.`;
   });
+  // Sent only when the person asked for it in their profile.
+  if (astrology !== undefined) lines.push(describeSigns(astrology));
   return [spread.request, ...lines].join("\n");
 }
 

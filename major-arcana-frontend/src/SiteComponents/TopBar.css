@@ -73,15 +73,20 @@
     gap: 6px 0;
   }
 
-  /* Logo and Log Out share the first row, the links sit below. */
+  /* Logo, About and Log Out share the first row, the links sit below. */
   .top-bar-logo {
-    flex: 1 0 60%;
+    flex: 1 0 35%;
     order: -2;
   }
 
   .nav-link {
     padding-inline: 7px;
     font-size: 0.9rem;
+  }
+
+  .nav-link[href='/about'] {
+    order: -1;
+    margin-right: 8px;
   }
 
   .nav-link.log-out {

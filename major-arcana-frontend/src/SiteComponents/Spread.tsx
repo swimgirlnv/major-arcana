@@ -6,6 +6,7 @@ import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
 import { functions } from '../../firebase';
 import { drawCards } from '../cards';
+import { getReadingSigns, ReadingSigns } from '../profile';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
 import TarotCard from './TarotCard';
@@ -22,7 +23,10 @@ type Props = {
   positions: string[];
 }
 
-const getReading = httpsCallable<{ spread: string; cards: { id: number; reversed: boolean }[] }, { reading: string }>(
+const getReading = httpsCallable<
+  { spread: string; cards: { id: number; reversed: boolean }[]; astrology?: ReadingSigns },
+  { reading: string }
+>(
   functions,
   'getReading',
   { timeout: 120_000 },
@@ -44,7 +48,12 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
     setStatus('loading');
     setReading('Waiting on the spirits...');
     try {
-      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })) });
+      const astrology = await getReadingSigns();
+      const result = await getReading({
+        spread,
+        cards: cards.map(({ id, reversed }) => ({ id, reversed })),
+        ...(astrology && { astrology }),
+      });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {

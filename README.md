@@ -40,3 +40,13 @@ firebase deploy --only functions,firestore
 ## The journal
 
 Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.
+
+## Birth charts and horoscopes
+
+The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astrology`, which only that person can reach. The site works out the chart in the browser (`major-arcana-frontend/src/astrology.ts`, with the astronomy-engine package) and sends the backend only the names of signs, planets and the angles between them. Birth dates, times and places never go to Claude.
+
+`getHoroscope` writes one horoscope a day for each person, saved at `users/{uid}/horoscopes/{date}`. It counts toward the same daily limits as readings.
+
+The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
+
+To publish this, deploy the functions and Firestore rules before the site.
