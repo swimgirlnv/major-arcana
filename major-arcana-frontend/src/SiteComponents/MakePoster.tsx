@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ALL_CARDS } from '../minorCards';
 import { drawPoster, LOOK_KEYS, LOOKS, Poster, POSTER_HEIGHT, POSTER_WIDTH, posterLines, PosterLook } from '../poster';
 import { readerName } from '../readers';
+import { findSpread } from '../spreads';
 import './MakePoster.css';
 
 type Props = {
   reading: {
+    spread: string;
     title: string;
     positions: string[];
     cards: { id: number; reversed: boolean }[];
@@ -30,7 +32,10 @@ function PosterMaker({ reading, date }: Props) {
   const [line, setLine] = useState(lines.length - 1);
   const [picture, setPicture] = useState<Picture>();
   const [problem, setProblem] = useState('');
-  const { title, cards, positions, question } = reading;
+  const { cards, positions, question } = reading;
+  // A saved cosmic match is titled with the other person's name, which a shared
+  // poster shouldn't show.
+  const title = findSpread(reading.spread)?.title ?? reading.title;
 
   useEffect(() => {
     let current = true;

@@ -7,6 +7,17 @@ export const SPREADS: Record<string, Spread> = {
     request: "Do a daily tarot reading.",
     positions: ["the morning", "the afternoon", "the evening"],
   },
+  cosmicMatch: {
+    request:
+      "Do a tarot reading about the connection between the person and someone in their life. Read the cards for the two of them as a pair. A hard card about the other one is a mood or a habit to be kind about, never a verdict on who they are.",
+    positions: [
+      "what the person brings to the connection",
+      "what the other one brings",
+      "the spark between them",
+      "what the two of them could work on",
+      "where the connection could go",
+    ],
+  },
   moonlight: {
     request: "Do a tarot reading guided by tonight's moon.",
     positions: ["what to let go of", "what the moonlight shows them", "what to grow"],

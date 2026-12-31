@@ -1,0 +1,254 @@
+.match-body {
+  padding-bottom: 0;
+}
+
+.match-body .journal-message:empty {
+  display: none;
+}
+
+.match-body .stars-form {
+  margin-bottom: 72px;
+}
+
+.match-note {
+  max-width: 60ch;
+  margin: 0 auto 32px;
+  font-size: 1.1rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.match-alert {
+  font-weight: 700;
+}
+
+.match-alert:empty {
+  display: none;
+}
+
+/* Friends, a couple, a crush or family */
+.match-bonds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.match-bonds legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.match-bonds label {
+  position: relative;
+}
+
+.match-bonds input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.match-bonds span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.match-bonds input:checked + span {
+  background: var(--gold);
+  box-shadow: 3px 3px 0 var(--bark);
+}
+
+.match-bonds input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* The two of you, side by side on the waves */
+.match-pair {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  margin-bottom: 64px;
+  padding: clamp(24px, 4vw, 44px);
+  border: var(--outline);
+  border-radius: 36px;
+  background: url(../../assets/waves.webp) center / cover;
+  box-shadow: 8px 8px 0 var(--bark);
+  scroll-margin-top: 90px;
+}
+
+.match-pair figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.match-pair img {
+  width: 190px;
+  height: auto;
+  aspect-ratio: 190 / 326;
+  object-fit: fill;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--cream), 6px 6px 0 3px var(--bark);
+}
+
+.match-pair figure:first-child img { rotate: -4deg; }
+.match-pair figure:last-child img { rotate: 4deg; }
+
+.match-pair figcaption {
+  max-width: 190px;
+  padding: 6px 16px;
+  border: 2px solid var(--bark);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.match-pair b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.match-vibe {
+  padding: 28px clamp(16px, 3vw, 32px);
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--paper);
+  font-size: 1.15rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.match-vibe h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+  line-height: 1.1;
+  outline: none;
+}
+
+/* One panel for each planet that the two compare */
+.match-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 40px;
+  list-style: none;
+}
+
+.match-areas li {
+  flex: 1 1 300px;
+  max-width: 370px;
+  padding: 22px 24px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.match-areas h3 {
+  font-size: 1.4rem;
+}
+
+.match-areas p {
+  margin-top: 10px;
+}
+
+.match-areas .match-signs {
+  font-weight: 700;
+}
+
+.match-tone {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 14px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.match-tone.same { background: var(--gold); }
+.match-tone.easy { background: var(--mint); }
+.match-tone.spark { background: var(--peach); }
+.match-tone.mirror { background: var(--turquoise); }
+.match-tone.puzzle { background: var(--cream); }
+
+.match-body .chart-columns {
+  margin-top: 56px;
+}
+
+/* The two rings of planets */
+.match-body .wheel-planet { fill: var(--gold); }
+.match-body .wheel-planet.theirs { fill: var(--paper); }
+
+.match-body .wheel-line {
+  opacity: 0.35;
+}
+
+.wheel-link {
+  stroke: var(--orange);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.match-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.match-key span {
+  padding: 4px 16px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.match-key .yours { background: var(--gold); }
+.match-key .theirs { background: var(--paper); }
+
+.match-change {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  margin: 40px 0 72px;
+}
+
+.match-change button {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.match-cards-title {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 860px) {
+  .match-pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    justify-items: center;
+  }
+
+  .match-vibe {
+    grid-area: 1 / 1 / 2 / 3;
+    width: 100%;
+  }
+
+  .match-pair img {
+    width: min(190px, 90%);
+  }
+}

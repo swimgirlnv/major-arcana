@@ -1,5 +1,5 @@
 import { Body, Ecliptic, EclipticGeoMoon, GeoVector, SiderealTime, SunPosition } from 'astronomy-engine';
-import type { Profile, ReadingSigns } from './profile';
+import type { BirthDetails, ReadingSigns } from './profile';
 
 // The names of signs, planets, aspects and focuses must match
 // backend/functions/src/astrology.ts.
@@ -35,7 +35,7 @@ export const PLANETS = [
   { name: 'Pluto', glyph: '♇', meaning: 'how you transform' },
 ] as const;
 
-type PlanetName = (typeof PLANETS)[number]['name'];
+export type PlanetName = (typeof PLANETS)[number]['name'];
 
 export const FOCUSES = {
   love: 'Love',
@@ -52,7 +52,8 @@ const ASPECTS = [
   { name: 'square', angle: 90 },
   { name: 'trine', angle: 120 },
   { name: 'opposite', angle: 180 },
-];
+] as const;
+export type AspectName = (typeof ASPECTS)[number]['name'];
 const MAX_ORB = 3;
 // backend/functions/src/astrology.ts has the same limit.
 const MAX_ASPECTS = 6;
@@ -137,7 +138,7 @@ export function zonedTime(date: string, time: string, timeZone: string): Date {
 }
 
 // The earliest and latest moment that the birth details allow.
-function birthWindow({ birthDate, birthTime, birthPlace }: Profile): [Date, Date] {
+function birthWindow({ birthDate, birthTime, birthPlace }: BirthDetails): [Date, Date] {
   if (!birthPlace) {
     // The date runs from 14 hours ahead of UTC to 12 hours behind it.
     const midnight = Date.parse(`${birthDate}T00:00:00Z`);
@@ -151,8 +152,8 @@ function birthWindow({ birthDate, birthTime, birthPlace }: Profile): [Date, Date
   return [moment, moment];
 }
 
-export function birthChart(profile: Profile): Chart {
-  const [start, end] = birthWindow(profile);
+export function birthChart(details: BirthDetails): Chart {
+  const [start, end] = birthWindow(details);
   const placements = PLANETS.map(({ name }) => {
     const from = longitudeOf(name, start);
     const moved = difference(from, longitudeOf(name, end));
@@ -163,7 +164,7 @@ export function birthChart(profile: Profile): Chart {
       ...(signs.length === 1 && Math.abs(moved) < 3 && { longitude: wrap(from + moved / 2) }),
     };
   });
-  const { birthTime, birthPlace } = profile;
+  const { birthTime, birthPlace } = details;
   return {
     placements,
     ...(birthTime && birthPlace && { rising: risingLongitude(start, birthPlace.lat, birthPlace.lng) }),
@@ -171,7 +172,7 @@ export function birthChart(profile: Profile): Chart {
 }
 
 // The sign's name, or undefined when it could be either of two.
-function certainSign(chart: Chart, planet: PlanetName): string | undefined {
+export function certainSign(chart: Chart, planet: PlanetName): string | undefined {
   const { signs } = chart.placements.find((placement) => placement.planet === planet)!;
   return signs.length === 1 ? SIGNS[signs[0]].name : undefined;
 }
@@ -186,37 +187,42 @@ export function readingSigns(chart: Chart): ReadingSigns | undefined {
   };
 }
 
+type Point = { planet: PlanetName; longitude?: number };
+export type Aspect = { from: PlanetName; aspect: AspectName; to: PlanetName };
+
+// The angles that planets in one list make with those in another, closest first.
+export function aspectsBetween(from: Point[], to: Point[]): Aspect[] {
+  return from
+    .flatMap((a) => to.flatMap((b) => {
+      if (a.longitude === undefined || b.longitude === undefined) return [];
+      const apart = Math.abs(difference(a.longitude, b.longitude));
+      return ASPECTS
+        .map(({ name, angle }) => ({ from: a.planet, aspect: name, to: b.planet, orb: Math.abs(apart - angle) }))
+        .filter(({ orb }) => orb <= MAX_ORB);
+    }))
+    .sort((a, b) => a.orb - b.orb)
+    .map(({ from, aspect, to }) => ({ from, aspect, to }));
+}
+
 // Compares the sky at noon on `date` (local time) with the birth chart.
 export function skyFor(chart: Chart, date: string, focus: Focus | null): Sky {
   const noon = new Date(`${date}T12:00:00`);
   const transits = PLANETS.map(({ name }) => {
     const longitude = longitudeOf(name, noon);
     const tomorrow = longitudeOf(name, new Date(noon.getTime() + DAY_MS));
-    return { name, longitude, retrograde: difference(longitude, tomorrow) < 0 };
+    return { planet: name, longitude, retrograde: difference(longitude, tomorrow) < 0 };
   });
-  const aspects = transits.flatMap((transit) =>
-    chart.placements.flatMap(({ planet, longitude }) => {
-      if (longitude === undefined) return [];
-      const apart = Math.abs(difference(transit.longitude, longitude));
-      return ASPECTS
-        .map(({ name, angle }) => ({
-          transit: transit.name, aspect: name, natal: planet, orb: Math.abs(apart - angle),
-        }))
-        .filter(({ orb }) => orb <= MAX_ORB);
-    }),
-  );
   return {
     ...(chart.rising !== undefined && { rising: SIGNS[signIndex(chart.rising)].name }),
     natal: chart.placements
       .filter(({ signs }) => signs.length === 1)
       .map(({ planet, signs }) => ({ body: planet, sign: SIGNS[signs[0]].name })),
-    transits: transits.map(({ name, longitude, retrograde }) => (
-      { body: name, sign: SIGNS[signIndex(longitude)].name, retrograde }
+    transits: transits.map(({ planet, longitude, retrograde }) => (
+      { body: planet, sign: SIGNS[signIndex(longitude)].name, retrograde }
     )),
-    aspects: aspects
-      .sort((a, b) => a.orb - b.orb)
+    aspects: aspectsBetween(transits, chart.placements)
       .slice(0, MAX_ASPECTS)
-      .map(({ transit, aspect, natal }) => ({ transit, aspect, natal })),
+      .map(({ from, aspect, to }) => ({ transit: from, aspect, natal: to })),
     ...(focus && { focus }),
   };
 }

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button, Card, CardBody } from '@chakra-ui/react';
 import { DrawnCard } from '../cards';
 import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
+import type { Match } from '../match';
 import { errorText, getReading } from '../reading';
 import { CATEGORIES, SpreadInfo } from '../spreads';
 import AskReader from './AskReader';
@@ -20,9 +21,17 @@ type Props = {
   spread: SpreadInfo;
   // The key of the category it belongs to, which colors the heading.
   category: string;
+  // Goes between the heading and the cards.
+  children?: ReactNode;
+  // False hides the cards until the page has what it needs.
+  isReady?: boolean;
+  // The two charts, for a cosmic match.
+  match?: Match;
+  // What the journal calls the reading, if not the spread's title.
+  savedTitle?: string;
 }
 
-function Spread({ spread, category }: Props) {
+function Spread({ spread, category, children, isReady = true, match, savedTitle }: Props) {
   const { key, title, description, positions } = spread;
   const { name: categoryName, card: categoryCard } = CATEGORIES.find((found) => found.key === category)!;
   // SurpriseMe sets this when it picked the spread.
@@ -53,7 +62,7 @@ function Spread({ spread, category }: Props) {
     setStatus('loading');
     setReading(`${READERS[reader].name} is looking at your cards...`);
     try {
-      const result = await getReading({ spread: key, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...asked });
+      const result = await getReading({ spread: key, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...(match && { match }), ...asked });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
@@ -81,16 +90,17 @@ function Spread({ spread, category }: Props) {
       >
         {isSurprise && <p className="surprise-pick">The deck picked this one for you. <SurpriseMe className="text-link" /></p>}
         <p>{description}</p>
-        <FlipCardPrompt />
+        {isReady && <FlipCardPrompt />}
       </PageHero>
-      <AskReader
+      {children}
+      {isReady && <AskReader
         question={question}
         onQuestion={setQuestion}
         reader={reader}
         onReader={setReader}
         disabled={status !== 'ready'}
-      />
-      {!cards.length ? (
+      />}
+      {isReady && (!cards.length ? (
         <ShuffleRitual positions={positions} onDeal={setCards} />
       ) : (
         <div className="content-box dealt" ref={cardsRef} tabIndex={-1} aria-label="Your cards" role="group">
@@ -103,7 +113,7 @@ function Spread({ spread, category }: Props) {
             />
           ))}
         </div>
-      )}
+      ))}
       <div className="reading" hidden={!cards.length}>
         <Card maxW="lg" w="100%" boxShadow="none">
           <Button
@@ -118,7 +128,7 @@ function Spread({ spread, category }: Props) {
             <ReadingActions
               entry={{
                 spread: key,
-                title,
+                title: savedTitle ?? title,
                 positions,
                 cards: cards.map(({ id, reversed }) => ({ id, reversed })),
                 reading,

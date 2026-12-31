@@ -25,7 +25,14 @@ import Quiz from './routes/Quiz/Quiz';
 // Loaded only when opened, because the star chart maths is large.
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
 const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
+const CosmicMatch = lazy(() => import('./routes/Match/CosmicMatch'));
 const Astrology = lazy(() => import('./routes/Astrology/Astrology'));
+
+// Spreads with a page of their own, by key.
+const SPECIAL_SPREADS: Record<string, typeof Moonlight | undefined> = {
+  moonlight: Moonlight,
+  cosmicMatch: CosmicMatch,
+};
 
 function App() {
   // undefined until Firebase has checked for a saved login.
@@ -53,12 +60,13 @@ function App() {
             ))}
             {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
               const props = { spread, category: category.key };
+              const Special = SPECIAL_SPREADS[spread.key];
               return (
                 <Route
                   key={spread.key}
                   path={spreadPath(spread)}
-                  element={spread.key === 'moonlight'
-                    ? <Suspense fallback={<div className="page" />}><Moonlight {...props} /></Suspense>
+                  element={Special
+                    ? <Suspense fallback={<div className="page" />}><Special {...props} /></Suspense>
                     : <Spread key={spread.key} {...props} />}
                 />
               );

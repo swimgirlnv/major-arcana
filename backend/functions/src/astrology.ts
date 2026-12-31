@@ -7,11 +7,11 @@ export const SIGNS = [
   "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
 ];
-const BODIES = [
+export const BODIES = [
   "Sun", "Moon", "Mercury", "Venus", "Mars",
   "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto",
 ];
-const ASPECTS = ["conjunct", "sextile", "square", "trine", "opposite"];
+export const ASPECTS = ["conjunct", "sextile", "square", "trine", "opposite"];
 const FOCUSES: Record<string, string> = {
   love: "love and relationships",
   career: "work and career",
@@ -23,18 +23,18 @@ const MAX_ASPECTS = 6;
 
 type Fields = Record<string, unknown>;
 
-function fields(value: unknown): Fields {
+export function fields(value: unknown): Fields {
   return (value ?? {}) as Fields;
 }
 
-function oneOf(list: string[], value: unknown): string {
+export function oneOf(list: string[], value: unknown): string {
   if (typeof value !== "string" || !list.includes(value)) {
     throw new HttpsError("invalid-argument", "That isn't a valid star chart.");
   }
   return value;
 }
 
-function listOf(value: unknown, max: number): Fields[] {
+export function listOf(value: unknown, max: number): Fields[] {
   if (!Array.isArray(value) || value.length > max) {
     throw new HttpsError("invalid-argument", "That isn't a valid star chart.");
   }

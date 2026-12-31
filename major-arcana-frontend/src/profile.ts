@@ -13,13 +13,16 @@ import type { Focus, Sky } from './astrology';
 
 // Stored at users/{uid}/profile/astrology. backend/firestore.rules lists the
 // allowed fields, so change both together.
-export type Profile = {
+export type Profile = BirthDetails & {
   name: string;
+  focus: Focus | null;
+  useInReadings: boolean;
+};
+
+export type BirthDetails = {
   birthDate: string; // YYYY-MM-DD
   birthTime: string | null; // HH:MM, in the birthplace's local time
   birthPlace: BirthPlace | null;
-  focus: Focus | null;
-  useInReadings: boolean;
 };
 
 export type BirthPlace = { name: string; lat: number; lng: number; timeZone: string };
