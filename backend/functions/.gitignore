@@ -8,3 +8,5 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+# Holds OWNER_UID. See the README.
+.env*

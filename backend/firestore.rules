@@ -2,8 +2,12 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Only members can use the site. backend/functions/src/members.ts sets this
+    // when someone joins with an invite.
     function isOwner(uid) {
-      return request.auth != null && request.auth.uid == uid;
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.get('member', false) == true;
     }
 
     // Birth details and choices for horoscopes. Each person can reach only
@@ -151,7 +155,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // Everything else, such as readingCounts, is for the backend only.
+    // Everything else, such as readingCounts and the invite, is for the backend only.
     match /{document=**} {
       allow read, write: if false;
     }
