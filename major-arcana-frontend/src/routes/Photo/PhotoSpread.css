@@ -143,6 +143,10 @@
   accent-color: var(--orange);
 }
 
+.found-cards:disabled .text-link {
+  opacity: 0.4;
+}
+
 /* Two cards to a row on phones */
 @media (max-width: 520px) {
   .found-cards ol {
