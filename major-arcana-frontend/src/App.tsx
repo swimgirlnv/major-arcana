@@ -12,6 +12,7 @@ import PhotoSpread from './routes/Photo/PhotoSpread';
 import CategoryPage from './routes/Spreads/CategoryPage';
 import Spread from './SiteComponents/Spread';
 import { CATEGORIES, spreadPath } from './spreads';
+import BuildSpread from './routes/Build/BuildSpread';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
@@ -61,6 +62,7 @@ function App() {
               );
             }))}
             <Route path="/photo" element={<PhotoSpread />} />
+            <Route path="/build" element={<BuildSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />

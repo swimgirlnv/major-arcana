@@ -53,7 +53,13 @@
   box-shadow: var(--lift);
 }
 
-.home-photo > div {
+.home-photo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.home-photo > div:first-child {
   flex: 1 1 300px;
 }
 

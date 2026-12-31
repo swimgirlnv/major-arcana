@@ -1,5 +1,6 @@
 import './Tips.css';
 import { Card, CardHeader, CardBody, CardFooter, Image } from '@chakra-ui/react'
+import { CARDS } from '../../cards';
 
 function CardLibrary(){
 
@@ -9,7 +10,7 @@ return (
         <Card>
           <CardHeader>0 - The Fool</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/kBNeNZj.jpg" alt="the fool" loading="lazy" />
+            <Image src={CARDS[0].image} alt="the fool" loading="lazy" />
           </CardBody>
           <CardFooter>
             The fool ventures into the unkown. They may not know where they are going, but they know they cannot prepare for every circumstance.
@@ -22,7 +23,7 @@ return (
         <Card>
           <CardHeader>1 - The Magician</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/uxKUjWq.jpg" alt="the magician" loading="lazy" />
+            <Image src={CARDS[1].image} alt="the magician" loading="lazy" />
           </CardBody>
           <CardFooter>
             Weild your own power carefully. Manifest your desires without hurting others. You are equipped with everything 
@@ -35,7 +36,7 @@ return (
         <Card>
           <CardHeader>2 - The High Priestess</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/oQw5qID.jpg" alt="the high priestess" loading="lazy" />
+            <Image src={CARDS[2].image} alt="the high priestess" loading="lazy" />
           </CardBody>
           <CardFooter>
             You likely know what was and is, but may be doubting your sense of what will be. Listen to your heart, your instincts are correct.
@@ -46,7 +47,7 @@ return (
         <Card>
           <CardHeader>3 - The Empress</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/BZ3AxR8.jpg" alt="the empress" loading="lazy" />
+            <Image src={CARDS[3].image} alt="the empress" loading="lazy" />
           </CardBody>
           <CardFooter>
             You likely know hwat was and is, but may be doubting your sense of what will be. Listen to your heart, your instincts are correct.
@@ -57,7 +58,7 @@ return (
         <Card>
           <CardHeader>4 - The Emperor</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/wgKDISa.jpg" alt="the emperor" loading="lazy" />
+            <Image src={CARDS[4].image} alt="the emperor" loading="lazy" />
           </CardBody>
           <CardFooter>
             You may be assuming a role of authority. This can take many forms, but comes with a warning: Power can corrupt. 
@@ -69,7 +70,7 @@ return (
         <Card>
           <CardHeader>5 - The Hierophant</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/MtZuLBR.jpg" alt="the hierophant" loading="lazy" />
+            <Image src={CARDS[5].image} alt="the hierophant" loading="lazy" />
           </CardBody>
           <CardFooter>
             You may need to adopt the role of learner, soaking up everythign you can about your chosen path.
@@ -81,7 +82,7 @@ return (
         <Card>
           <CardHeader>6 - The Lovers</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/yjoFaht.jpg" alt="the lovers" loading="lazy" />
+            <Image src={CARDS[6].image} alt="the lovers" loading="lazy" />
           </CardBody>
           <CardFooter>
             Represents a moment of choice, a chance to follow your heart and take a hold of your destiny. Whatever relationship is at hand, 
@@ -93,7 +94,7 @@ return (
         <Card>
           <CardHeader>7 - The Chariot</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/R4Cia7f.jpg" alt="the chariot" loading="lazy" />
+            <Image src={CARDS[7].image} alt="the chariot" loading="lazy" />
           </CardBody>
           <CardFooter>
             The stamina you need to see your journey through, steered by a loyal heart. If you remain determined and banish self doubt,
@@ -105,7 +106,7 @@ return (
         <Card>
           <CardHeader>8 - Strength</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/9hjbeQs.jpg" alt="strength" loading="lazy" />
+            <Image src={CARDS[8].image} alt="strength" loading="lazy" />
           </CardBody>
           <CardFooter>
             You are being guided to never back down from a challenge. Although you may be entering (or in the midst of) a difficult time,
@@ -117,7 +118,7 @@ return (
         <Card>
           <CardHeader>9 - The Hermit</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/1xv83oc.jpg" alt="the hermit" loading="lazy" />
+            <Image src={CARDS[9].image} alt="the hermit" loading="lazy" />
           </CardBody>
           <CardFooter>
             No growth is possible without a period of dormancy. Retreat from your everyday life and pause your routine. 
@@ -129,7 +130,7 @@ return (
         <Card>
           <CardHeader>10 - Wheel of Fortune</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/ZhPLwKb.jpg" alt="the wheel of fortune" loading="lazy" />
+            <Image src={CARDS[10].image} alt="the wheel of fortune" loading="lazy" />
           </CardBody>
           <CardFooter>
             Even though things may seem peaceful at the moment, you never know what tomorrow brings. The only constant in life is change. 
@@ -142,7 +143,7 @@ return (
         <Card>
           <CardHeader>11 - Justice</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/i7qXyRH.jpg" alt="justice" loading="lazy" />
+            <Image src={CARDS[11].image} alt="justice" loading="lazy" />
           </CardBody>
           <CardFooter>
             Honor your perceptions and stand by your actions. Justice will be served to those who have wronged you, restoring order.
@@ -153,7 +154,7 @@ return (
         <Card>
           <CardHeader>12 - The Hanged One</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/ais6tL0.jpg" alt="the hanged one" loading="lazy" />
+            <Image src={CARDS[12].image} alt="the hanged one" loading="lazy" />
           </CardBody>
           <CardFooter>
             You are in a situation where you are unhappy, dissatisfied, or can't make a decision. Stop pressuring yourself to control the outcome,
@@ -165,7 +166,7 @@ return (
       <Card>
           <CardHeader>13 - Death</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/HUeFSOK.jpg" alt="death" loading="lazy" />
+            <Image src={CARDS[13].image} alt="death" loading="lazy" />
           </CardBody>
           <CardFooter>
             Take this as an opportunity to explore how loss can yield gain. So ends a phase of your life. 
@@ -177,7 +178,7 @@ return (
         <Card>
           <CardHeader>14 - Temperance</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/jcc7PfI.jpg" alt="temperance" loading="lazy" />
+            <Image src={CARDS[14].image} alt="temperance" loading="lazy" />
           </CardBody>
           <CardFooter>
             Moderation is the key to success, so get involved (but not too involved!). Practice patience with yourself and know you
@@ -189,7 +190,7 @@ return (
         <Card>
           <CardHeader>15 - The Devil</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/m06KaU3.jpg" alt="the devil" loading="lazy" />
+            <Image src={CARDS[15].image} alt="the devil" loading="lazy" />
           </CardBody>
           <CardFooter>
             Examine your attachments and break free from unhealthy addictions. You may be giving in to your darker nature, which, if 
@@ -201,7 +202,7 @@ return (
         <Card>
           <CardHeader>16 - The Tower</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/lc1SBja.jpg" alt="the tower" loading="lazy" />
+            <Image src={CARDS[16].image} alt="the tower" loading="lazy" />
           </CardBody>
           <CardFooter>
             Acts of destruction make way for radical creation. Something in your life - perhaps something you never expected to collapse - has 
@@ -214,7 +215,7 @@ return (
         <Card>
           <CardHeader>17 - The Star</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/nk45mdx.jpg" alt="the star" loading="lazy" />
+            <Image src={CARDS[17].image} alt="the star" loading="lazy" />
           </CardBody>
           <CardFooter>
             You may find yourself entering a time of significant spiritual or emotional abundance, allowing you access to your true potential.
@@ -225,7 +226,7 @@ return (
         <Card>
           <CardHeader>18 - The Moon</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/NVEH8OV.jpg" alt="the moon" loading="lazy" />
+            <Image src={CARDS[18].image} alt="the moon" loading="lazy" />
           </CardBody>
           <CardFooter>
             You may be seeking information. Don't trust what you see at a glance, there may be some context missing. Ask more questions
@@ -237,7 +238,7 @@ return (
         <Card>
           <CardHeader>19 - The Sun</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/ytr3zRb.jpg" alt="the sun" loading="lazy" />
+            <Image src={CARDS[19].image} alt="the sun" loading="lazy" />
           </CardBody>
           <CardFooter>
             You are due for a welcome reprieve. Be fearless and vibrant facing down anyone who tries to diminish your great deeds.
@@ -248,7 +249,7 @@ return (
         <Card>
           <CardHeader>20 - Judgement</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/NmKJCxW.jpg" alt="judgement" loading="lazy" />
+            <Image src={CARDS[20].image} alt="judgement" loading="lazy" />
           </CardBody>
           <CardFooter>
             You are being summoned to answer the call of your highest self and commit to an elevated purpose. There is an opportunity coming 
@@ -260,7 +261,7 @@ return (
         <Card>
           <CardHeader>21 - The World</CardHeader>
           <CardBody>
-            <Image src="https://i.imgur.com/gCj43zX.jpg" alt="the world" loading="lazy" />
+            <Image src={CARDS[21].image} alt="the world" loading="lazy" />
           </CardBody>
           <CardFooter>
             You have reached your goal (or nearly so) and are understandably bursting with pride. All the sleepless nights, sacrifices, and hard

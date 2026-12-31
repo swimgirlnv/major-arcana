@@ -7,7 +7,7 @@ import { CATEGORIES } from '../spreads';
 function TarotSpreads() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isActive = pathname === '/photo' || CATEGORIES.some(({ key }) => pathname.toLowerCase() === `/${key}`);
+  const isActive = ['/photo', '/build'].includes(pathname) || CATEGORIES.some(({ key }) => pathname.toLowerCase() === `/${key}`);
 
   return (
     <Menu>
@@ -21,6 +21,7 @@ function TarotSpreads() {
           </MenuItem>
         ))}
         <MenuItem className="photo" onClick={() => navigate('/photo')}>Your Own Cards</MenuItem>
+        <MenuItem className="build" onClick={() => navigate('/build')}>Build Your Own</MenuItem>
       </MenuList>
     </Menu>
   );

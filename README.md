@@ -55,6 +55,10 @@ Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads a
 
 On `/photo`, people take a picture of a spread they laid out themselves. `readSpreadPhoto` asks Claude which cards are in it, the person corrects any mistakes, and `getReading` gives the reading. The photo goes to Claude but isn't stored. These spreads can include the 56 minor arcana, listed in `major-arcana-frontend/src/minorCards.ts` and `backend/functions/src/cards.ts`. Keep the two lists the same.
 
+## Build your own spread
+
+On `/build`, people name a spread, write what each card stands for, find each card with a search (`src/cardSearch.ts`) and choose upright or reversed. `getReading` reads it as the `custom` spread, and the journal saves it like any other. Deploy the functions before the site, or these readings will fail.
+
 ## The card of the day
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
@@ -68,6 +72,10 @@ The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astro
 The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
 
 To publish this, deploy the functions and Firestore rules before the site.
+
+## Card art
+
+The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. Each minor arcana suit shares one painting.
 
 ## The moon and hidden surprises
 
