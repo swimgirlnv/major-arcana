@@ -24,7 +24,7 @@ export const CARDS = [
   { name: "The Sun", upright: "Pleasure, rebirth, light", reverse: "Negativity, arrogance, carelessness" },
   { name: "Judgment", upright: "Liberation, redemption, awakening", reverse: "Doubt, punishment, destruction" },
   { name: "The World", upright: "Arriving, life, spontaneity", reverse: "Incompletion, emptiness, lack of closure" },
-  // The Minor Arcana, which only turn up in photos of people's own spreads.
+  // The Minor Arcana, which only turn up in people's own spreads.
   { name: "Ace of Wands", upright: "Inspiration, spark, new venture", reverse: "Delays, false start, lack of drive" },
   { name: "Two of Wands", upright: "Planning, choices, bold vision", reverse: "Fear of change, playing safe, indecision" },
   { name: "Three of Wands", upright: "Expansion, foresight, progress", reverse: "Setbacks, delays, short sight" },

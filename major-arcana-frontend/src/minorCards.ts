@@ -2,7 +2,7 @@ import { CARDS, TarotCardInfo } from './cards';
 import { drawMinorCard, Suit } from './minorCardArt';
 
 // The Minor Arcana. The site deals only the Major Arcana, so these turn up only
-// in photos of people's own spreads. Ids carry on from cards.ts, and must match
+// in people's own spreads. Ids carry on from cards.ts, and must match
 // backend/functions/src/cards.ts.
 const MINOR_CARDS: { id: number; suit: Suit; rank: string; name: string; upright: string; reverse: string }[] = [
   { id: 22, suit: "Wands", rank: "Ace", name: "Ace of Wands", upright: "Inspiration, spark, new venture", reverse: "Delays, false start, lack of drive" },

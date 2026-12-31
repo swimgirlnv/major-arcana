@@ -10,6 +10,7 @@ import JournalEntry from './routes/Journal/JournalEntry';
 import Patterns from './routes/Journal/Patterns';
 import About from './routes/About/About';
 import PhotoSpread from './routes/Photo/PhotoSpread';
+import BuildSpread from './routes/Build/BuildSpread';
 
 // Love Imports
 import Love from './routes/Love/Love';
@@ -58,6 +59,7 @@ function App() {
             <Route path="/love" element={<Love />} />
             <Route path="/daily" element={<Daily />} />
             <Route path="/photo" element={<PhotoSpread />} />
+            <Route path="/build" element={<BuildSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<JournalEntry />} />

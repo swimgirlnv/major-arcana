@@ -47,6 +47,10 @@ Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads a
 
 On `/photo`, people take a picture of a spread they laid out themselves. `readSpreadPhoto` asks Claude which cards are in it, the person corrects any mistakes, and `getReading` gives the reading. The photo goes to Claude but isn't stored. These spreads can include the 56 minor arcana, listed in `major-arcana-frontend/src/minorCards.ts` and `backend/functions/src/cards.ts`. Keep the two lists the same.
 
+## Build your own spread
+
+On `/build`, people name a spread, write what each card stands for, find each card with a search (`src/cardSearch.ts`) and choose upright or reversed. `getReading` reads it as the `custom` spread, and the journal saves it like any other. Deploy the functions before the site, or these readings will fail.
+
 ## The card of the day
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
