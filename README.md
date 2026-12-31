@@ -81,7 +81,19 @@ Deploy from a folder that has this file, or nobody will be able to make links. T
 
 On `/profile` people change their name, email and password (`major-arcana-frontend/src/account.ts`, after asking for the password again). The name is the account's display name in Firebase Authentication, with a copy in the birth details. A new email only takes effect when the person opens the link sent to it; the words of that message are in Firebase console > Authentication > Templates. Everything is stored under the account's User UID, so a new email changes nothing else.
 
-`deleteAccount` (`backend/functions/src/account.ts`) deletes an account, everything under `users/{uid}` and the person's Stripe customer, which cancels their level. It refuses the owner's account. Anything new that belongs to a person should go under `users/{uid}` too, so that it's deleted with the rest.
+`deleteAccount` (`backend/functions/src/account.ts`) deletes an account, everything under `users/{uid}`, their place on friends' lists and in group spreads, and the person's Stripe customer, which cancels their level. It refuses the owner's account. Anything new that belongs to a person should go under `users/{uid}` too, so that it's deleted with the rest.
+
+## Friends
+
+On `/friends` people add friends, compare signs and do spreads together. `backend/functions/src/friends.ts` and `groups.ts` do the work.
+
+A friendship starts with a link that one person makes and the other opens and agrees to. Each link adds one friend and lasts 30 days, at `friendLinks/{code}`. Each side of a friendship is at `users/{uid}/friends/{friend uid}`, which only the backend can reach.
+
+Comparing takes a yes from the friend whose signs are shown, given for each friend and off until they tick it (`sharesStars`). The site keeps the names of a person's signs at `users/{uid}/profile/signs` whenever birth details are saved, and `getFriendStars` sends only those. Birth dates, times, places and exact planet positions never go to another person, because any of them would give the birth date away. A love match needs both people to be 18, which the backend checks.
+
+A spread together is at `groupSpreads/{id}`: a card for each person and a few for the group. Its members can read it, and only the backend changes it. People turn their own card and any of the group's, and whoever started it can turn the rest and ask for the reading, which uses one of their readings. Claude gets the numbers [1], [2] and so on instead of names, and the site puts the names back. To add a group spread, add it to `groups.ts` in both the backend and the site, with the same number of shared cards.
+
+Deploy the functions and rules before the site, or saving birth details will fail.
 
 ## Add a spread
 

@@ -60,7 +60,7 @@ function NewGroup() {
         cards={[21, 7, 8]}
         before={<Link className="hero-back" to="/friends">Your friends</Link>}
       >
-        <p>{names?.length ? `For you and ${listNames(names)}. ` : ''}Everyone turns a card of their own, then there are a few for the group.</p>
+        <p>{names?.length ? `For ${listNames(['you', ...names])}. ` : ''}Everyone turns a card of their own, then there are a few for the group.</p>
       </PageHero>
       <div className="page-body group-new">
         <fieldset className="group-options" disabled={busy}>

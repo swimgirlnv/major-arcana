@@ -49,13 +49,15 @@ function OneFriend({ friend, yours, useInReadings }: { friend: FriendStars; your
       } catch (error) {
         console.error(error);
         setProblem(friendProblem(error));
-        return;
-      } finally {
         setBusy(false);
+        return;
       }
     }
     // Choosing one starts the cards over, which loses the keyboard's place.
-    flushSync(() => setBond(next));
+    flushSync(() => {
+      setBusy(false);
+      setBond(next);
+    });
     document.querySelector<HTMLElement>('.friend-bonds :checked')?.focus({ preventScroll: true });
   };
 

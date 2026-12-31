@@ -128,7 +128,7 @@ function Friends() {
             <p role="alert" className="friends-problem">{problem}</p>
             <div className="friend-choices">
               <p role="status">
-                {picked.length === 0 ? `Pick up to ${MAX_PICKED} friends.` : `You and ${listNames(pickedNames)}`}
+                {picked.length === 0 ? `Pick up to ${MAX_PICKED} friends.` : listNames(['You', ...pickedNames])}
               </p>
               <button type="button" className="groovy-button" disabled={!picked.length} onClick={() => navigate(`/friends/match/${picked.join(',')}`)}>
                 Check compatibility

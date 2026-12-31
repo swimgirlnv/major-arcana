@@ -220,6 +220,7 @@
 
 .group-options legend {
   width: 100%;
+  font-family: var(--display);
 }
 
 .group-options label {
@@ -274,7 +275,7 @@
   align-items: center;
   gap: 8px;
   max-width: 60ch;
-  margin: 0 auto;
+  margin: 28px auto 0;
   font-size: 1.1rem;
   text-align: center;
 }
