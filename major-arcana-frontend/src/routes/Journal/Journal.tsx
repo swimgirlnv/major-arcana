@@ -41,6 +41,11 @@ function Journal() {
             <Link className="groovy-button" to="/daily">Try a daily spread</Link>
           </div>
         )}
+        {entries.length > 0 && (
+          <div className="journal-patterns-link">
+            <Link className="groovy-button" to="/journal/patterns">See your patterns</Link>
+          </div>
+        )}
         <div className="journal-grid">
           {entries.map((entry) => (
             <Link key={entry.id} className="tile journal-tile" to={`/journal/${entry.id}`}>

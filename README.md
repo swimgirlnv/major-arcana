@@ -41,6 +41,8 @@ firebase deploy --only functions,firestore
 
 Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.
 
+`/journal/patterns` shows the cards that turn up most, each month on a calendar, and the balance of the elements. It's worked out in the browser from every saved reading, by `src/patterns.ts`. `src/elements.ts` gives each card its element.
+
 ## Photos of spreads
 
 On `/photo`, people take a picture of a spread they laid out themselves. `readSpreadPhoto` asks Claude which cards are in it, the person corrects any mistakes, and `getReading` gives the reading. The photo goes to Claude but isn't stored. These spreads can include the 56 minor arcana, listed in `major-arcana-frontend/src/minorCards.ts` and `backend/functions/src/cards.ts`. Keep the two lists the same.

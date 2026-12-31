@@ -82,6 +82,12 @@ export async function listEntries(last?: QueryDocumentSnapshot) {
   };
 }
 
+// Returns every entry, newest first.
+export async function listAllEntries(): Promise<JournalEntry[]> {
+  const { docs } = await getDocs(query(readings(), orderBy('createdAt', 'desc')));
+  return docs.map(toEntry);
+}
+
 export async function getEntry(id: string): Promise<JournalEntry | null> {
   const snapshot = await getDoc(doc(readings(), id));
   return snapshot.exists() ? toEntry(snapshot) : null;
