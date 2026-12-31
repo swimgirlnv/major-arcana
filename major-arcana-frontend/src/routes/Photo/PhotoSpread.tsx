@@ -2,7 +2,7 @@ import { ChangeEvent, useRef, useState } from 'react';
 import { DEFAULT_READER, ReaderKey, READERS } from '../../readers';
 import { errorText, getReading, PhotoCard, readSpreadPhoto } from '../../reading';
 import AskReader from '../../SiteComponents/AskReader';
-import SaveReading from '../../SiteComponents/SaveReading';
+import ReadingActions from '../../SiteComponents/ReadingActions';
 import FoundCards from './FoundCards';
 import { shrinkPhoto } from './shrinkPhoto';
 import '../Journal/Journal.css';
@@ -137,7 +137,7 @@ function PhotoSpread() {
             <>
               <h2 className="section-title">{READERS[reader].name} says</h2>
               <p className="journal-panel">{reading}</p>
-              <SaveReading entry={{ ...spread, title: TITLE, reading }} />
+              <ReadingActions entry={{ ...spread, title: TITLE, reading }} />
             </>
           )}
         </div>
