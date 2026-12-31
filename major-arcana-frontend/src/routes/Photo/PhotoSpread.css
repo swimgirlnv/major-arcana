@@ -142,3 +142,18 @@
   height: 20px;
   accent-color: var(--orange);
 }
+
+/* Two cards to a row on phones */
+@media (max-width: 520px) {
+  .found-cards ol {
+    gap: 20px 14px;
+  }
+
+  .found-cards li {
+    width: calc(50% - 7px);
+  }
+
+  .found-cards select {
+    width: calc(100% - 16px);
+  }
+}
