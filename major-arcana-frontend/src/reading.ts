@@ -8,8 +8,10 @@ import type { ReaderKey } from './readers';
 type ReadingRequest = {
   spread: string;
   cards: { id: number; reversed: boolean }[];
-  // What each spot stands for. Only the "photo" spread sends these.
+  // What each spot stands for. Only the "photo" and "custom" spreads send these.
   positions?: string[];
+  // What the person called their "custom" spread.
+  name?: string;
   question?: string;
   reader: ReaderKey;
 };

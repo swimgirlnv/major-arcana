@@ -5,7 +5,7 @@ import { CARDS } from "./cards";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
 import { moonLine } from "./moon";
 import { parseQuestion, parseReader, QUESTION_RULES, questionLine, Reader, readerVoice } from "./readers";
-import { parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
+import { CUSTOM_SPREAD, parseCustomSpread, parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
 
 export { getHoroscope } from "./horoscope";
 export { readSpreadPhoto } from "./photo";
@@ -33,13 +33,16 @@ function isDrawnCard(card: unknown): card is DrawnCard {
 }
 
 function parseRequest(data: unknown): { system: string; prompt: string } {
-  const { spread: key, cards, positions, question, reader, astrology, moon } = (data ?? {}) as Record<string, unknown>;
+  const { spread: key, cards, positions, name: spreadName, question, reader, astrology, moon } =
+    (data ?? {}) as Record<string, unknown>;
   const spread =
     key === PHOTO_SPREAD
       ? parsePhotoSpread(positions)
-      : typeof key === "string" && Object.hasOwn(SPREADS, key)
-        ? SPREADS[key]
-        : undefined;
+      : key === CUSTOM_SPREAD
+        ? parseCustomSpread(positions, spreadName)
+        : typeof key === "string" && Object.hasOwn(SPREADS, key)
+          ? SPREADS[key]
+          : undefined;
   if (
     !spread ||
     !Array.isArray(cards) ||

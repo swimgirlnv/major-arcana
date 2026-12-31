@@ -1,7 +1,7 @@
 import { CARDS, cardPicture, TarotCardInfo } from './cards';
 
 // The Minor Arcana. The site deals only the Major Arcana, so these turn up only
-// in photos of people's own spreads. Ids carry on from cards.ts, and must match
+// in people's own spreads. Ids carry on from cards.ts, and must match
 // backend/functions/src/cards.ts.
 const MINOR_CARDS: Omit<TarotCardInfo, 'image'>[] = [
   { id: 22, name: "Ace of Wands", upright: "Inspiration, spark, new venture", reverse: "Delays, false start, lack of drive" },

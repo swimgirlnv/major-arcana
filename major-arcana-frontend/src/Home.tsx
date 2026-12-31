@@ -76,9 +76,12 @@ const Home: React.FC<Props> = () => {
         <section className="home-photo">
           <div>
             <h2>Got your own deck?</h2>
-            <p>Lay out your cards, take a picture and find out what they say about your question.</p>
+            <p>Lay out your cards, then take a picture or build the spread card by card, and find out what they say about your question.</p>
           </div>
-          <button className="groovy-button" onClick={() => navigate("/photo")}>Read my spread</button>
+          <div className="home-photo-buttons">
+            <button className="groovy-button" onClick={() => navigate("/photo")}>Take a picture</button>
+            <button className="groovy-button" onClick={() => navigate("/build")}>Build my spread</button>
+          </div>
         </section>
       </div>
     </div>

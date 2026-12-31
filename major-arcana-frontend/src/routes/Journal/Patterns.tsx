@@ -129,7 +129,7 @@ function MetCards({ draws }: { draws: Draw[] }) {
       </h2>
       <p className="patterns-lead">
         {met < CARDS.length && `${met === CARDS.length - 1 ? 'The last one is' : 'The rest are'} still waiting, face down. `}
-        {minor > 0 && `Your photos have also brought in ${plural(minor, 'Minor Arcana card')}.`}
+        {minor > 0 && `Your own spreads have also brought in ${plural(minor, 'Minor Arcana card')}.`}
       </p>
       <ul className="patterns-met">
         {CARDS.map(({ id, name, image }) => (

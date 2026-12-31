@@ -8,7 +8,7 @@ const CATEGORIES = ['Career', 'Daily', 'Love'];
 function TarotSpreads() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isActive = pathname === '/photo' || CATEGORIES.some((name) => pathname.toLowerCase() === `/${name.toLowerCase()}`);
+  const isActive = ['/photo', '/build'].includes(pathname) || CATEGORIES.some((name) => pathname.toLowerCase() === `/${name.toLowerCase()}`);
 
   return (
     <Menu>
@@ -22,6 +22,7 @@ function TarotSpreads() {
           </MenuItem>
         ))}
         <MenuItem className="photo" onClick={() => navigate('/photo')}>Your Own Cards</MenuItem>
+        <MenuItem className="build" onClick={() => navigate('/build')}>Build Your Own</MenuItem>
       </MenuList>
     </Menu>
   );
