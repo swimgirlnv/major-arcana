@@ -39,6 +39,9 @@ function Journal() {
             <h2 className="section-title">No saved readings yet</h2>
             <p>Get a reading, then choose "Save to journal" underneath it.</p>
             <Link className="groovy-button" to="/daily">Try a daily spread</Link>
+            <p>
+              Been pulling a card of the day? <Link className="text-link" to="/journal/patterns">See your patterns</Link>
+            </p>
           </div>
         )}
         {entries.length > 0 && (

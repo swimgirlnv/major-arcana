@@ -1,9 +1,9 @@
 import { Element, elementOf, ELEMENTS } from './elements';
 
-// One time cards were drawn, such as a saved reading.
+// One time cards were drawn: a saved reading or a card of the day.
 export type Draw = {
-  // Where to read more about it.
-  link: string;
+  // The saved reading's page. Missing for a card of the day, which has none.
+  link?: string;
   title: string;
   date: Date;
   cards: { id: number; reversed: boolean }[];

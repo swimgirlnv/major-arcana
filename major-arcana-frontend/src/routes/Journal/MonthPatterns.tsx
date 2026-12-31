@@ -31,6 +31,19 @@ function describeReversed(cards: Draw['cards']): string {
   return `, ${reversed === cards.length ? 'all' : reversed} of them reversed`;
 }
 
+function describeMonth(draws: Draw[]): string {
+  if (draws.length === 0) return 'No cards this month.';
+  const cards = draws.flatMap((draw) => draw.cards);
+  const readings = draws.filter(({ link }) => link).length;
+  const daily = draws.length - readings;
+  const sources = [
+    ...(readings ? [plural(readings, 'reading')] : []),
+    ...(daily ? [plural(daily, 'daily card')] : []),
+  ];
+  const drawn = readings ? `, with ${plural(cards.length, 'card')} in all` : '';
+  return `${joinNames(sources)}${drawn}${describeReversed(cards)}. ${describeCards(draws)}`;
+}
+
 function MonthPatterns({ draws }: { draws: Draw[] }) {
   const months = draws.map(({ date }) => monthOf(date));
   const first = Math.min(...months);
@@ -43,7 +56,6 @@ function MonthPatterns({ draws }: { draws: Draw[] }) {
   const monthName = start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   const dayCount = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
   const monthDraws = draws.filter(({ date }) => monthOf(date) === month);
-  const cards = monthDraws.flatMap((draw) => draw.cards);
   const drawsOn = (n: number) => monthDraws.filter(({ date }) => date.getDate() === n);
   const longDate = (n: number) => new Date(start.getFullYear(), start.getMonth(), n)
     .toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -61,9 +73,7 @@ function MonthPatterns({ draws }: { draws: Draw[] }) {
         <button type="button" className="groovy-button" onClick={() => step(1)} disabled={month >= last} aria-label="Later month">›</button>
       </div>
       <p className="patterns-lead">
-        {monthDraws.length === 0
-          ? 'No saved readings this month.'
-          : `${plural(monthDraws.length, 'reading')} and ${plural(cards.length, 'card')}${describeReversed(cards)}. ${describeCards(monthDraws)}`}
+        {describeMonth(monthDraws)}
       </p>
       <div className="patterns-calendar">
         {WEEKDAYS.map((name) => <span key={name} className="patterns-weekday" aria-hidden="true">{name}</span>)}
@@ -78,7 +88,7 @@ function MonthPatterns({ draws }: { draws: Draw[] }) {
               className="patterns-day"
               style={style}
               aria-pressed={day === n}
-              aria-label={`${longDate(n)}, ${plural(found.length, 'reading')}`}
+              aria-label={`${longDate(n)}, see what you drew`}
               onClick={() => setDay(day === n ? undefined : n)}
             >
               {n}
@@ -90,14 +100,14 @@ function MonthPatterns({ draws }: { draws: Draw[] }) {
       </div>
       <div className="patterns-day-draws" aria-live="polite">
         {day === undefined
-          ? monthDraws.length > 0 && <p>Pick a day with a card on it to see its readings.</p>
+          ? monthDraws.length > 0 && <p>Pick a day with a card on it to see what you drew.</p>
           : (
             <>
               <h3>{longDate(day)}</h3>
               <ul>
                 {drawsOn(day).map((draw) => (
-                  <li key={draw.link}>
-                    <Link className="text-link" to={draw.link}>{draw.title}</Link>
+                  <li key={draw.link ?? 'daily'}>
+                    {draw.link ? <Link className="text-link" to={draw.link}>{draw.title}</Link> : <strong>{draw.title}</strong>}
                     <span>{joinNames(draw.cards.map(({ id }) => ALL_CARDS[id].name))}</span>
                   </li>
                 ))}

@@ -41,7 +41,7 @@ firebase deploy --only functions,firestore
 
 Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.
 
-`/journal/patterns` shows the cards that turn up most, each month on a calendar, and the balance of the elements. It's worked out in the browser from every saved reading, by `src/patterns.ts`. `src/elements.ts` gives each card its element.
+`/journal/patterns` shows the cards that turn up most, each month on a calendar, and the balance of the elements. It's worked out in the browser from every saved reading and card of the day, by `src/patterns.ts`. `src/elements.ts` gives each card its element.
 
 ## Photos of spreads
 

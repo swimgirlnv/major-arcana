@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CARD_BACK, CARDS } from '../../cards';
+import { listDailyPulls } from '../../dailyPulls';
 import { ELEMENTS } from '../../elements';
 import { listAllEntries } from '../../journal';
 import { ALL_CARDS } from '../../minorCards';
@@ -15,13 +16,21 @@ const MOST_FOLLOWING = 5;
 const ENOUGH_FOR_ELEMENTS = 6;
 
 async function loadDraws(): Promise<Draw[]> {
-  const entries = await listAllEntries();
-  return entries.map(({ id, title, createdAt, cards }) => ({
-    link: `/journal/${id}`,
-    title,
-    date: createdAt,
-    cards,
-  }));
+  const [entries, pulls] = await Promise.all([listAllEntries(), listDailyPulls()]);
+  return [
+    ...entries.map(({ id, title, createdAt, cards }) => ({
+      link: `/journal/${id}`,
+      title,
+      date: createdAt,
+      cards,
+    })),
+    ...pulls.map(({ date, card }) => ({
+      title: 'Card of the Day',
+      // Without a time zone, this is noon where the person is.
+      date: new Date(`${date}T12:00:00`),
+      cards: [card],
+    })),
+  ];
 }
 
 function shortDate(date: Date): string {
@@ -54,7 +63,8 @@ function Following({ draws }: { draws: Draw[] }) {
                   </p>
                   <p>{mostlyReversed ? reverse : upright}</p>
                   <p>
-                    Last seen <Link className="text-link" to={last.link}>{shortDate(last.date)}</Link>
+                    Last seen{' '}
+                    {last.link ? <Link className="text-link" to={last.link}>{shortDate(last.date)}</Link> : shortDate(last.date)}
                   </p>
                 </div>
               </li>
@@ -152,7 +162,7 @@ function Patterns() {
     <div className="page">
       <div className="page-hero journal">
         <h1>Your Patterns</h1>
-        <p>The cards that keep finding you, and how each month has looked, from the readings you've saved.</p>
+        <p>The cards that keep finding you, and how each month has looked, from your saved readings and cards of the day.</p>
       </div>
       <div className="page-body">
         <Link className="text-link" to="/journal">Back to your journal</Link>
@@ -168,9 +178,9 @@ function Patterns() {
         )}
         {draws?.length === 0 && (
           <div className="journal-message">
-            <h2 className="section-title">Your patterns start with one reading</h2>
-            <p>Get a reading, then choose "Save to journal" underneath it.</p>
-            <Link className="groovy-button" to="/daily">Try a daily spread</Link>
+            <h2 className="section-title">Your patterns start with one card</h2>
+            <p>Pull your card of the day, or get a reading and save it to your journal.</p>
+            <Link className="groovy-button" to="/daily">Pull a card</Link>
           </div>
         )}
         {draws && draws.length > 0 && (
