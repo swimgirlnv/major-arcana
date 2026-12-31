@@ -58,7 +58,8 @@ function Following({ draws }: { draws: Draw[] }) {
               <li key={id}>
                 <DrawnCardImage card={{ id, reversed: mostlyReversed }} />
                 <div>
-                  <h3>{name}</h3>
+                  {/* The card shows its own name, which is upside down when it's reversed. */}
+                  {mostlyReversed && <h3>{name}</h3>}
                   <p className="patterns-count">
                     {count} times{reversed > 0 && `, ${reversed === count ? 'always' : reversed} reversed`}
                   </p>

@@ -37,21 +37,14 @@
   transform: rotate(180deg);
 }
 
-.card-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-family: var(--display, inherit);
-  font-size: 1.3rem;
-}
-
+/* Names a card whose own lettering is upside down. */
 .reversed-label {
-  padding: 1px 12px;
-  border-radius: 999px;
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 16px;
   background: var(--peach, #ff9e5f);
   font-family: var(--chakra-fonts-body);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
