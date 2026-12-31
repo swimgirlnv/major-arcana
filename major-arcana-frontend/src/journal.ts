@@ -18,6 +18,8 @@ import { auth, db } from '../firebase';
 
 // Readings are stored at users/{uid}/readings/{id}. backend/firestore.rules
 // lists the allowed fields, so change both together.
+export type FollowUp = { question: string; answer: string };
+
 export type NewEntry = {
   spread: string;
   title: string;
@@ -30,6 +32,8 @@ export type NewEntry = {
   question?: string;
   // A key of READERS in readers.ts.
   reader?: string;
+  // What the person asked their reader afterwards. Left out when there is none.
+  chat?: FollowUp[];
 };
 
 export type JournalEntry = NewEntry & {
@@ -40,6 +44,10 @@ export type JournalEntry = NewEntry & {
 
 // backend/firestore.rules has the same limit.
 export const MAX_NOTES_LENGTH = 10_000;
+
+// How many follow-up questions a reading can have. backend/firestore.rules and
+// backend/functions/src/followUp.ts have the same limit.
+export const MAX_FOLLOW_UPS = 5;
 
 const PAGE_SIZE = 24;
 
@@ -95,6 +103,10 @@ export async function getEntry(id: string): Promise<JournalEntry | null> {
 
 export async function saveNotes(id: string, notes: string): Promise<void> {
   await updateDoc(doc(readings(), id), { notes });
+}
+
+export async function saveChat(id: string, chat: FollowUp[]): Promise<void> {
+  await updateDoc(doc(readings(), id), { chat });
 }
 
 export async function deleteEntry(id: string): Promise<void> {

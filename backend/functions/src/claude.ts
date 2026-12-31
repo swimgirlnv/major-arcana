@@ -33,6 +33,8 @@ export async function countReading(uid: string): Promise<void> {
 
 type Ask = {
   system: string;
+  // What was said before the prompt, oldest first.
+  history?: Anthropic.Beta.BetaMessageParam[];
   // Text, or a list of blocks when there is a picture to look at.
   prompt: string | Anthropic.Beta.BetaContentBlockParam[];
   effort?: "low" | "medium" | "high";
@@ -42,7 +44,7 @@ type Ask = {
 
 // Returns Claude's answer as text. The calling function must list
 // `anthropicApiKey` in its secrets.
-export async function askClaude({ system, prompt, effort = "low", schema }: Ask): Promise<string> {
+export async function askClaude({ system, history = [], prompt, effort = "low", schema }: Ask): Promise<string> {
   let response;
   try {
     const client = new Anthropic({
@@ -61,7 +63,7 @@ export async function askClaude({ system, prompt, effort = "low", schema }: Ask)
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system,
-      messages: [{ role: "user", content: prompt }],
+      messages: [...history, { role: "user", content: prompt }],
     });
   } catch (error) {
     if (error instanceof Anthropic.APIError) {

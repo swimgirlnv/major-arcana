@@ -1,9 +1,10 @@
 import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
+import type { FollowUp, NewEntry } from './journal';
 import type { Moon } from './moon';
 import { getReadingSigns, ReadingSigns } from './profile';
-import type { ReaderKey } from './readers';
+import { DEFAULT_READER, ReaderKey } from './readers';
 
 type ReadingRequest = {
   spread: string;
@@ -30,6 +31,38 @@ export async function getReading(request: ReadingRequest) {
   const { moonOn } = await import('./moon');
   const { phase, sign } = moonOn(new Date());
   return callGetReading({ ...request, moon: { phase, sign }, ...(astrology && { astrology }) });
+}
+
+type FollowUpRequest = Omit<ReadingRequest, 'reader'> & {
+  reader: string;
+  reading: string;
+  // The questions and answers so far, oldest first.
+  chat: FollowUp[];
+  followUp: string;
+};
+
+const callAskFollowUp = httpsCallable<FollowUpRequest, { answer: string }>(
+  functions,
+  'askFollowUp',
+  { timeout: 120_000 },
+);
+
+// Asks the reader something about a reading they gave.
+export async function askFollowUp(entry: NewEntry, chat: FollowUp[], followUp: string): Promise<string> {
+  const { spread, title, positions, cards, reading, question, reader = DEFAULT_READER } = entry;
+  const { data } = await callAskFollowUp({
+    spread,
+    cards,
+    positions,
+    // Other titles stay here, since they can hold someone else's name.
+    ...(spread === 'custom' && { name: title }),
+    ...(question && { question }),
+    reader,
+    reading,
+    chat,
+    followUp,
+  });
+  return data.answer;
 }
 
 export type PhotoCard = { id: number; reversed: boolean; position: string };
