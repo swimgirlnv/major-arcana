@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ALL_CARDS } from '../../minorCards';
+import { MAX_POSITION_LENGTH, MAX_SPOTS } from '../../mySpreads';
 import DrawnCardImage from '../Journal/DrawnCardImage';
 import CardPicker from './CardPicker';
 
@@ -11,10 +12,6 @@ export type Spot = {
   id?: number;
   reversed: boolean;
 };
-
-// The backend has the same limits, in spreads.ts.
-const MAX_SPOTS = 22;
-const MAX_POSITION_LENGTH = 100;
 
 const EXAMPLES = ['Where I am now', "What's in my way", 'What to do next'];
 

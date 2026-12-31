@@ -1,5 +1,5 @@
 import CardLibrary from './CardLibrary';
-import { spreadStop, SPREADS } from '../../onward';
+import { QUIZ, spreadStop, SPREADS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
 
@@ -28,12 +28,12 @@ return (
           Ultimately, trust your gut!
         </p>
       </section>
-      <section>
+      <section id="library" className="library-section">
         <h2 className="section-title">Library of Cards</h2>
         <p className="library-lead">Tap a card to find out what it's about.</p>
         <CardLibrary />
       </section>
-      <Onward title="Ready to try it?" stops={[spreadStop('pastPresentFuture'), spreadStop('celticCross'), SPREADS]} />
+      <Onward title="Ready to try it?" stops={[spreadStop('pastPresentFuture'), QUIZ, SPREADS]} />
       {/* <section className="section">
         <h2>More Tarot Resources</h2>
         <ResourceLibrary />

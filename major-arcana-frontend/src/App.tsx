@@ -20,6 +20,7 @@ import Surprise from './SiteComponents/Surprise';
 import SoundSwitch from './SiteComponents/SoundSwitch';
 import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
+import Quiz from './routes/Quiz/Quiz';
 
 // Loaded only when opened, because the star chart maths is large.
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
@@ -70,6 +71,7 @@ function App() {
             <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
             <Route path="/about" element={<About />} />
             <Route path="/tips" element={<Tips />} />
+            <Route path="/quiz" element={<Quiz />} />
             <Route path="*" element={<Navigate to="/" />} />
           </>
         )}

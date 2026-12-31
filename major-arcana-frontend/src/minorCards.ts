@@ -1,4 +1,4 @@
-import { CARDS, cardPicture, TarotCardInfo } from './cards';
+import { CARDS, cardPicture, smallPicture, TarotCardInfo } from './cards';
 
 // The Minor Arcana. The site deals only the Major Arcana, so these turn up only
 // in people's own spreads. Ids carry on from cards.ts, and must match
@@ -67,3 +67,6 @@ export const ALL_CARDS: TarotCardInfo[] = [
   ...CARDS,
   ...MINOR_CARDS.map((card) => ({ ...card, image: cardPicture(card.name.toLowerCase().replace(/ /g, '-')) })),
 ];
+
+// The smallest picture there is of any card. Only the Major Arcana have small copies.
+export const anySmallPicture = (id: number) => (id < CARDS.length ? smallPicture(id) : ALL_CARDS[id].image);
