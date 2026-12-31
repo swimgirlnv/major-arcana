@@ -1,0 +1,89 @@
+.sound-switch {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 16px;
+}
+
+.sound-button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--bark);
+}
+
+.sound-button.on {
+  background: var(--mint);
+}
+
+.sound-button svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-button .speaker {
+  fill: currentColor;
+}
+
+.sound-panel {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 220px;
+  padding: 8px 18px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+
+.sound-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sound-panel input {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  appearance: none;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sound-panel input::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bark);
+  transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.sound-panel input:checked {
+  background: var(--orange);
+}
+
+.sound-panel input:checked::before {
+  transform: translateX(22px);
+}

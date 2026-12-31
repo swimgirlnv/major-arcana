@@ -16,6 +16,9 @@ const MoonPanel = lazy(() => import("./SiteComponents/MoonPanel"));
 // The Sun, The Moon and The Star, for My Stars.
 const STAR_CARDS = [19, 18, 17];
 
+// The High Priestess, The Hermit and The Magician, for the quiz.
+const QUIZ_CARDS = [2, 9, 1];
+
 function greeting(): string {
   const hour = new Date().getHours();
   if (hour < 5) return "Up late";
@@ -87,6 +90,15 @@ function Home() {
             </div>
             <div className="wander-cards" aria-hidden="true">
               {STAR_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
+            </div>
+          </Link>
+          <Link className="wander-panel wander-quiz" to="/quiz">
+            <div>
+              <h3>Learn the cards</h3>
+              <p>Five quick questions a day, close-ups and all. Watch your deck turn face up as you go.</p>
+            </div>
+            <div className="wander-cards" aria-hidden="true">
+              {QUIZ_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
             </div>
           </Link>
           <section className="wander-panel wander-deck">

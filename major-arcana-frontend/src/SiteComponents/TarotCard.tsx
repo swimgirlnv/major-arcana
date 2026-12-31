@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Card, CardBody, CardHeader, Image } from '@chakra-ui/react';
 import { CARD_BACK, DrawnCard } from '../cards';
+import { playSound } from '../sounds';
 import { showSurprise } from '../surprises';
 import './TarotCard.css';
 
@@ -25,6 +26,7 @@ function TarotCard({ header, card, onReveal }: Props) {
   const onClick = () => {
     setIsFlipped(!isFlipped);
     setIsRevealed(true);
+    playSound('flip');
     if (!isRevealed) showSurprise(card.id, stageRef.current);
     onReveal();
   }
@@ -48,12 +50,8 @@ function TarotCard({ header, card, onReveal }: Props) {
         </button>
       </div>
       <CardBody>
-        {isRevealed && (
-          <p className="card-title">
-            {card.name}
-            {card.reversed && <span className="reversed-label">Reversed</span>}
-          </p>
-        )}
+        {/* The card shows its own name, which is upside down when it's reversed. */}
+        {isRevealed && card.reversed && <p><span className="reversed-label">{cardTitle}</span></p>}
         <p className={isRevealed && card.reversed ? "other-meaning" : ""}>Upright: {isRevealed ? card.upright : "?"}</p>
         <p className={isRevealed && !card.reversed ? "other-meaning" : ""}>Reverse: {isRevealed ? card.reverse : "?"}</p>
       </CardBody>
