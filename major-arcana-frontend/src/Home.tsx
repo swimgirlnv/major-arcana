@@ -1,17 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Home.css";
 import { useNavigate } from "react-router-dom";
+import { getProfile } from "./profile";
 import Tile from "./SiteComponents/Tile";
 import logo from "./assets/logo.webp";
 
 type Props = {
-  userName?: string;
   pictureURL?: string;
   onLogout: () => void;
 };
 
-const Home: React.FC<Props> = ({ userName }) => {
+const Home: React.FC<Props> = () => {
   const navigate = useNavigate();
+  const [userName, setUserName] = useState("");
+
+  useEffect(() => {
+    getProfile()
+      .then((profile) => setUserName(profile?.name ?? ""))
+      // The page works without a name.
+      .catch(console.error);
+  }, []);
 
   return (
     <div className="page">
@@ -48,6 +56,12 @@ const Home: React.FC<Props> = ({ userName }) => {
             title="Daily"
             text="Start the day with a fresh perspective."
             onClick={() => navigate("/daily")}
+          />
+          <Tile
+            className="stars"
+            title="My Stars"
+            text="See your birth chart and today's horoscope."
+            onClick={() => navigate("/astrology")}
           />
         </div>
         <section className="home-photo">

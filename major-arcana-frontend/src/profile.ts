@@ -1,0 +1,97 @@
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  writeBatch,
+} from 'firebase/firestore/lite';
+import { httpsCallable } from 'firebase/functions';
+import { auth, db, functions } from '../firebase';
+import type { Focus, Sky } from './astrology';
+
+// Stored at users/{uid}/profile/astrology. backend/firestore.rules lists the
+// allowed fields, so change both together.
+export type Profile = {
+  name: string;
+  birthDate: string; // YYYY-MM-DD
+  birthTime: string | null; // HH:MM, in the birthplace's local time
+  birthPlace: BirthPlace | null;
+  focus: Focus | null;
+  useInReadings: boolean;
+};
+
+export type BirthPlace = { name: string; lat: number; lng: number; timeZone: string };
+
+// The signs that a tarot reading can take into account.
+export type ReadingSigns = { sun: string; moon?: string; rising?: string };
+
+function userPath(): [string, string] {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Not logged in');
+  return ['users', uid];
+}
+
+function profileDoc() {
+  return doc(db, ...userPath(), 'profile', 'astrology');
+}
+
+function horoscopeDoc(date: string) {
+  return doc(db, ...userPath(), 'horoscopes', date);
+}
+
+export async function getProfile(): Promise<Profile | null> {
+  const snapshot = await getDoc(profileDoc());
+  return snapshot.exists() ? (snapshot.data() as Profile) : null;
+}
+
+export async function saveProfile(profile: Profile): Promise<void> {
+  await setDoc(profileDoc(), profile);
+}
+
+// Removes the birth details and every horoscope written from them.
+export async function deleteProfile(): Promise<void> {
+  const { docs } = await getDocs(collection(db, ...userPath(), 'horoscopes'));
+  // A batch holds at most 500 changes.
+  for (let i = 0; i < docs.length; i += 500) {
+    const batch = writeBatch(db);
+    docs.slice(i, i + 500).forEach(({ ref }) => batch.delete(ref));
+    await batch.commit();
+  }
+  await deleteDoc(profileDoc());
+}
+
+// The horoscope already written for this date, if there is one.
+export async function getSavedHoroscope(date: string): Promise<string | null> {
+  const snapshot = await getDoc(horoscopeDoc(date));
+  return snapshot.exists() ? snapshot.data().text : null;
+}
+
+export async function deleteHoroscope(date: string): Promise<void> {
+  await deleteDoc(horoscopeDoc(date));
+}
+
+const callGetHoroscope = httpsCallable<{ date: string; sky: Sky }, { text: string }>(
+  functions,
+  'getHoroscope',
+  { timeout: 120_000 },
+);
+
+export async function askForHoroscope(date: string, sky: Sky): Promise<string> {
+  return (await callGetHoroscope({ date, sky })).data.text;
+}
+
+// Undefined when the person has no profile or keeps it out of their readings.
+export async function getReadingSigns(): Promise<ReadingSigns | undefined> {
+  try {
+    const profile = await getProfile();
+    if (!profile?.useInReadings) return undefined;
+    const { birthChart, readingSigns } = await import('./astrology');
+    return readingSigns(birthChart(profile));
+  } catch (error) {
+    // A reading still works without the signs.
+    console.error(error);
+    return undefined;
+  }
+}
