@@ -65,7 +65,7 @@
   box-shadow: var(--lift);
 }
 
-.spot-add {
+.spread-spots .spot-add {
   background: var(--paper);
 }
 
