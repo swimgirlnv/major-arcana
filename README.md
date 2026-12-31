@@ -13,6 +13,19 @@ You need Node 22, Java 25 or newer (for the Firestore emulator) and the Firebase
 
 Accounts made this way exist only in the emulator. Readings call the real Claude API and cost money.
 
+## Publish the site
+
+Deploy the backend first (see the next section). Fill in `major-arcana-frontend/.env` with the real Firebase values and `VITE_USE_EMULATORS=false`, because they are built into the site. Then, in `backend`:
+
+```
+firebase login
+firebase deploy --only hosting
+```
+
+This builds the site and publishes it at https://major-arcana-68c17.web.app. Run the same command for every later update.
+
+To use majorarcana.net, open Firebase console > Hosting > Add custom domain and follow its steps. The domain is registered at Squarespace. Its website address record (A) points to the old server; Firebase will give you the value to replace it with. Until those records change, majorarcana.net shows the old site from its old server.
+
 ## Deploy the backend
 
 The Firebase project needs the Blaze plan, a Firestore database, and email/password sign-in turned on. In `backend`:

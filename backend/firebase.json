@@ -1,4 +1,23 @@
 {
+  "hosting": {
+    "public": "site",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "predeploy": [
+      "test -f \"$PROJECT_DIR/../major-arcana-frontend/.env\"",
+      "npm --prefix \"$PROJECT_DIR/../major-arcana-frontend\" ci",
+      "npm --prefix \"$PROJECT_DIR/../major-arcana-frontend\" run build -- --outDir ../backend/site --emptyOutDir"
+    ]
+  },
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
@@ -20,6 +39,9 @@
     }
   ],
   "emulators": {
+    "hosting": {
+      "port": 5005
+    },
     "auth": {
       "port": 9099
     },
