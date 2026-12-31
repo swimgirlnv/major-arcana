@@ -73,6 +73,30 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
     }
 
+    // Spreads that people built and saved to use again. Each person can reach
+    // only their own, because shared ones travel in a link.
+    match /users/{uid}/spreads/{spreadId} {
+      function validSpread(spread) {
+        return spread.keys().hasOnly(['name', 'positions', 'createdAt'])
+          && spread.name is string
+          && spread.name.size() >= 1
+          && spread.name.size() <= 40
+          && spread.positions is list
+          && spread.positions.size() >= 1
+          && spread.positions.size() <= 22
+          // 22 positions of up to 100 characters each.
+          && spread.positions.join('').size() <= 2200;
+      }
+
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validSpread(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && validSpread(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'positions']);
+    }
+
     // The card of the day, one for each date. A pull can't be changed or
     // removed, so nobody can swap a card they don't like.
     match /users/{uid}/dailyPulls/{date} {
