@@ -1,6 +1,7 @@
 import { CSSProperties, PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import cardBack from '../assets/card-back.webp';
 import { CARDS, DrawnCard, drawCards } from '../cards';
+import { playSound } from '../sounds';
 import './ShuffleRitual.css';
 
 type Props = {
@@ -27,6 +28,10 @@ const PILE_STARTS = [0, 8, 15];
 // How far the pointer has to swirl, in pixels, before the deck counts as mixed.
 const MIXED_DISTANCE = 1100;
 const AUTO_SWIRL_MS = 1900;
+
+// A swirl makes one sliding sound for each stretch this long, in pixels.
+const SLIDE_SOUND_DISTANCE = 260;
+const SLIDE_SOUND_GAP_MS = 140;
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -92,6 +97,7 @@ function ShuffleRitual({ positions, onDeal }: Props) {
   const frame = useRef(0);
   const lastTime = useRef(0);
   const swirled = useRef(0);
+  const lastSlide = useRef({ swirled: 0, time: 0 });
   const autoSwirl = useRef<{ elapsed: number; x: number; y: number } | null>(null);
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
 
@@ -148,6 +154,12 @@ function ShuffleRitual({ positions, onDeal }: Props) {
     }
     swirled.current += distance;
     if (swirled.current > MIXED_DISTANCE) setIsMixed(true);
+
+    const now = performance.now();
+    if (swirled.current - lastSlide.current.swirled > SLIDE_SOUND_DISTANCE && now - lastSlide.current.time > SLIDE_SOUND_GAP_MS) {
+      lastSlide.current = { swirled: swirled.current, time: now };
+      playSound('slide', 0.5);
+    }
   };
 
   const tick = (time: number) => {
@@ -208,6 +220,7 @@ function ShuffleRitual({ positions, onDeal }: Props) {
     }
     showLooseCards();
     setIsMixed(true);
+    playSound('slide');
   };
 
   const pointerPosition = (event: PointerEvent) => {
@@ -255,6 +268,7 @@ function ShuffleRitual({ positions, onDeal }: Props) {
     stopMoving();
     setDeck(drawCards(DECK_SIZE));
     setPhase('cut');
+    playSound('place');
   };
 
   const cutDeck = (pile: number) => {
@@ -262,11 +276,13 @@ function ShuffleRitual({ positions, onDeal }: Props) {
     setDeck([...deck.slice(start), ...deck.slice(0, start)]);
     setTopPile(pile);
     setPhase('stack');
+    playSound('shuffle');
   };
 
   const pick = (i: number) => {
     if (phase !== 'pick' || picked.includes(i)) return;
     navigator.vibrate?.(12);
+    playSound('place');
     const next = [...picked, i];
     setPicked(next);
     if (next.length === positions.length) setPhase('dealt');
@@ -277,6 +293,7 @@ function ShuffleRitual({ positions, onDeal }: Props) {
     stopMoving();
     const rest = deck.map((_, i) => i).filter((i) => !picked.includes(i));
     setPicked([...picked, ...rest].slice(0, positions.length));
+    playSound('shuffle');
     setPhase('dealt');
   };
 
