@@ -52,6 +52,22 @@ const PICTURES = {
       { image: back, x: 1090, y: 150, turn: -4, width: 280 },
     ],
   },
+  'share-friend.jpg': {
+    ground: '#7fcbc2',
+    cards: [
+      { image: card('19-the-sun'), x: 415, y: 76, turn: 7, width: 350 },
+      { image: card('18-the-moon'), x: 785, y: 76, turn: -7, width: 350 },
+    ],
+  },
+  'share-group.jpg': {
+    ground: '#ff9e5f',
+    cards: [
+      { image: card('07-the-chariot'), x: 180, y: 130, turn: -9, width: 300 },
+      { image: card('08-strength'), x: 1020, y: 130, turn: 9, width: 300 },
+      { image: card('21-the-world'), x: 455, y: 112, turn: -3, width: 300 },
+      { image: back, x: 750, y: 112, turn: 4, width: 300 },
+    ],
+  },
 };
 
 const browser = await chromium.launch();

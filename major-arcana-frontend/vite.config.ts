@@ -6,7 +6,8 @@ type LinkPreview = { title: string; description: string; picture: string; alt: s
 // What chat apps such as Messages show under a link. They read only the page the
 // server sends, without running the site, so each kind of link needs a page of
 // its own. backend/firebase.json says which addresses get which page. The part
-// of a link after the # never reaches the server, so these can't name the spread.
+// of a link after the # never reaches the server, so these can't name
+// the spread or the friend.
 // scripts/share-pictures.mjs draws the pictures. When one changes, give its file
 // a new name, because chat apps remember the old picture.
 const LINK_PREVIEWS: Record<string, LinkPreview> = {
@@ -27,6 +28,18 @@ const LINK_PREVIEWS: Record<string, LinkPreview> = {
     description: 'Open it to see what each card stands for, then try it yourself.',
     picture: 'share-spread.jpg',
     alt: 'Five tarot cards in a row, two of them face up',
+  },
+  'friend.html': {
+    title: 'You have a friend request',
+    description: 'Say yes to do spreads together and see how your stars match.',
+    picture: 'share-friend.jpg',
+    alt: 'The Sun and The Moon leaning on each other above wavy stripes',
+  },
+  'group.html': {
+    title: 'Your card is waiting in a group spread',
+    description: 'Your friends saved you a spot. Open it and turn over your card.',
+    picture: 'share-group.jpg',
+    alt: 'The Chariot, The World and Strength around a card that is still face down',
   },
 }
 

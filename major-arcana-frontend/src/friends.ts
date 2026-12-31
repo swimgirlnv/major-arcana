@@ -3,6 +3,7 @@ import { FirebaseError } from 'firebase/app';
 import { collection, getDocs, query, where } from 'firebase/firestore/lite';
 import { httpsCallable } from 'firebase/functions';
 import { auth, db, functions } from '../firebase';
+import { LINK_ORIGIN } from './links';
 import { keepSigns, SharedSigns } from './profile';
 
 // backend/functions/src/friends.ts keeps the lists and has the same limits.
@@ -111,7 +112,7 @@ export function useWaitingUpdates() {
 }
 
 // The code goes after the #, which browsers don't send to the web server.
-export const friendLink = (code: string) => `${window.location.origin}/friends/add#${code}`;
+export const friendLink = (code: string) => `${LINK_ORIGIN}/friends/add#${code}`;
 
 export type LinkState = { state: 'new' | 'yours' | 'friends' | 'gone'; uid?: string; name?: string };
 

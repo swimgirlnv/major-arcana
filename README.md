@@ -133,7 +133,7 @@ Deploy the functions and rules before the site, or publishing will fail.
 
 ## Link previews
 
-Messages and other chat apps show a picture and a title under a link. Invite links, shared spreads and every other page each have their own, listed in `major-arcana-frontend/vite.config.ts`. The build writes a page for each (`index.html`, `join.html`, `build.html`) and `backend/firebase.json` picks between them, so publish both with `--only hosting`. `scripts/share-pictures.mjs` draws the pictures. Their address in `index.html` is the test site's, and works from any domain while that site is up.
+Messages and other chat apps show a picture and a title under a link. Invite links, friend requests, group spreads, shared spreads and every other page each have their own, listed in `major-arcana-frontend/vite.config.ts`. The build writes a page for each (such as `join.html` and `friend.html`) and `backend/firebase.json` picks between them, so publish both with `--only hosting`. `scripts/share-pictures.mjs` draws the pictures. Links people send always start with majorarcana.net, even from the Firebase address (`src/links.ts`).
 
 ## The card of the day
 
