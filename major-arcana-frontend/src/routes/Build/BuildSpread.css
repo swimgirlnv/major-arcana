@@ -421,3 +421,122 @@
 .keep-spread label {
   cursor: pointer;
 }
+
+/* The site's deck, or the person's own */
+.card-source {
+  margin-bottom: 40px;
+}
+
+.card-source legend {
+  width: 100%;
+  margin-bottom: 18px;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.card-source > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+/* The page's label styles are for the name box. */
+.spread-name .card-source label {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+  padding: 22px 24px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spread-name .card-source label:has(:checked) {
+  background: var(--gold);
+}
+
+.spread-name .card-source label:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.spread-name .card-source input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  padding: 0;
+  box-shadow: none;
+  accent-color: var(--bark);
+}
+
+.card-source input:focus-visible {
+  outline: none;
+}
+
+.source-name {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+/* Publishing */
+.publish-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+  padding-top: 20px;
+  border-top: var(--outline);
+}
+
+.publish-ask > p {
+  overflow-wrap: anywhere;
+}
+
+.publish-ask label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.publish-ask input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--orange);
+}
+
+.publish-done {
+  font-weight: 700;
+}
+
+.saved-published {
+  margin-top: 14px;
+}
+
+.made-spread h1 {
+  overflow-wrap: anywhere;
+}
+
+.take-down {
+  padding: 24px 24px 0;
+}
+
+.take-down .journal-delete {
+  margin-top: 0;
+  text-align: center;
+}

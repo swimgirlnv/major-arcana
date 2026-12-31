@@ -25,6 +25,7 @@ const Patterns = lazy(() => import('./routes/Journal/Patterns'));
 const About = lazy(() => import('./routes/About/About'));
 const PhotoSpread = lazy(() => import('./routes/Photo/PhotoSpread'));
 const BuildSpread = lazy(() => import('./routes/Build/BuildSpread'));
+const MadeSpread = lazy(() => import('./routes/Build/MadeSpread'));
 const Tips = lazy(() => import('./routes/Tips/Tips'));
 const Invites = lazy(() => import('./routes/Invites/Invites'));
 const ProfilePage = lazy(() => import('./routes/Profile/Profile'));
@@ -133,6 +134,7 @@ function Site({ access }: { access: Access }) {
             }))}
             <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/build" element={<BuildSpread />} />
+            <Route path="/spreads/made/:id" element={<MadeSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<JournalEntry />} />

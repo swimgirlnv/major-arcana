@@ -22,6 +22,9 @@ export type Layout = {
   positions: string[];
 };
 
+// What to call each spot, counting the ones that weren't described.
+export const nameSpots = (positions: string[]) => positions.map((position, i) => position.trim() || `Card ${i + 1}`);
+
 export type SavedSpread = Layout & { id: string };
 
 // The backend has the same limits, in spreads.ts and firestore.rules.

@@ -14,6 +14,7 @@ export { leaveGroup, readGroup, startGroup, turnGroupCard } from "./groups";
 export { getHoroscope } from "./horoscope";
 export { checkInvite, join, manageInvite } from "./members";
 export { readSpreadPhoto } from "./photo";
+export { listPublished, publishSpread, unpublishSpread } from "./published";
 
 initializeApp();
 

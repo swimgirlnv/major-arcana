@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { addSpread, Layout, sameLayout, SavedSpread, updateSpread } from '../../mySpreads';
+import type { PublishedSpread } from '../../published';
+import PublishSpread from './PublishSpread';
 import ShareSpread from './ShareSpread';
 
 type Props = {
@@ -7,10 +9,12 @@ type Props = {
   // The saved spread that this one came from.
   saved?: SavedSpread;
   onSaved: (spread: SavedSpread) => void;
+  published?: PublishedSpread;
+  onPublished: (spread: PublishedSpread) => void;
 }
 
-// Saves or shares the spread that is being built.
-function KeepSpread({ layout, saved, onSaved }: Props) {
+// Saves, shares or publishes the spread that is being built.
+function KeepSpread({ layout, saved, onSaved, published, onPublished }: Props) {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -40,7 +44,7 @@ function KeepSpread({ layout, saved, onSaved }: Props) {
       <h2>Want to use this spread again?</h2>
       {described ? (
         <>
-          <p>Save it for next time, or send a friend a link. Your question and cards are never included.</p>
+          <p>Save it for next time, send a friend a link, or publish it so every member can use it. Your question and cards are never included.</p>
           <div className="keep-actions">
             {isSaved && <span role="status">Saved to your spreads</span>}
             {!isSaved && saved && (
@@ -55,10 +59,11 @@ function KeepSpread({ layout, saved, onSaved }: Props) {
             )}
             <ShareSpread layout={layout} className="groovy-button keep-share" />
           </div>
-          {!layout.name && <p>To save it, <label className="text-link" htmlFor="spread-name">give it a name</label> first.</p>}
+          {!layout.name && <p>To save or publish it, <label className="text-link" htmlFor="spread-name">give it a name</label> first.</p>}
+          <PublishSpread key={published?.id} layout={layout} published={published} onPublished={onPublished} />
         </>
       ) : (
-        <p>Write what your cards stand for, and you can save the spread or share it with a friend.</p>
+        <p>Write what your cards stand for, and you can save the spread, share it with a friend or publish it for every member.</p>
       )}
       <p role="alert">{failed && "That didn't save. Please try again."}</p>
     </section>

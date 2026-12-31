@@ -20,12 +20,14 @@ export const spotName = (spot: Spot, index: number) => spot.position.trim() || `
 type Props = {
   spots: Spot[];
   onChange: (spots: Spot[]) => void;
+  // False when the site deals the cards, so there are none to choose.
+  choosesCards: boolean;
   disabled: boolean;
 }
 
 // The spots of a spread, where the person writes what each one stands for and
 // chooses its card.
-function SpreadSpots({ spots, onChange, disabled }: Props) {
+function SpreadSpots({ spots, onChange, choosesCards, disabled }: Props) {
   const [picking, setPicking] = useState<number>();
   const pickingIndex = spots.findIndex(({ key }) => key === picking);
 
@@ -58,7 +60,7 @@ function SpreadSpots({ spots, onChange, disabled }: Props) {
                 // A position is one line, however long it wraps.
                 onChange={(event) => change(spot.key, { position: event.target.value.replace(/\n/g, ' ') })}
               />
-              <button
+              {choosesCards && <button
                 type="button"
                 className="spot-card"
                 aria-label={card ? `Change ${card.name}, the card for: ${name}` : `Choose a card for: ${name}`}
@@ -67,17 +69,17 @@ function SpreadSpots({ spots, onChange, disabled }: Props) {
                 {spot.id !== undefined
                   ? <DrawnCardImage card={{ id: spot.id, reversed: spot.reversed }} />
                   : <span className="spot-empty">Choose a card</span>}
-              </button>
+              </button>}
               {/* The card shows its own name, which is upside down when it's reversed. */}
-              {card && spot.reversed && <p className="spot-name">{card.name}</p>}
-              <label className="spot-reversed">
+              {choosesCards && card && spot.reversed && <p className="spot-name">{card.name}</p>}
+              {choosesCards && <label className="spot-reversed">
                 <input
                   type="checkbox"
                   checked={spot.reversed}
                   onChange={(event) => change(spot.key, { reversed: event.target.checked })}
                 />
                 Reversed
-              </label>
+              </label>}
               <div className="spot-actions">
                 <button type="button" aria-label={`Move ${name} earlier`} disabled={i === 0} onClick={() => move(i, i - 1)}>←</button>
                 <button

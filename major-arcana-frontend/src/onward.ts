@@ -39,5 +39,5 @@ export const QUIZ: Stop = {
   to: '/quiz', title: 'The daily quiz', text: 'Five quick questions to help the cards stick.', card: 9, color: 'fun',
 };
 export const OWN_DECK: Stop = {
-  to: '/build', title: 'Your own deck', text: 'Lay out your cards again and build another spread.', card: 0, color: 'fun',
+  to: '/build', title: 'Build a spread', text: 'Make another of your own, or use one you saved.', card: 0, color: 'fun',
 };

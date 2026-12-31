@@ -189,7 +189,7 @@ service cloud.firestore {
         && resource.data.cancelled == false;
     }
 
-    // Everything else, such as friends, friendLinks, readingCounts and the invites, is for the backend only.
+    // Everything else, such as friends, friendLinks, publishedSpreads, readingCounts and the invites, is for the backend only.
     match /{document=**} {
       allow read, write: if false;
     }

@@ -121,9 +121,13 @@ On `/photo`, people take a picture of a spread they laid out themselves. `readSp
 
 ## Build your own spread
 
-On `/build`, people name a spread, write what each card stands for, find each card with a search (`src/cardSearch.ts`) and choose upright or reversed. `getReading` reads it as the `custom` spread, and the journal saves it like any other. Deploy the functions before the site, or these readings will fail.
+On `/build`, people name a spread, write what each card stands for and choose where the cards come from. With "Shuffle and flip for me", the site deals them as on any other spread page (`src/SiteComponents/DealSpread.tsx`). With "I pulled my own cards", they find each card with a search (`src/cardSearch.ts`) and choose upright or reversed. Either way `getReading` reads it as the `custom` spread, and the journal saves it like any other. The words can come from someone else, so the prompt treats them as the topic and never as instructions.
 
-People can save a spread's name and what each card stands for, at `users/{uid}/spreads/{id}` in Firestore. Deploy the rules before the site, or saving will fail. A shared spread isn't stored for others to read: the link carries it after the `#` (`src/mySpreads.ts`), and never includes the question or cards.
+People can save a spread's name and what each card stands for, at `users/{uid}/spreads/{id}` in Firestore. A shared spread isn't stored for others to read: the link carries it after the `#` (`src/mySpreads.ts`), and never includes the question or cards.
+
+They can also publish it for every member. Published spreads are listed under "Made by members" on `/spreads`, and each has a page at `/spreads/made/{id}`. They're at `publishedSpreads/{id}`, which only `backend/functions/src/published.ts` can reach, so the site never gets the user id of who made one, or a name they chose not to show. Each person can publish up to 20. Whoever published one can take it down on its page, and so can the owner of the site for any of them. Deleting an account takes its published spreads down.
+
+Deploy the functions and rules before the site, or publishing will fail.
 
 ## Link previews
 

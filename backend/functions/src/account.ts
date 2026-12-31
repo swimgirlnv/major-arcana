@@ -5,6 +5,7 @@ import { endMembership, stripeKey } from "./billing";
 import { forgetFriend } from "./friends";
 import { forgetGroups } from "./groups";
 import { isOwner, requireMember } from "./members";
+import { forgetPublished } from "./published";
 
 // Deletes the person's account and everything they saved, for good. The site
 // asks for their password first, which makes the login recent.
@@ -21,6 +22,7 @@ export const deleteAccount = onCall({ secrets: [stripeKey], maxInstances: 5, tim
   await endMembership(uid);
   await forgetFriend(uid);
   await forgetGroups(uid);
+  await forgetPublished(uid);
   const db = getFirestore();
   await db.recursiveDelete(db.doc(`users/${uid}`));
   // Last, so the person can try again if something above fails.
