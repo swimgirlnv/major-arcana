@@ -101,11 +101,11 @@ function Elements({ draws }: { draws: Draw[] }) {
     <section className="patterns-section">
       <h2 className="section-title">Your elements</h2>
       <p className="patterns-lead">
-        Every tarot card belongs to fire, water, air or earth, just like the signs of the zodiac. {summary}
+        Every tarot card belongs to fire, water, air or earth, just like the signs of the zodiac. The colors match the suits. {summary}
       </p>
       <ul className="patterns-elements">
         {elements.map(({ element, count }) => (
-          <li key={element}>
+          <li key={element} className={element}>
             <h3>{ELEMENTS[element].name}</h3>
             <div className="patterns-bar">
               <span style={{ width: `${(count / most) * 100}%` }} />

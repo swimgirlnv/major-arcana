@@ -55,7 +55,8 @@ export function BigThree({ chart }: { chart: Chart }) {
         const card = CARDS[SIGNS[signs[0]].card];
         return (
           <li key={point}>
-            <h3>{point}: {signNames(signs)}</h3>
+            {/* Two possible signs would be two different elements. */}
+            <h3 className={signs.length === 1 ? SIGNS[signs[0]].element : undefined}>{point}: {signNames(signs)}</h3>
             {signs.length === 1 && <img src={card.smallImage} alt={card.name} />}
             <div>
               <p className="sign-part">{text}</p>
@@ -126,7 +127,8 @@ export function ElementMix({ chart }: { chart: Chart }) {
     <section className="element-mix">
       <h2 className="section-title">Your mix of elements</h2>
       <p>
-        Every sign belongs to one of four elements, and those are the colors on your wheel. Here is how many of
+        Every sign belongs to one of four elements, and those are the colors on your wheel. They match the
+        tarot suits: Wands are fire, Cups are water, Swords are air and Pentacles are earth. Here is how many of
         your {signs.length} placements fall in each.
       </p>
       <ul className="element-counts">

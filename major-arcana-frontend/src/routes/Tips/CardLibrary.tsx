@@ -7,7 +7,7 @@ import { ALL_CARDS } from '../../minorCards';
 import { ELEMENTS, elementOf } from '../../elements';
 import { CARD_NOTES } from './cardNotes';
 
-// The minor suits, in the order of ALL_CARDS. Each key is also its color in Tips.css.
+// The minor suits, in the order of ALL_CARDS. Each key is also its color in index.css.
 const SUITS = ['Wands', 'Cups', 'Swords', 'Pentacles'].map((name, i) => {
   const start = CARDS.length + i * 14;
   const { name: element, about } = ELEMENTS[elementOf(start)];
