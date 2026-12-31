@@ -298,3 +298,145 @@
     padding-inline: 16px;
   }
 }
+
+/* Saved and shared spreads */
+.shared-note {
+  width: calc(100% - 48px);
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 16px 24px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--mint);
+  font-weight: 700;
+  text-align: center;
+}
+
+.saved-spreads {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 16px;
+}
+
+.saved-spreads > ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.saved-spreads > ul > li {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  padding: 20px 22px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.saved-spreads > ul > li.open {
+  background: var(--gold);
+}
+
+.saved-spreads h3 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.saved-spreads ol {
+  padding-left: 1.3em;
+  overflow-wrap: anywhere;
+}
+
+.saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.saved-spreads .open .saved-actions .groovy-button {
+  background: var(--paper);
+}
+
+.saved-spreads .journal-delete {
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.share-result {
+  font-weight: 700;
+}
+
+.share-result:empty {
+  display: none;
+}
+
+.share-result input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--bark);
+  border-radius: 12px;
+  background: var(--cream);
+  font-weight: 400;
+}
+
+.spread-name {
+  /* Clears the top bar when a saved spread is opened. */
+  scroll-margin-top: 80px;
+}
+
+.spread-name:focus {
+  outline: none;
+}
+
+.start-fresh {
+  margin-bottom: 24px;
+}
+
+.keep-spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 24px;
+  padding: 28px 24px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--mint);
+}
+
+.keep-spread h2 {
+  font-size: 1.5rem;
+}
+
+.keep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 20px;
+  font-weight: 700;
+}
+
+.keep-actions .keep-share {
+  background: var(--paper);
+}
+
+.keep-actions .text-link:disabled {
+  opacity: 0.4;
+}
+
+.keep-spread label {
+  cursor: pointer;
+}
