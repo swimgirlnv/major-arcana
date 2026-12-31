@@ -71,7 +71,8 @@ function SpreadSpots({ spots, onChange, disabled }: Props) {
                   ? <DrawnCardImage card={{ id: spot.id, reversed: spot.reversed }} />
                   : <span className="spot-empty">Choose a card</span>}
               </button>
-              <p className="spot-name">{card ? card.name : 'No card yet'}</p>
+              {/* The card shows its own name, which is upside down when it's reversed. */}
+              {card && spot.reversed && <p className="spot-name">{card.name}</p>}
               <label className="spot-reversed">
                 <input
                   type="checkbox"

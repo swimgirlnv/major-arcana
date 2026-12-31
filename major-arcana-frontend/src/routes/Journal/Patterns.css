@@ -163,8 +163,8 @@ button.patterns-day[aria-pressed='true'] {
 
 .patterns-following img {
   flex: none;
-  width: 98px;
-  height: 168px;
+  width: 118px;
+  height: 202px;
   border-radius: 8px;
   background: var(--cream);
   box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
