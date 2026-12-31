@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CARDS } from '../../cards';
+import { readerName } from '../../readers';
 import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
 import DeleteEntry from './DeleteEntry';
 import DrawnCardImage from './DrawnCardImage';
@@ -46,6 +47,12 @@ function JournalEntry() {
         )}
         {entry && (
           <>
+            {entry.question && (
+              <section className="journal-question">
+                <h2>You asked</h2>
+                <p>{entry.question}</p>
+              </section>
+            )}
             <ol className="journal-cards">
               {entry.cards.map((card, i) => {
                 const { name, upright, reverse } = CARDS[card.id];
@@ -62,7 +69,7 @@ function JournalEntry() {
             </ol>
             <div className="journal-columns">
               <section>
-                <h2 className="section-title">Your reading</h2>
+                <h2 className="section-title">{readerName(entry.reader) ? `${readerName(entry.reader)} says` : 'Your reading'}</h2>
                 <p className="journal-panel">{entry.reading}</p>
               </section>
               <Notes key={entry.id} entry={entry} />
