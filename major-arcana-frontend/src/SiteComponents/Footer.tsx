@@ -10,6 +10,7 @@ export default function Footer({ onLogout }: { onLogout?: () => void }) {
           <Link to="/spreads">All spreads</Link>
           <Link to="/astrology">My Stars</Link>
           <Link to="/journal">Journal</Link>
+          <Link to="/quiz">Daily quiz</Link>
           <Link to="/tips">Tarot tips</Link>
           <Link to="/about">About</Link>
           <button type="button" onClick={onLogout}>Log out</button>
