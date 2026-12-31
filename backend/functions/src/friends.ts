@@ -1,12 +1,12 @@
 import { randomBytes } from "node:crypto";
 import { getAuth } from "firebase-admin/auth";
-import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
+import { DocumentReference, FieldValue, getFirestore, Timestamp, Transaction } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { SIGNS } from "./astrology";
-import { MemberId, requireMember } from "./members";
+import { listMembers, MemberId, requireMember } from "./members";
 
-// Friends are two members who both said yes: one made a link for the other,
-// who opened it and agreed. Each side has a document at
+// Friends are two members who both said yes: one sent a request or a link, and
+// the other agreed to it. Each side has a document at
 // users/{uid}/friends/{friend uid}, as { since, sharesStars }. `sharesStars` is
 // that person's own choice to let the friend compare signs with them. Only
 // this backend can reach these, so nobody can add themself to someone's list.
@@ -16,11 +16,24 @@ const friendRef = (uid: string, friend: string) => getFirestore().doc(`users/${u
 // deleted once it's used.
 const links = () => getFirestore().collection("friendLinks");
 
+// A request from one member to another, as { from, to, status, cancelled,
+// createdAt }. A declined one stays, so the same person can't ask again and
+// again. They aren't told, and keep seeing it as sent.
+const requests = () => getFirestore().collection("friendRequests");
+const requestRef = (from: string, to: string) => requests().doc(`${from}.${to}`);
+
+// As { hidden } for someone who doesn't want to turn up in searches.
+const settingsRef = (uid: string) => getFirestore().doc(`users/${uid}/settings/friends`);
+
 // The site has the same limit, in friends.ts.
 const MAX_LABEL_LENGTH = 60;
 const MAX_NAME_LENGTH = 40;
 const MAX_FRIENDS = 100;
 const MAX_LINKS = 20;
+const MAX_REQUESTS = 50;
+const MAX_FOUND = 20;
+// The most requests that one page lists. The rest move up as these are answered.
+const MAX_SHOWN = 50;
 const LINK_LASTS_MS = 30 * 24 * 60 * 60 * 1000;
 export const MAX_PICKED = 5;
 
@@ -75,20 +88,41 @@ type Friends = {
   friends: { uid: string; name: string; iShare: boolean; theyShare: boolean }[];
   // Links that nobody has used yet, newest first.
   links: { code: string; name: string; sharesStars: boolean; createdAt: number }[];
+  // Requests that wait for this person, and ones that they sent, newest first.
+  received: { uid: string; name: string }[];
+  sent: { uid: string; name: string }[];
+  // Whether others can find them by name.
+  findable: boolean;
 };
 
 async function listFriends(uid: MemberId): Promise<Friends> {
   const db = getFirestore();
-  const [mine, waiting] = await Promise.all([
+  const [mine, waiting, toMe, fromMe, settings] = await Promise.all([
     db.collection(`users/${uid}/friends`).get(),
     links().where("by", "==", uid).get(),
+    requests().where("to", "==", uid).get(),
+    requests().where("from", "==", uid).get(),
+    settingsRef(uid).get(),
   ]);
   const uids = mine.docs.map(({ id }) => id);
-  const [names, theirs] = await Promise.all([
+  const newestFirst = (docs: typeof toMe.docs, side: "from" | "to") => docs
+    .sort((a, b) => (b.get("createdAt") as Timestamp).toMillis() - (a.get("createdAt") as Timestamp).toMillis())
+    .map((doc) => doc.get(side) as string);
+  const received = newestFirst(toMe.docs.filter((doc) => doc.get("status") === "waiting" && !doc.get("cancelled")), "from")
+    .slice(0, MAX_SHOWN);
+  const sent = newestFirst(fromMe.docs.filter((doc) => !doc.get("cancelled")), "to");
+  const [names, asked, theirs] = await Promise.all([
     namesOf(uids),
+    namesOf([...new Set([...received, ...sent])]),
     uids.length ? db.getAll(...uids.map((friend) => friendRef(friend, uid))) : [],
   ]);
+  const named = (people: string[]) => people
+    .filter((person) => asked.has(person))
+    .map((person) => ({ uid: person, name: asked.get(person) || "A friend" }));
   return {
+    received: named(received),
+    sent: named(sent),
+    findable: settings.get("hidden") !== true,
     friends: mine.docs
       .map((doc, i) => ({
         uid: doc.id,
@@ -134,10 +168,80 @@ async function makeLink(uid: MemberId, name: string, sharesStars: boolean): Prom
   });
 }
 
+// Makes two people friends, unless one of their lists is full. Reads before it
+// writes, as a transaction must, so call it before writing anything else.
+async function befriend(tx: Transaction, one: string, other: string, shares: { one: boolean; other: boolean }): Promise<void> {
+  const db = getFirestore();
+  const counts = await Promise.all(
+    [one, other].map((person) => tx.get(db.collection(`users/${person}/friends`).count())),
+  );
+  if (counts.some((count) => count.data().count >= MAX_FRIENDS)) {
+    throw new HttpsError("resource-exhausted", `Friend lists stop at ${MAX_FRIENDS} people, and one of yours is full.`);
+  }
+  const since = FieldValue.serverTimestamp();
+  tx.set(friendRef(one, other), { since, sharesStars: shares.one });
+  tx.set(friendRef(other, one), { since, sharesStars: shares.other });
+  tx.delete(requestRef(one, other));
+  tx.delete(requestRef(other, one));
+}
+
+async function sendRequest(uid: MemberId, to: string): Promise<void> {
+  await requireName(uid);
+  const [{ users }, settings, sent] = await Promise.all([
+    getAuth().getUsers([{ uid: to }]),
+    settingsRef(to).get(),
+    requests().where("from", "==", uid).get(),
+  ]);
+  const [person] = users;
+  if (to === uid || !person || person.disabled || person.customClaims?.member !== true) {
+    throw new HttpsError("not-found", "We couldn't find that person.");
+  }
+  const isFull = sent.docs.filter((doc) => !doc.get("cancelled")).length >= MAX_REQUESTS;
+
+  await getFirestore().runTransaction(async (tx) => {
+    const ref = requestRef(uid, to);
+    const [friend, mine, theirs] = await tx.getAll(friendRef(uid, to), ref, requestRef(to, uid));
+    if (friend.exists) return;
+    // They asked first, so both have said yes.
+    if (theirs.exists && !theirs.get("cancelled")) {
+      await befriend(tx, uid, to, { one: false, other: false });
+      return;
+    }
+    if (mine.exists && !mine.get("cancelled")) return;
+    if (isFull) {
+      throw new HttpsError("resource-exhausted", "You have a lot of requests waiting. Cancel one to send another.");
+    }
+    if (mine.exists) {
+      // Still declined, if it was.
+      tx.update(ref, { cancelled: false });
+      return;
+    }
+    if (settings.get("hidden") === true) throw new HttpsError("not-found", "We couldn't find that person.");
+    tx.create(ref, { from: uid, to, status: "waiting", cancelled: false, createdAt: FieldValue.serverTimestamp() });
+  });
+}
+
+// Changes a request if it's there.
+const updateRequest = (ref: DocumentReference, change: Record<string, unknown>) =>
+  getFirestore().runTransaction(async (tx) => {
+    if ((await tx.get(ref)).exists) tx.update(ref, change);
+  });
+
+async function acceptRequest(uid: MemberId, from: string): Promise<void> {
+  await requireName(uid);
+  await getFirestore().runTransaction(async (tx) => {
+    const request = await tx.get(requestRef(from, uid));
+    if (!request.exists || request.get("cancelled")) {
+      throw new HttpsError("not-found", "That request isn't there any more.");
+    }
+    await befriend(tx, uid, from, { one: false, other: false });
+  });
+}
+
 // Everything a person can do to their own list. Each answers with the whole list.
 export const manageFriends = onCall({ maxInstances: 5 }, async (request): Promise<Friends> => {
   const uid = requireMember(request);
-  const { action, name, code, friend, sharesStars } = (request.data ?? {}) as Record<string, unknown>;
+  const { action, name, code, friend, sharesStars, findable } = (request.data ?? {}) as Record<string, unknown>;
 
   if (action === "link") {
     await makeLink(uid, parseLabel(name), sharesStars === true);
@@ -152,10 +256,79 @@ export const manageFriends = onCall({ maxInstances: 5 }, async (request): Promis
   } else if (action === "remove") {
     const other = parseUid(friend);
     await getFirestore().batch().delete(friendRef(uid, other)).delete(friendRef(other, uid)).commit();
+  } else if (action === "request") {
+    await sendRequest(uid, parseUid(friend));
+  } else if (action === "accept") {
+    await acceptRequest(uid, parseUid(friend));
+  } else if (action === "decline") {
+    await updateRequest(requestRef(parseUid(friend), uid), { status: "declined" });
+  } else if (action === "cancel") {
+    await updateRequest(requestRef(uid, parseUid(friend)), { cancelled: true });
+  } else if (action === "findable") {
+    await settingsRef(uid).set({ hidden: findable !== true });
   } else if (action !== "get") {
     throw new HttpsError("invalid-argument", "That isn't something you can do to your friends.");
   }
   return listFriends(uid);
+});
+
+// Lower case words without accents, so "jose" finds "José".
+const wordsOf = (name: string) =>
+  name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+type Person = {
+  uid: string;
+  name: string;
+  // When they joined, to tell two people with the same name apart.
+  since: number;
+  state: "none" | "friends" | "sent" | "received";
+};
+
+// Finds members by name. Shows nothing else about them, and leaves out people
+// who are hidden or haven't said their name. It looks through every account
+// each time, which is fine while there are a few thousand.
+export const findPeople = onCall({ maxInstances: 5 }, async (request): Promise<{ people: Person[] }> => {
+  const uid = requireMember(request);
+  const { name } = (request.data ?? {}) as Record<string, unknown>;
+  const wanted = typeof name === "string" && name.length <= MAX_NAME_LENGTH ? wordsOf(name) : [];
+  if (wanted.join("").length < 2) {
+    throw new HttpsError("invalid-argument", "Type at least two letters of their name.");
+  }
+
+  const db = getFirestore();
+  const members = (await listMembers()).filter((member) => member.uid !== uid && !member.disabled);
+  // People from before accounts had names may have one in their birth details.
+  const unnamed = members.filter(({ displayName }) => !displayName).map((member) => member.uid);
+  const saved = unnamed.length
+    ? await db.getAll(...unnamed.map((person) => db.doc(`users/${person}/profile/astrology`)), { fieldMask: ["name"] })
+    : [];
+  const savedNames = new Map(unnamed.map((person, i) => [person, saved[i].get("name") as string | undefined]));
+
+  const matches = members
+    .map((member) => ({
+      uid: member.uid,
+      name: (member.displayName || savedNames.get(member.uid) || "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LENGTH),
+      since: Date.parse(member.metadata.creationTime),
+    }))
+    .filter((person) => {
+      const words = wordsOf(person.name);
+      return wanted.every((part) => words.some((word) => word.startsWith(part)));
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (matches.length === 0) return { people: [] };
+
+  const settings = await db.getAll(...matches.map((person) => settingsRef(person.uid)));
+  const found = matches.filter((_, i) => settings[i].get("hidden") !== true).slice(0, MAX_FOUND);
+  return {
+    people: await Promise.all(found.map(async (person): Promise<Person> => {
+      const [friend, sent, received] = await db.getAll(
+        friendRef(uid, person.uid), requestRef(uid, person.uid), requestRef(person.uid, uid),
+      );
+      const isWaiting = received.get("status") === "waiting" && !received.get("cancelled");
+      const isSent = sent.exists && !sent.get("cancelled");
+      return { ...person, state: friend.exists ? "friends" : isWaiting ? "received" : isSent ? "sent" : "none" };
+    })),
+  };
 });
 
 type LinkState = { state: "new" | "yours" | "friends" | "gone"; uid?: string; name?: string };
@@ -179,25 +352,15 @@ export const acceptFriend = onCall({ maxInstances: 5 }, async (request): Promise
   const ref = links().doc(parseLinkCode(code));
   await requireName(uid);
 
-  const db = getFirestore();
-  return db.runTransaction(async (tx) => {
+  return getFirestore().runTransaction(async (tx) => {
     const link = await tx.get(ref);
     if (!link.exists || isOld(link.get("createdAt"))) {
       throw new HttpsError("not-found", "This link has been used or has expired. Ask your friend for a new one.");
     }
     const by = link.get("by") as string;
     if (by === uid) throw new HttpsError("invalid-argument", "This is your own link. Send it to a friend.");
-    const [mine, ...counts] = await Promise.all([
-      tx.get(friendRef(uid, by)),
-      ...[uid, by].map((person) => tx.get(db.collection(`users/${person}/friends`).count())),
-    ]);
-    if (mine.exists) return { uid: by };
-    if (counts.some((count) => count.data().count >= MAX_FRIENDS)) {
-      throw new HttpsError("resource-exhausted", `Friend lists stop at ${MAX_FRIENDS} people, and one of yours is full.`);
-    }
-    const since = FieldValue.serverTimestamp();
-    tx.create(friendRef(uid, by), { since, sharesStars: sharesStars === true });
-    tx.create(friendRef(by, uid), { since, sharesStars: link.get("sharesStars") === true });
+    if ((await tx.get(friendRef(uid, by))).exists) return { uid: by };
+    await befriend(tx, uid, by, { one: sharesStars === true, other: link.get("sharesStars") === true });
     tx.delete(ref);
     return { uid: by };
   });
@@ -279,7 +442,8 @@ export async function forgetFriend(uid: MemberId): Promise<void> {
   const db = getFirestore();
   // First, so nobody can become their friend while this runs.
   const { docs: waiting } = await links().where("by", "==", uid).get();
-  await Promise.all(waiting.map(({ ref }) => ref.delete()));
+  const asked = await Promise.all(["from", "to"].map((side) => requests().where(side, "==", uid).get()));
+  await Promise.all([...waiting, ...asked.flatMap(({ docs }) => docs)].map(({ ref }) => ref.delete()));
   const mine = await db.collection(`users/${uid}/friends`).listDocuments();
   await Promise.all(mine.map(({ id }) => friendRef(id, uid).delete()));
 }

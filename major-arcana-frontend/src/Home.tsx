@@ -3,6 +3,7 @@ import "./Home.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { CARD_BACK, smallPicture } from "./cards";
+import { useWaitingRequests } from "./friends";
 import { formatDate, JournalEntry, listEntries } from "./journal";
 import { getName } from "./profile";
 import DrawnCardImage from "./routes/Journal/DrawnCardImage";
@@ -32,6 +33,7 @@ function greeting(): string {
 }
 
 function Home() {
+  const waiting = useWaitingRequests();
   const [userName, setUserName] = useState("");
   // The newest saved reading, if there is one.
   const [latest, setLatest] = useState<JournalEntry>();
@@ -108,8 +110,12 @@ function Home() {
           </Link>
           <Link className="wander-panel wander-friends" to="/friends">
             <div>
-              <h3>Bring your friends</h3>
-              <p>See how your stars match, or do a spread where everyone turns a card.</p>
+              <h3>{waiting > 0 ? "Someone wants to be friends" : "Bring your friends"}</h3>
+              <p>
+                {waiting > 0
+                  ? `You have ${waiting === 1 ? "a friend request" : `${waiting} friend requests`} waiting.`
+                  : "Find people you know, see how your stars match, or do a spread together."}
+              </p>
             </div>
             <div className="wander-cards" aria-hidden="true">
               {FRIEND_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}

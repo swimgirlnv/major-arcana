@@ -181,6 +181,14 @@ service cloud.firestore {
         && request.auth.uid in resource.data.members;
     }
 
+    // The site counts the requests that wait for a person. The sender can't
+    // read them, so nobody finds out that they were declined.
+    match /friendRequests/{id} {
+      allow read: if isOwner(resource.data.to)
+        && resource.data.status == 'waiting'
+        && resource.data.cancelled == false;
+    }
+
     // Everything else, such as friends, friendLinks, readingCounts and the invites, is for the backend only.
     match /{document=**} {
       allow read, write: if false;

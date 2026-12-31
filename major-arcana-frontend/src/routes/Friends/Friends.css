@@ -1,4 +1,5 @@
 /* Adding a friend */
+.friend-find,
 .friend-add {
   margin-top: 72px;
 }
@@ -19,6 +20,57 @@
   .friend-add > ul {
     grid-area: 1 / 2 / span 4;
   }
+}
+
+/* Requests, people found by name and requests that were sent */
+.friend-requests,
+.friend-name {
+  margin-bottom: 56px;
+}
+
+.friend-requests ul,
+.friend-find ul {
+  display: grid;
+}
+
+.person-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 14px 0;
+  border-top: 2px dashed var(--bark);
+}
+
+.person-row > div:first-child {
+  min-width: 0;
+}
+
+.person-row b {
+  display: block;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.friend-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.friend-search .friend-field {
+  flex: 1 1 240px;
+}
+
+.friend-find h3 {
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.friend-find + .friend-add {
+  margin-top: 32px;
 }
 
 .friend-form {

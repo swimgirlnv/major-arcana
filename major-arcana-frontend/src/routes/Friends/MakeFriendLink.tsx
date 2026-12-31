@@ -1,22 +1,16 @@
 import { FormEvent, useState } from 'react';
 import { FriendList, friendLink, friendProblem, manageFriends, MAX_LINK_NAME_LENGTH } from '../../friends';
-import { saveName } from '../../profile';
 import InviteLink from '../Invites/InviteLink';
-import NameField from './NameField';
 
 const day = (time: number) => new Date(time).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 type Props = {
-  // "" when they haven't said.
-  ownName: string;
-  onOwnName: (name: string) => void;
   links: FriendList['links'];
   onList: (list: FriendList) => void;
 };
 
 // Makes a link for each new friend, and lists the ones nobody has used.
-function MakeFriendLink({ ownName, onOwnName, links, onList }: Props) {
-  const [name, setName] = useState('');
+function MakeFriendLink({ links, onList }: Props) {
   const [friend, setFriend] = useState('');
   const [sharesStars, setSharesStars] = useState(false);
   const [newCode, setNewCode] = useState<string>();
@@ -29,10 +23,6 @@ function MakeFriendLink({ ownName, onOwnName, links, onList }: Props) {
     setBusy(true);
     setProblem('');
     try {
-      if (!ownName) {
-        await saveName(name.trim());
-        onOwnName(name.trim());
-      }
       const list = await manageFriends({ action: 'link', name: friend.trim(), sharesStars });
       onList(list);
       setNewCode(list.links[0]?.code);
@@ -57,10 +47,9 @@ function MakeFriendLink({ ownName, onOwnName, links, onList }: Props) {
 
   return (
     <section className="invite-panel friend-add">
-      <h2>Add a friend</h2>
-      <p>Make a link and send it to them. You're friends as soon as they open it and say yes. They need an account here first.</p>
+      <h2>Or send a link</h2>
+      <p>Handy if you can't find them. You're friends as soon as they open it and say yes. They need an account here first.</p>
       <form className="friend-form" onSubmit={handleSubmit}>
-        {!ownName && <NameField name={name} onChange={setName} />}
         <div className="friend-field">
           <label htmlFor="friend-name">Who's it for?</label>
           <input

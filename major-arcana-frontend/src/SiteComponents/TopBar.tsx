@@ -2,6 +2,7 @@ import './TopBar.css';
 import { NavLink } from "react-router-dom";
 import TarotSpreads from './TarotSpreads';
 import { useAllowance, useAllowanceUpdates } from '../allowance';
+import { useWaitingRequests, useWaitingUpdates } from '../friends';
 import logo from '../assets/logo.webp';
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
 // The wide-only links are also in the footer, the only place for them on a phone.
 function TopBar({ onLogout }: Props) {
   useAllowanceUpdates();
+  useWaitingUpdates();
+  const waiting = useWaitingRequests();
   const left = useAllowance()?.left;
 
   return (
@@ -21,7 +24,10 @@ function TopBar({ onLogout }: Props) {
       <TarotSpreads />
       <NavLink className="nav-link" to="/astrology">My Stars</NavLink>
       <NavLink className="nav-link" to="/journal">Journal</NavLink>
-      <NavLink className="nav-link wide-only" to="/friends">Friends</NavLink>
+      <NavLink className="nav-link wide-only friends-link" to="/friends">
+        Friends
+        {waiting > 0 && <span className="left-badge" aria-label={`${waiting} friend ${waiting === 1 ? 'request' : 'requests'}`}>{waiting}</span>}
+      </NavLink>
       <NavLink className="nav-link wide-only" to="/tips">Tips</NavLink>
       <NavLink className="nav-link wide-only" to="/about">About</NavLink>
       <NavLink

@@ -8,8 +8,11 @@ import { formatDate } from '../../journal';
 import { getName } from '../../profile';
 import PageHero from '../../SiteComponents/PageHero';
 import DrawnCardImage from '../Journal/DrawnCardImage';
+import PersonRow from './PersonRow';
 import FriendCard from './FriendCard';
+import FindPeople from './FindPeople';
 import MakeFriendLink from './MakeFriendLink';
+import OwnName from './OwnName';
 import '../Journal/Journal.css';
 import '../Invites/Invites.css';
 import '../Astrology/Astrology.css';
@@ -81,9 +84,11 @@ function Friends() {
       const next = await manageFriends(request);
       setList(next);
       setPicked((uids) => uids.filter((uid) => next.friends.some((friend) => friend.uid === uid)));
+      return true;
     } catch (error) {
       console.error(error);
       setProblem(friendProblem(error));
+      return false;
     }
   };
 
@@ -107,6 +112,25 @@ function Friends() {
           {status === 'ready' && added && <p><b>You and {added} are friends now!</b></p>}
         </div>
 
+        <p role="alert" className="friends-problem">{problem}</p>
+        {list && list.received.length > 0 && (
+          <section className="invite-panel friend-requests">
+            <h2>Friend requests</h2>
+            <ul>
+              {list.received.map(({ uid, name }) => (
+                <PersonRow key={uid} name={name}>
+                  <button type="button" className="groovy-button" disabled={!ownName} aria-label={`Accept ${name}`} onClick={() => change({ action: 'accept', friend: uid })}>Accept</button>
+                  <button type="button" className="text-link" aria-label={`Decline ${name}`} onClick={() => change({ action: 'decline', friend: uid })}>Decline</button>
+                </PersonRow>
+              ))}
+            </ul>
+            <p className="friend-fine-print">
+              Friends see each other's names and can start a spread together. If you decline, we won't tell them, and they can't ask again.
+            </p>
+          </section>
+        )}
+        {status === 'ready' && !ownName && <OwnName onSaved={setOwnName} />}
+
         {friends.length > 0 && (
           <section>
             <h2 className="section-title">Who's in?</h2>
@@ -120,12 +144,11 @@ function Friends() {
                   onPick={() => setPicked((uids) => (
                     uids.includes(friend.uid) ? uids.filter((uid) => uid !== friend.uid) : [...uids, friend.uid]
                   ))}
-                  onShare={(sharesStars) => change({ action: 'share', friend: friend.uid, sharesStars })}
-                  onRemove={() => change({ action: 'remove', friend: friend.uid })}
+                  onShare={async (sharesStars) => { await change({ action: 'share', friend: friend.uid, sharesStars }); }}
+                  onRemove={async () => { await change({ action: 'remove', friend: friend.uid }); }}
                 />
               ))}
             </ul>
-            <p role="alert" className="friends-problem">{problem}</p>
             <div className="friend-choices">
               <p role="status">
                 {picked.length === 0 ? `Pick up to ${MAX_PICKED} friends.` : listNames(['You', ...pickedNames])}
@@ -149,8 +172,11 @@ function Friends() {
           </section>
         )}
 
-        {list && status === 'ready' && (
-          <MakeFriendLink ownName={ownName} onOwnName={setOwnName} links={list.links} onList={setList} />
+        {list && status === 'ready' && ownName && (
+          <>
+            <FindPeople list={list} onChange={change} />
+            <MakeFriendLink links={list.links} onList={setList} />
+          </>
         )}
       </div>
     </div>

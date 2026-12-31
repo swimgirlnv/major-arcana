@@ -9,7 +9,7 @@ export { deleteAccount } from "./account";
 export { getAllowance } from "./allowance";
 export { manageBilling, startCheckout, stripeWebhook } from "./billing";
 export { askFollowUp } from "./followUp";
-export { acceptFriend, checkFriendLink, getFriendStars, manageFriends } from "./friends";
+export { acceptFriend, checkFriendLink, findPeople, getFriendStars, manageFriends } from "./friends";
 export { leaveGroup, readGroup, startGroup, turnGroupCard } from "./groups";
 export { getHoroscope } from "./horoscope";
 export { checkInvite, join, manageInvite } from "./members";

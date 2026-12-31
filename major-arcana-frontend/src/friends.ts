@@ -1,6 +1,8 @@
+import { useEffect, useSyncExternalStore } from 'react';
 import { FirebaseError } from 'firebase/app';
+import { collection, getDocs, query, where } from 'firebase/firestore/lite';
 import { httpsCallable } from 'firebase/functions';
-import { functions } from '../firebase';
+import { auth, db, functions } from '../firebase';
 import { keepSigns, SharedSigns } from './profile';
 
 // backend/functions/src/friends.ts keeps the lists and has the same limits.
@@ -15,10 +17,17 @@ export type Friend = {
   theyShare: boolean;
 };
 
+type Asker = { uid: string; name: string };
+
 export type FriendList = {
   friends: Friend[];
   // Links that nobody has used yet, newest first.
   links: { code: string; name: string; sharesStars: boolean; createdAt: number }[];
+  // Requests that wait for this person, and ones that they sent, newest first.
+  received: Asker[];
+  sent: Asker[];
+  // Whether others can find them by name.
+  findable: boolean;
 };
 
 type Change =
@@ -26,13 +35,79 @@ type Change =
   | { action: 'link'; name: string; sharesStars: boolean }
   | { action: 'off'; code: string }
   | { action: 'share'; friend: string; sharesStars: boolean }
-  | { action: 'remove'; friend: string };
+  | { action: 'remove' | 'request' | 'accept' | 'decline' | 'cancel'; friend: string }
+  | { action: 'findable'; findable: boolean };
 
 const callManageFriends = httpsCallable<Change, FriendList>(functions, 'manageFriends');
 
 export async function manageFriends(change: Change): Promise<FriendList> {
   if ('sharesStars' in change && change.sharesStars) await keepSigns();
-  return (await callManageFriends(change)).data;
+  const { data } = await callManageFriends(change);
+  setWaiting(data.received.length);
+  return data;
+}
+
+export type Person = {
+  uid: string;
+  name: string;
+  // When they joined, in milliseconds.
+  since: number;
+  state: 'none' | 'friends' | 'sent' | 'received';
+};
+
+const callFindPeople = httpsCallable<{ name: string }, { people: Person[] }>(functions, 'findPeople');
+
+export const findPeople = async (name: string) => (await callFindPeople({ name })).data.people;
+
+// How many requests wait for the person, for the menu and the home page.
+let waiting = 0;
+const listeners = new Set<() => void>();
+
+function setWaiting(count: number) {
+  waiting = count;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export const useWaitingRequests = () => useSyncExternalStore(subscribe, () => waiting);
+
+async function countWaiting() {
+  const uid = auth.currentUser?.uid;
+  if (!uid) return;
+  try {
+    const { docs } = await getDocs(query(
+      collection(db, 'friendRequests'),
+      where('to', '==', uid),
+      where('status', '==', 'waiting'),
+      where('cancelled', '==', false),
+    ));
+    if (auth.currentUser?.uid === uid) setWaiting(docs.length);
+  } catch (error) {
+    // The site works without the number.
+    console.error(error);
+  }
+}
+
+// Keeps the count right while the site is open. For one component only.
+export function useWaitingUpdates() {
+  useEffect(() => {
+    void countWaiting();
+    const handleReturn = () => {
+      if (document.visibilityState === 'visible') void countWaiting();
+    };
+    document.addEventListener('visibilitychange', handleReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', handleReturn);
+      // Someone else may log in next.
+      setWaiting(0);
+    };
+  }, []);
 }
 
 // The code goes after the #, which browsers don't send to the web server.

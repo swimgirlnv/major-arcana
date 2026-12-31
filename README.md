@@ -87,7 +87,9 @@ On `/profile` people change their name, email and password (`major-arcana-fronte
 
 On `/friends` people add friends, compare signs and do spreads together. `backend/functions/src/friends.ts` and `groups.ts` do the work.
 
-A friendship starts with a link that one person makes and the other opens and agrees to. Each link adds one friend and lasts 30 days, at `friendLinks/{code}`. Each side of a friendship is at `users/{uid}/friends/{friend uid}`, which only the backend can reach.
+People find each other by name and send friend requests. `findPeople` shows only a name and when someone joined, and leaves out people who unticked "Let people find me by name" (`users/{uid}/settings/friends`) or have no name. Requests are at `friendRequests/{from}.{to}`. A declined one stays there so the same person can't ask again, and the sender only ever sees "Request sent". `findPeople` reads every account for each search, so give it an index of names if the site grows past a few thousand people.
+
+A friendship can also start with a link that one person makes and the other opens and agrees to. Each link adds one friend and lasts 30 days, at `friendLinks/{code}`. Each side of a friendship is at `users/{uid}/friends/{friend uid}`, which only the backend can reach.
 
 Comparing takes a yes from the friend whose signs are shown, given for each friend and off until they tick it (`sharesStars`). The site keeps the names of a person's signs at `users/{uid}/profile/signs` whenever birth details are saved, and `getFriendStars` sends only those. Birth dates, times, places and exact planet positions never go to another person, because any of them would give the birth date away. A love match needs both people to be 18, which the backend checks.
 

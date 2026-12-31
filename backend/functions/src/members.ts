@@ -105,12 +105,13 @@ type Invites = {
   people: { uid: string; name?: string; email: string; joinedAt: number; via: "link" | "shared" | "early" }[];
 };
 
-async function listMembers(): Promise<UserRecord[]> {
+// Every member, with the owner.
+export async function listMembers(): Promise<UserRecord[]> {
   const members: UserRecord[] = [];
   let pageToken: string | undefined;
   do {
     const page = await getAuth().listUsers(1000, pageToken);
-    members.push(...page.users.filter(({ uid, customClaims }) => customClaims?.member === true && !isOwner(uid)));
+    members.push(...page.users.filter(({ customClaims }) => customClaims?.member === true));
     pageToken = page.pageToken;
   } while (pageToken);
   return members;
@@ -128,6 +129,7 @@ async function listInvites(): Promise<Invites> {
       .sort((a, b) => b.createdAt - a.createdAt),
     shared: shared.exists ? { code: shared.get("code"), joined: shared.get("joined") } : null,
     people: members
+      .filter(({ uid }) => !isOwner(uid))
       .map((user) => {
         const { uid, email = "", metadata } = user;
         const invite = usedBy.get(uid);
