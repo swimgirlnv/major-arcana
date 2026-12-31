@@ -88,6 +88,30 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes', 'chat']);
     }
 
+    // Spreads that people built and saved to use again. Each person can reach
+    // only their own, because shared ones travel in a link.
+    match /users/{uid}/spreads/{spreadId} {
+      function validSpread(spread) {
+        return spread.keys().hasOnly(['name', 'positions', 'createdAt'])
+          && spread.name is string
+          && spread.name.size() >= 1
+          && spread.name.size() <= 40
+          && spread.positions is list
+          && spread.positions.size() >= 1
+          && spread.positions.size() <= 22
+          // 22 positions of up to 100 characters each.
+          && spread.positions.join('').size() <= 2200;
+      }
+
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validSpread(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && validSpread(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'positions']);
+    }
+
     // The card of the day, one for each date. A pull can't be changed or
     // removed, so nobody can swap a card they don't like.
     match /users/{uid}/dailyPulls/{date} {
@@ -102,6 +126,28 @@ service cloud.firestore {
         && request.resource.data.card.reversed is bool
         && request.resource.data.streak is int
         && request.resource.data.streak >= 1
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // The daily card quiz, one for each date. A score can't be changed later.
+    match /users/{uid}/quizzes/{date} {
+      function validAnswer(answer) {
+        return answer.keys().hasOnly(['card', 'correct'])
+          && answer.card is int && answer.card >= 0 && answer.card <= 77
+          && answer.correct is bool;
+      }
+
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(['answers', 'createdAt'])
+        && request.resource.data.answers is list
+        && request.resource.data.answers.size() == 5
+        && validAnswer(request.resource.data.answers[0])
+        && validAnswer(request.resource.data.answers[1])
+        && validAnswer(request.resource.data.answers[2])
+        && validAnswer(request.resource.data.answers[3])
+        && validAnswer(request.resource.data.answers[4])
         && request.resource.data.createdAt == request.time;
     }
 

@@ -84,8 +84,8 @@ function JournalEntry() {
                   <li key={card.id}>
                     <h2>{entry.positions[i]}</h2>
                     <DrawnCardImage card={card} />
-                    <h3>{name}</h3>
-                    {card.reversed && <span className="reversed-label">Reversed</span>}
+                    {/* The card shows its own name, which is upside down when it's reversed. */}
+                    {card.reversed && <span className="reversed-label">{name}, reversed</span>}
                     <p>{card.reversed ? reverse : upright}</p>
                   </li>
                 );

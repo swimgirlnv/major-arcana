@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ALL_CARDS } from '../../minorCards';
+import { MAX_POSITION_LENGTH, MAX_SPOTS } from '../../mySpreads';
 import DrawnCardImage from '../Journal/DrawnCardImage';
 import CardPicker from './CardPicker';
 
@@ -11,10 +12,6 @@ export type Spot = {
   id?: number;
   reversed: boolean;
 };
-
-// The backend has the same limits, in spreads.ts.
-const MAX_SPOTS = 22;
-const MAX_POSITION_LENGTH = 100;
 
 const EXAMPLES = ['Where I am now', "What's in my way", 'What to do next'];
 
@@ -71,7 +68,8 @@ function SpreadSpots({ spots, onChange, disabled }: Props) {
                   ? <DrawnCardImage card={{ id: spot.id, reversed: spot.reversed }} />
                   : <span className="spot-empty">Choose a card</span>}
               </button>
-              <p className="spot-name">{card ? card.name : 'No card yet'}</p>
+              {/* The card shows its own name, which is upside down when it's reversed. */}
+              {card && spot.reversed && <p className="spot-name">{card.name}</p>}
               <label className="spot-reversed">
                 <input
                   type="checkbox"

@@ -1,0 +1,326 @@
+.quiz-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px);
+  border: var(--outline);
+  border-radius: 36px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--bark);
+  /* Clears the top bar, which stays put. */
+  scroll-margin-top: 92px;
+}
+
+.quiz-panel h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  outline: none;
+}
+
+.quiz-wait {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 80px 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Five little cards that turn over as they're answered */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.quiz-top ol {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.quiz-top img {
+  width: 30px;
+  height: 51px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--bark);
+  object-fit: fill;
+}
+
+.quiz-top .now img {
+  box-shadow: 0 0 0 2px var(--bark), 0 0 0 6px var(--gold);
+  rotate: -5deg;
+}
+
+.quiz-top img.right { box-shadow: 0 0 0 2px var(--bark), 0 5px 0 2px var(--turquoise); }
+.quiz-top img.wrong { box-shadow: 0 0 0 2px var(--bark), 0 5px 0 2px var(--orange); }
+
+/* The question: something to look at, and four answers */
+.quiz-question {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 40px);
+  margin-top: 24px;
+}
+
+.quiz-question.picture {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quiz-closeup {
+  width: clamp(220px, 34vw, 310px);
+  aspect-ratio: 1;
+  border: var(--outline);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+}
+
+.quiz-card {
+  width: clamp(150px, 26vw, 220px);
+  aspect-ratio: 380 / 652;
+  border-radius: 9%/5.2%;
+  box-shadow: 5px 6px 0 rgb(74 59 58 / 0.6);
+  rotate: -2deg;
+}
+
+.quiz-card.reversed {
+  box-shadow: -5px -6px 0 rgb(74 59 58 / 0.6);
+  rotate: 178deg;
+}
+
+.quiz-words {
+  padding: 16px 24px;
+  border-radius: 24px;
+  background: var(--mint);
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  text-align: center;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+}
+
+.quiz-options button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 22px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--cream);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+/* Not on touch screens, where the last button tapped would stay gold. */
+@media (hover: hover) {
+  .quiz-options button:enabled:hover {
+    background: var(--gold);
+    transform: rotate(-0.8deg);
+  }
+}
+
+.quiz-options button:disabled {
+  cursor: default;
+}
+
+.quiz-options .right { background: var(--turquoise); }
+.quiz-options .wrong { background: var(--peach); }
+.quiz-options .other { opacity: 0.6; }
+
+.quiz-mark {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.quiz-options.pictures {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.quiz-options.pictures button {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  height: 100%;
+  padding: 8px;
+  border-radius: 18px;
+}
+
+.quiz-options.pictures img {
+  width: 100%;
+  height: auto;
+  border-radius: 9%/5.2%;
+}
+
+/* What the card is about, once it's answered */
+.quiz-answer {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background: var(--cream);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.quiz-answer img {
+  flex: none;
+  align-self: center;
+  width: 110px;
+  border-radius: 9%/5.2%;
+  rotate: -2deg;
+}
+
+.quiz-answer h3 {
+  outline: none;
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.quiz-answer p + p {
+  margin-top: 6px;
+}
+
+.quiz-reveal {
+  text-align: center;
+  scroll-margin: 92px 0 24px;
+}
+
+.quiz-reveal .groovy-button {
+  margin-top: 24px;
+}
+
+/* How it went */
+.quiz-score {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.quiz-score h2 {
+  margin-bottom: 8px;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+}
+
+.quiz-score ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+  margin: 28px 0;
+  list-style: none;
+}
+
+.quiz-score li {
+  font-size: clamp(0.75rem, 2.4vw, 1rem);
+  font-weight: 700;
+}
+
+.quiz-score li:nth-child(odd) img { rotate: -2deg; }
+.quiz-score li:nth-child(even) img { rotate: 2deg; }
+
+.quiz-score img {
+  width: 100%;
+  aspect-ratio: 380 / 652;
+  margin-bottom: 12px;
+  border-radius: 9%/5.2%;
+}
+
+.quiz-score .right img { box-shadow: 0 0 0 4px var(--turquoise); }
+.quiz-score .wrong img { box-shadow: 0 0 0 4px var(--peach); }
+
+.quiz-score .groovy-button {
+  margin-top: 22px;
+}
+
+/* The deck, filling in */
+.quiz-deck {
+  margin-top: 72px;
+  text-align: center;
+}
+
+.quiz-deck .section-title {
+  margin-bottom: 12px;
+}
+
+.quiz-deck > p {
+  max-width: 60ch;
+  margin: 0 auto 32px;
+  font-size: 1.1rem;
+}
+
+.quiz-deck ul {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 18px 12px;
+  list-style: none;
+}
+
+.quiz-deck li { rotate: -1.6deg; }
+.quiz-deck li:nth-child(even) { rotate: 1.4deg; }
+.quiz-deck li:nth-child(3n) { rotate: 2.2deg; }
+
+.quiz-deck img {
+  width: 100%;
+  aspect-ratio: 380 / 652;
+  height: auto;
+  border-radius: 9%/5.2%;
+  box-shadow: 0 0 0 2px var(--cream), 3px 4px 0 1px rgb(74 59 58 / 0.6);
+  object-fit: fill;
+}
+
+@media (max-width: 700px) {
+  .quiz-panel {
+    border-radius: 28px;
+    scroll-margin-top: 74px;
+  }
+
+  .quiz-question {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .quiz-options {
+    width: 100%;
+  }
+
+  .quiz-closeup {
+    width: min(230px, 64vw);
+  }
+
+  .quiz-card {
+    width: 118px;
+  }
+
+  .quiz-options.pictures {
+    grid-template-columns: repeat(2, minmax(0, 150px));
+    justify-content: center;
+  }
+
+  .quiz-answer {
+    display: block;
+    padding: 18px;
+  }
+
+  .quiz-answer img {
+    float: left;
+    width: 76px;
+    margin: 4px 16px 8px 4px;
+  }
+
+  .quiz-deck ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+}

@@ -48,12 +48,8 @@ function TarotCard({ header, card, onReveal }: Props) {
         </button>
       </div>
       <CardBody>
-        {isRevealed && (
-          <p className="card-title">
-            {card.name}
-            {card.reversed && <span className="reversed-label">Reversed</span>}
-          </p>
-        )}
+        {/* The card shows its own name, which is upside down when it's reversed. */}
+        {isRevealed && card.reversed && <p><span className="reversed-label">{cardTitle}</span></p>}
         <p className={isRevealed && card.reversed ? "other-meaning" : ""}>Upright: {isRevealed ? card.upright : "?"}</p>
         <p className={isRevealed && !card.reversed ? "other-meaning" : ""}>Reverse: {isRevealed ? card.reverse : "?"}</p>
       </CardBody>

@@ -35,6 +35,9 @@ export const STARS: Stop = {
 export const SPREADS: Stop = {
   to: '/spreads', title: 'All the spreads', text: 'Find one for whatever is on your mind.', card: 1, color: 'love',
 };
+export const QUIZ: Stop = {
+  to: '/quiz', title: 'The daily quiz', text: 'Five quick questions to help the cards stick.', card: 9, color: 'fun',
+};
 export const OWN_DECK: Stop = {
   to: '/build', title: 'Your own deck', text: 'Lay out your cards again and build another spread.', card: 0, color: 'fun',
 };
