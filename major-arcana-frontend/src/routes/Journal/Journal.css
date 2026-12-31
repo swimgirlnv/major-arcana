@@ -5,6 +5,12 @@
   gap: 32px;
 }
 
+.journal-patterns-link {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
 /* The drawn cards, side by side over the wave artwork. The a. outranks the
    fanned card backs that other tiles have. */
 .journal-tile .tile-art {

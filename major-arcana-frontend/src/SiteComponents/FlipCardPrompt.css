@@ -8,6 +8,7 @@
   border: 2px solid var(--bark);
   border-radius: 18px;
   background: var(--cream);
+  color: var(--ink);
   text-align: left;
 }
 

@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import "./Home.css";
 import { useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { getProfile } from "./profile";
 import Tile from "./SiteComponents/Tile";
 import logo from "./assets/logo.webp";
+
+const MoonPanel = lazy(() => import("./SiteComponents/MoonPanel"));
 
 type Props = {
   pictureURL?: string;
@@ -38,6 +40,10 @@ const Home: React.FC<Props> = () => {
       </div>
 
       <CardOfTheDay />
+
+      <Suspense fallback={<div className="moon-loading" />}>
+        <MoonPanel />
+      </Suspense>
 
       <div className="page-body" id="services">
         <h2 className="section-title">Pick your path</h2>

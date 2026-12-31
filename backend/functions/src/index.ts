@@ -3,6 +3,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { describeSigns } from "./astrology";
 import { CARDS } from "./cards";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { moonLine } from "./moon";
 import { parseQuestion, parseReader, QUESTION_RULES, questionLine, Reader, readerVoice } from "./readers";
 import { parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
 
@@ -32,7 +33,7 @@ function isDrawnCard(card: unknown): card is DrawnCard {
 }
 
 function parseRequest(data: unknown): { system: string; prompt: string } {
-  const { spread: key, cards, positions, question, reader, astrology } = (data ?? {}) as Record<string, unknown>;
+  const { spread: key, cards, positions, question, reader, astrology, moon } = (data ?? {}) as Record<string, unknown>;
   const spread =
     key === PHOTO_SPREAD
       ? parsePhotoSpread(positions)
@@ -59,9 +60,10 @@ function parseRequest(data: unknown): { system: string; prompt: string } {
   }
   // Sent only when the person allows it in their profile.
   if (astrology !== undefined) lines.push(describeSigns(astrology));
+  lines.push(moonLine(moon, key === "moonlight"));
   return {
     system: systemPrompt(parseReader(reader)),
-    prompt: [spread.request, ...lines, questionLine(parseQuestion(question))].join("\n").trim(),
+    prompt: [spread.request, ...lines, questionLine(parseQuestion(question))].filter(Boolean).join("\n"),
   };
 }
 

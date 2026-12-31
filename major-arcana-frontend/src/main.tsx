@@ -14,3 +14,8 @@ createRoot(document.getElementById('root')!).render(
     </ChakraProvider>
   </StrictMode>,
 )
+
+// Loaded separately, so that working out the moon doesn't hold up the page.
+import('./moon')
+  .then(({ moonOn, paintMoon }) => paintMoon(moonOn(new Date())))
+  .catch(console.error)

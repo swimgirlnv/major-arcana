@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Card, CardBody, CardHeader, Image } from '@chakra-ui/react';
 import { CARD_BACK, DrawnCard } from '../cards';
+import { showSurprise } from '../surprises';
 import './TarotCard.css';
 
 type Props = {
@@ -17,19 +18,21 @@ type Props = {
 function TarotCard({ header, card, onReveal }: Props) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   const cardTitle = card.reversed ? `${card.name}, reversed` : card.name;
 
   const onClick = () => {
     setIsFlipped(!isFlipped);
     setIsRevealed(true);
+    if (!isRevealed) showSurprise(card.id, stageRef.current);
     onReveal();
   }
 
   return (
     <Card maxW="sm" justifyContent='center' alignItems='center' maxWidth='301' minWidth="300">
       <CardHeader>{header}</CardHeader>
-      <div className={`card-stage ${isRevealed ? "revealed" : ""}`}>
+      <div ref={stageRef} className={`card-stage ${isRevealed ? "revealed" : ""}`}>
         <button
           type="button"
           className={`card ${isFlipped ? "flip" : ""}`}

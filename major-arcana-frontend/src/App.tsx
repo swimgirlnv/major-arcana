@@ -6,7 +6,7 @@ import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
-import JournalEntry from './routes/Journal/JournalEntry';
+import Patterns from './routes/Journal/Patterns';
 import About from './routes/About/About';
 import PhotoSpread from './routes/Photo/PhotoSpread';
 
@@ -25,11 +25,14 @@ import LinearDay from './routes/Daily/LinearDay';
 import DreamMessages from './routes/Daily/DreamMessages';
 import TrustYourGut from './routes/Daily/TrustYourGut';
 
+import Surprise from './SiteComponents/Surprise';
 import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
 import Completionist from './routes/Career/Completionist';
 
 // Loaded only when opened, because the star chart maths is large.
+const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
+const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
 const Astrology = lazy(() => import('./routes/Astrology/Astrology'));
 
 function App() {
@@ -58,11 +61,13 @@ function App() {
             <Route path="/daily" element={<Daily />} />
             <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/journal" element={<Journal />} />
-            <Route path="/journal/:id" element={<JournalEntry />} />
+            <Route path="/journal/patterns" element={<Patterns />} />
+            <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
             <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
             <Route path="/about" element={<About />} />
             <Route path="/HTF" element={<HTF />} />
             <Route path="/linearDay" element={<LinearDay />} />
+            <Route path="/moonlight" element={<Suspense fallback={<div className="page" />}><Moonlight /></Suspense>} />
             <Route path="/dreamMessages" element={<DreamMessages />} />
             <Route path="/trustYourGut" element={<TrustYourGut />} />
             <Route path="/shootingForward" element={<ShootingForward />} />
@@ -73,6 +78,7 @@ function App() {
           </>
         )}
       </Routes>
+      <Surprise />
       <Footer />
     </Router>
   );
