@@ -7,6 +7,10 @@ export const SPREADS: Record<string, Spread> = {
     request: "Do a daily tarot reading.",
     positions: ["the morning", "the afternoon", "the evening"],
   },
+  moonlight: {
+    request: "Do a tarot reading guided by tonight's moon.",
+    positions: ["what to let go of", "what the moonlight shows them", "what to grow"],
+  },
   dreamMessages: {
     request: "Do a spiritual dream message tarot reading.",
     positions: [

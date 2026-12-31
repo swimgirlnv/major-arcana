@@ -1,0 +1,92 @@
+.moon-panel {
+  position: relative;
+  padding: 52px 24px 172px;
+  background: var(--blue) center / cover;
+  color: var(--cream);
+}
+
+.moon-panel::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: var(--tide);
+  background: url(../assets/stripes.svg) repeat-x center / auto 100%;
+  transition: height 0.4s ease;
+  pointer-events: none;
+}
+
+.moon-panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.moon-picture {
+  width: min(100%, 420px);
+  border: var(--outline);
+  border-radius: 24px;
+}
+
+.moon-text {
+  width: 100%;
+  text-align: center;
+}
+
+/* Dims a painted sky behind the words, so that they stay readable. */
+.moon-panel.painted .moon-text {
+  padding: 28px;
+  border-radius: 32px;
+  background: rgb(13 38 52 / 0.72);
+}
+
+.moon-when {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.moon-text h2 {
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+}
+
+.moon-sign {
+  margin: 8px 0 14px;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+
+.moon-text > p:not([class]) {
+  font-size: 1.1rem;
+  text-wrap: balance;
+}
+
+.moon-slider {
+  display: block;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.moon-slider input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--gold);
+  cursor: grab;
+}
+
+.moon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  margin-top: 18px;
+}
+
+.moon-panel :focus-visible {
+  outline-color: var(--gold);
+}

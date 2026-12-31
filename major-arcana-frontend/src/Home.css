@@ -71,3 +71,15 @@
   margin-top: 8px;
   font-size: 1.1rem;
 }
+
+/* Holds the moon section's place while it loads. */
+.moon-loading {
+  height: 490px;
+  background: var(--blue);
+}
+
+@media (max-width: 700px) {
+  .moon-loading {
+    height: 560px;
+  }
+}

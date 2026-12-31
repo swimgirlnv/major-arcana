@@ -1,6 +1,7 @@
 import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
+import type { Moon } from './moon';
 import { getReadingSigns, ReadingSigns } from './profile';
 import type { ReaderKey } from './readers';
 
@@ -15,16 +16,20 @@ type ReadingRequest = {
   reader: ReaderKey;
 };
 
-const callGetReading = httpsCallable<ReadingRequest & { astrology?: ReadingSigns }, { reading: string }>(
+type Sky = { astrology?: ReadingSigns; moon: Pick<Moon, 'phase' | 'sign'> };
+
+const callGetReading = httpsCallable<ReadingRequest & Sky, { reading: string }>(
   functions,
   'getReading',
   { timeout: 120_000 },
 );
 
-// Adds the person's signs, if their profile allows it.
+// Adds tonight's moon, and the person's signs if their profile allows it.
 export async function getReading(request: ReadingRequest) {
   const astrology = await getReadingSigns();
-  return callGetReading({ ...request, ...(astrology && { astrology }) });
+  const { moonOn } = await import('./moon');
+  const { phase, sign } = moonOn(new Date());
+  return callGetReading({ ...request, moon: { phase, sign }, ...(astrology && { astrology }) });
 }
 
 export type PhotoCard = { id: number; reversed: boolean; position: string };

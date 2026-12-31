@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { DEFAULT_READER, ReaderKey, READERS } from '../../readers';
 import { errorText, getReading } from '../../reading';
 import AskReader from '../../SiteComponents/AskReader';
-import SaveReading from '../../SiteComponents/SaveReading';
+import ReadingActions from '../../SiteComponents/ReadingActions';
 import SpreadSpots, { Spot, spotName } from './SpreadSpots';
 import '../Journal/Journal.css';
 import '../Photo/PhotoSpread.css';
@@ -89,7 +89,7 @@ function BuildSpread() {
             <>
               <h2 className="section-title">{READERS[reader].name} says</h2>
               <p className="journal-panel">{reading}</p>
-              <SaveReading entry={{ ...spread, title: name.trim() || 'Your Own Spread', reading }} />
+              <ReadingActions entry={{ ...spread, title: name.trim() || 'Your Own Spread', reading }} />
               <button type="button" className="text-link build-again" onClick={() => setReading('')}>
                 Change your spread and ask again
               </button>

@@ -43,6 +43,10 @@ Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads a
 
 `/journal/patterns` shows the cards that turn up most, each month on a calendar, and the balance of the elements. It's worked out in the browser from every saved reading and card of the day, by `src/patterns.ts`. `src/elements.ts` gives each card its element.
 
+## Posters
+
+"Make a poster" turns a reading into a picture to save or share. It is drawn in the browser (`src/poster.ts`) and nothing is uploaded. The person's question appears only if they tick the box for it, and `posterLines` leaves out lines that mention a star sign or birth details.
+
 ## Photos of spreads
 
 On `/photo`, people take a picture of a spread they laid out themselves. `readSpreadPhoto` asks Claude which cards are in it, the person corrects any mistakes, and `getReading` gives the reading. The photo goes to Claude but isn't stored. These spreads can include the 56 minor arcana, listed in `major-arcana-frontend/src/minorCards.ts` and `backend/functions/src/cards.ts`. Keep the two lists the same.
@@ -64,3 +68,9 @@ The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astro
 The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
 
 To publish this, deploy the functions and Firestore rules before the site.
+
+## The moon and hidden surprises
+
+`major-arcana-frontend/src/moon.ts` works out tonight's moon in the browser. The home page names its phase and sign, and the wavy stripes on every page rise like a tide as the moon fills. Each reading sends the phase and sign, and `backend/functions/src/moon.ts` turns them into a line of the prompt. The `/moonlight` spread is built around it. The journal works out the moon from a reading's date, so nothing extra is stored. Painted moon pictures can be added later: see `major-arcana-frontend/src/assets/moon/README.md`.
+
+Some cards do something silly when they are first turned over. They are listed in `major-arcana-frontend/src/surprises.ts`. People who turn off animations see only the caption.

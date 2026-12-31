@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CARDS, drawCards } from './cards';
 import { DAILY_MESSAGES } from './dailyMessages';
 import { DailyPull, listDailyPulls, localDate, saveDailyPull } from './dailyPulls';
+import { showSurprise } from './surprises';
 import cardBack from './assets/card-back.webp';
 import './SiteComponents/TarotCard.css';
 import './CardOfTheDay.css';
@@ -39,6 +40,7 @@ function CardOfTheDay() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'pulling' | 'failed'>('loading');
   // Counts up to load again after a failure.
   const [attempt, setAttempt] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   // A page left open overnight moves on to the new day when it's next seen.
   useEffect(() => {
@@ -87,6 +89,7 @@ function CardOfTheDay() {
       await saveDailyPull(drawn);
       setPulls((found) => [...found, drawn]);
       setStatus('ready');
+      showSurprise(id, stageRef.current);
     } catch (error) {
       console.error(error);
       // Another tab or device may have pulled today's card already.
@@ -105,18 +108,20 @@ function CardOfTheDay() {
   return (
     <section className="daily-card" aria-labelledby="daily-card-title">
       <div className="daily-card-inner">
-        <button
-          type="button"
-          className={`daily-card-flip ${card ? 'flipped' : ''}`}
-          onClick={handlePull}
-          disabled={waiting || status === 'failed' || !!card}
-          aria-label={card ? `${card.name}${pull.card.reversed ? ', reversed' : ''}` : "Turn over today's card"}
-        >
-          <span className="daily-card-side"><img src={cardBack} alt="" /></span>
-          <span className="daily-card-side daily-card-face">
-            {card && <img className={pull.card.reversed ? 'reversed' : ''} src={card.image} alt="" />}
-          </span>
-        </button>
+        <div ref={stageRef} className="daily-card-stage">
+          <button
+            type="button"
+            className={`daily-card-flip ${card ? 'flipped' : ''}`}
+            onClick={handlePull}
+            disabled={waiting || status === 'failed' || !!card}
+            aria-label={card ? `${card.name}${pull.card.reversed ? ', reversed' : ''}` : "Turn over today's card"}
+          >
+            <span className="daily-card-side"><img src={cardBack} alt="" /></span>
+            <span className="daily-card-side daily-card-face">
+              {card && <img className={pull.card.reversed ? 'reversed' : ''} src={card.image} alt="" />}
+            </span>
+          </button>
+        </div>
 
         <div className="daily-card-text">
           <h2 id="daily-card-title">Your card of the day</h2>
