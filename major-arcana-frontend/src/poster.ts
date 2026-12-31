@@ -229,8 +229,8 @@ function drawCard(ctx: Context, image: HTMLImageElement | null, card: Poster['ca
   ctx.stroke();
 }
 
-// The card's name on a small plate, with its top at y = 0. The name is empty when
-// the card itself shows it.
+// A small plate under a card, with its top at y = 0. Every card shows its own
+// name, so the plate repeats it only when the card is upside down.
 function drawPlate(ctx: Context, position: string, name: string, reversed: boolean, width: number) {
   const small = [position, reversed ? 'reversed' : ''];
   if (!name && !position && !reversed) return;
@@ -251,9 +251,9 @@ function drawPlate(ctx: Context, position: string, name: string, reversed: boole
   if (below) ctx.fillText(small[1], 0, 9 + above + text.height + below / 2 - 1);
 }
 
-const PLATE_HEIGHT = 124;
+const PLATE_HEIGHT = 132;
 
-// Up to five cards fan out in one row, with their names. More go in plain rows.
+// Up to five cards fan out in one row, with plates under them. More go in plain rows.
 function drawCards(
   ctx: Context,
   { cards, positions }: Poster,
@@ -275,8 +275,8 @@ function drawCards(
       ctx.translate(MIDDLE + offset * Math.min(spacing, width + 40), top + free / 2 + drop(offset));
       ctx.rotate(offset * 0.045);
       drawCard(ctx, pictures[i], card, width);
-      ctx.translate(0, width * CARD_RATIO - 14);
-      drawPlate(ctx, showPositions ? positions[i] : '', pictures[i] ? ALL_CARDS[card.id].name : '', card.reversed, Math.max(width - 12, 184));
+      ctx.translate(0, width * CARD_RATIO + 12);
+      drawPlate(ctx, showPositions ? positions[i] : '', card.reversed ? ALL_CARDS[card.id].name : '', card.reversed, Math.max(width - 12, 184));
       ctx.restore();
     });
     return;
