@@ -24,7 +24,7 @@
   font-size: 1.7rem;
 }
 
-.profile-panel ul {
+.profile-panel ul:not(.account-rows) {
   padding-left: 1.2em;
 }
 
@@ -52,18 +52,47 @@
   opacity: 0.22;
 }
 
-.profile-email {
+.account-rows {
+  width: 100%;
+  list-style: none;
+}
+
+.account-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 2px dashed var(--bark);
+}
+
+.account-row:last-child {
+  border-bottom: 2px dashed var(--bark);
+}
+
+.account-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-row h3 {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.account-value {
   overflow-wrap: anywhere;
 }
 
-.profile-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-}
-
-.profile-actions .text-link {
+.account-row .text-link {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 44px;
+}
+
+.account-row [role='status']:empty {
+  display: none;
 }

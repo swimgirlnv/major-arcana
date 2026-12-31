@@ -35,7 +35,7 @@ export function requireMember(request: CallableRequest): MemberId {
 }
 
 // Set in backend/functions/.env.<project id>. See the README.
-function isOwner(uid: string): boolean {
+export function isOwner(uid: string): boolean {
   return !!process.env.OWNER_UID && uid === process.env.OWNER_UID;
 }
 

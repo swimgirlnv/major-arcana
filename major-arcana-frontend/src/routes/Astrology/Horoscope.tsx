@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FirebaseError } from 'firebase/app';
 import { Chart, Focus, skyFor, today } from '../../astrology';
 import { formatDate } from '../../journal';
 import { askForHoroscope, getSavedHoroscope } from '../../profile';
-
-// These errors carry a message that the backend wrote for the reader.
-const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhausted', 'functions/unavailable'];
+import { errorText } from '../../reading';
 
 function Horoscope({ chart, focus }: { chart: Chart; focus: Focus | null }) {
   const [date] = useState(today);
@@ -34,11 +31,7 @@ function Horoscope({ chart, focus }: { chart: Chart; focus: Focus | null }) {
       setStatus('done');
     } catch (reason) {
       console.error(reason);
-      setError(
-        reason instanceof FirebaseError && READER_ERRORS.includes(reason.code)
-          ? reason.message
-          : 'Something went wrong. Please try again.',
-      );
+      setError(errorText(reason));
       setStatus('ready');
     }
   };

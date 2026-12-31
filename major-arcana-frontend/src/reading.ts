@@ -85,6 +85,7 @@ const READER_ERRORS = ['functions/unauthenticated', 'functions/permission-denied
 
 export function errorText(error: unknown): string {
   return error instanceof FirebaseError && READER_ERRORS.includes(error.code)
-    ? error.message
+    // Firebase adds the kind of error to the end, such as " [429]".
+    ? error.message.replace(/ \[\d+\]$/, '')
     : 'Something went wrong. Please try again.';
 }
