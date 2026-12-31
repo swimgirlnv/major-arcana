@@ -28,7 +28,7 @@ function Stars({ profile }: { profile: Profile }) {
           <figcaption>
             The outer ring is the twelve signs. Each small circle is a planet, with a line to the spot where it
             was when you were born.
-            {isComplete && ' The blue bar is your rising sign, on the eastern horizon. The signs always run in the same order from there.'}
+            {isComplete && ' The cream bar is your rising sign, on the eastern horizon. The signs always run in the same order from there.'}
           </figcaption>
         </figure>
         <section>

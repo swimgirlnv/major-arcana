@@ -154,6 +154,13 @@ h3 {
   padding: 40px 24px 72px;
 }
 
+/* Each suit and its element share a color, wherever cards or signs have one. */
+.majors { --suit: var(--paper); }
+.wands, .fire { --suit: var(--tangerine); }
+.cups, .water { --suit: var(--blue); --on-suit: var(--cream); }
+.swords, .air { --suit: var(--gold); }
+.pentacles, .earth { --suit: var(--avocado); }
+
 /* A heading with its words beside it */
 .prose {
   display: grid;

@@ -1,4 +1,5 @@
 import CardLibrary from './CardLibrary';
+import SuitGuide from './SuitGuide';
 import { QUIZ, spreadStop, SPREADS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
@@ -28,6 +29,7 @@ return (
           Ultimately, trust your gut!
         </p>
       </section>
+      <SuitGuide />
       <section id="library" className="library-section">
         <h2 className="section-title">Library of Cards</h2>
         <p className="library-lead">All 78 of them. Tap a card to find out what it's about.</p>

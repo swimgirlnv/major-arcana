@@ -44,6 +44,12 @@ function ChartWheel({ chart, other }: Props) {
     const angle = ((180 + longitude - first) * Math.PI) / 180;
     return [CENTER + radius * Math.cos(angle), CENTER - radius * Math.sin(angle)];
   };
+  // A sign's symbol sits in its middle, or beside the rising bar if that is in the way.
+  const glyphSpot = (sign: number) => {
+    const bar = chart.rising === undefined ? NaN : chart.rising - sign * 30;
+    if (!(Math.abs(bar - 15) < 8)) return 15;
+    return bar < 15 ? bar + 8 : bar - 8;
+  };
   // Where each planet is drawn, and the point of the zodiac that it belongs to.
   const place = ({ placements }: Chart, radius: number) => {
     const placed = placements.flatMap(({ planet, longitude }) => (
@@ -65,11 +71,11 @@ function ChartWheel({ chart, other }: Props) {
         const [x2, y2] = point(i * 30 + 30, OUTER);
         const [x3, y3] = point(i * 30 + 30, INNER);
         const [x4, y4] = point(i * 30, INNER);
-        const [x, y] = point(i * 30 + 15, (OUTER + INNER) / 2);
+        const [x, y] = point(i * 30 + glyphSpot(i), (OUTER + INNER) / 2);
         return (
-          <g key={name}>
+          <g key={name} className={element}>
             <path
-              className={`wheel-sign ${element}`}
+              className="wheel-sign"
               d={`M${x1} ${y1}A${OUTER} ${OUTER} 0 0 0 ${x2} ${y2}L${x3} ${y3}A${INNER} ${INNER} 0 0 1 ${x4} ${y4}Z`}
             />
             <text x={x} y={y} className="wheel-sign-glyph">{glyph + TEXT_STYLE}</text>
@@ -95,7 +101,9 @@ function ChartWheel({ chart, other }: Props) {
       {chart.rising !== undefined && (() => {
         const [x1, y1] = point(chart.rising, OUTER + 6);
         const [x2, y2] = point(chart.rising, INNER - 6);
-        return <line x1={x1} y1={y1} x2={x2} y2={y2} className="wheel-rising" />;
+        return ['wheel-rising-edge', 'wheel-rising'].map((className) => (
+          <line key={className} x1={x1} y1={y1} x2={x2} y2={y2} className={className} />
+        ));
       })()}
     </svg>
   );

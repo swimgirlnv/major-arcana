@@ -216,7 +216,7 @@ button.patterns-day[aria-pressed='true'] {
   flex: none;
   height: 22px;
   border-radius: 0 6px 6px 0;
-  background: var(--orange);
+  background: var(--suit);
 }
 
 .patterns-bar strong {

@@ -170,7 +170,8 @@
   width: 100%;
   padding: 16px 14px;
   border-bottom: var(--outline);
-  background: var(--mint);
+  background: var(--suit, var(--mint));
+  color: var(--on-suit, var(--ink));
   font-family: inherit;
   font-weight: 700;
   text-align: center;
@@ -243,16 +244,16 @@
 }
 
 .wheel-sign {
+  fill: var(--suit);
   stroke: var(--bark);
   stroke-width: 3;
 }
 
-.wheel-sign.fire { fill: var(--orange); }
-.wheel-sign.earth { fill: var(--mint); }
-.wheel-sign.air { fill: var(--gold); }
-.wheel-sign.water { fill: var(--turquoise); }
+.chart-wheel .wheel-sign-glyph {
+  fill: var(--on-suit, var(--ink));
+  font-size: 26px;
+}
 
-.wheel-sign-glyph { font-size: 26px; }
 .wheel-planet-glyph { font-size: 20px; }
 
 .wheel-planet {
@@ -266,10 +267,16 @@
   stroke-width: 1.5;
 }
 
-.wheel-rising {
-  stroke: var(--blue);
+.wheel-rising,
+.wheel-rising-edge {
+  stroke: var(--cream);
   stroke-width: 6;
   stroke-linecap: round;
+}
+
+.wheel-rising-edge {
+  stroke: var(--bark);
+  stroke-width: 11;
 }
 
 .placements {
@@ -331,9 +338,11 @@
 .rising-mark {
   display: inline-block;
   width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--blue);
+  box-sizing: border-box;
+  height: 11px;
+  border: 2.5px solid var(--bark);
+  border-radius: 6px;
+  background: var(--cream);
   vertical-align: middle;
 }
 
@@ -374,6 +383,8 @@
 }
 
 .element-counts li {
+  background: var(--suit);
+  color: var(--on-suit, var(--ink));
   padding: 14px 12px 18px;
   border: var(--outline);
   border-radius: 24px;
@@ -386,11 +397,6 @@
     gap: 14px;
   }
 }
-
-.element-counts .fire { background: var(--tangerine); }
-.element-counts .earth { background: var(--mint); }
-.element-counts .air { background: var(--gold); }
-.element-counts .water { background: var(--turquoise); }
 
 .element-counts li > b {
   font-size: 2rem;
