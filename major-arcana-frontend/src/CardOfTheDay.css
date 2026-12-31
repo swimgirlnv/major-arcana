@@ -49,8 +49,6 @@
 
 .daily-card-face {
   background: var(--paper);
-  /* Falls to the left, because this side is mirrored. */
-  box-shadow: -6px 6px 0 var(--bark);
   transform: rotateY(180deg);
 }
 
