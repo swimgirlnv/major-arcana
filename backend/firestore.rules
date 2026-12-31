@@ -114,6 +114,28 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
+    // The daily card quiz, one for each date. A score can't be changed later.
+    match /users/{uid}/quizzes/{date} {
+      function validAnswer(answer) {
+        return answer.keys().hasOnly(['card', 'correct'])
+          && answer.card is int && answer.card >= 0 && answer.card <= 77
+          && answer.correct is bool;
+      }
+
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(['answers', 'createdAt'])
+        && request.resource.data.answers is list
+        && request.resource.data.answers.size() == 5
+        && validAnswer(request.resource.data.answers[0])
+        && validAnswer(request.resource.data.answers[1])
+        && validAnswer(request.resource.data.answers[2])
+        && validAnswer(request.resource.data.answers[3])
+        && validAnswer(request.resource.data.answers[4])
+        && request.resource.data.createdAt == request.time;
+    }
+
     // Everything else, such as readingCounts, is for the backend only.
     match /{document=**} {
       allow read, write: if false;

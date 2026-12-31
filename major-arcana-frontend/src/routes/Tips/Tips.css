@@ -1,3 +1,8 @@
+/* Clears the top bar, which stays put. */
+.library-section {
+  scroll-margin-top: 100px;
+}
+
 .library-lead {
   margin: -16px 0 32px;
   font-size: 1.1rem;
