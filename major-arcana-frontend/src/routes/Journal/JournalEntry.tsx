@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { CARDS } from '../../cards';
 import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
-import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
+import { FollowUp, formatDate, getEntry, JournalEntry as Entry, saveChat } from '../../journal';
 import { describeMoon, moonOn } from '../../moon';
+import AskMore from '../../SiteComponents/AskMore';
 import MakePoster from '../../SiteComponents/MakePoster';
 import { OWN_DECK, PATTERNS, spreadStop, STARS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
@@ -21,11 +22,13 @@ function JournalEntry() {
   // undefined while loading, null when there is no such reading.
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
+  const [chatFailed, setChatFailed] = useState(false);
 
   useEffect(() => {
     let current = true;
     setEntry(undefined);
     setFailed(false);
+    setChatFailed(false);
     getEntry(id)
       .then((found) => current && setEntry(found))
       .catch((error) => {
@@ -36,6 +39,17 @@ function JournalEntry() {
       current = false;
     };
   }, [id]);
+
+  const keepChat = async (chat: FollowUp[]) => {
+    setEntry((current) => current && { ...current, chat });
+    try {
+      await saveChat(id, chat);
+      setChatFailed(false);
+    } catch (error) {
+      console.error(error);
+      setChatFailed(true);
+    }
+  };
 
   return (
     <div className="page">
@@ -87,6 +101,13 @@ function JournalEntry() {
               </section>
               <Notes key={entry.id} entry={entry} />
             </div>
+            <AskMore key={`chat-${entry.id}`} entry={entry} chat={entry.chat ?? []} onChat={keepChat} />
+            {chatFailed && (
+              <p className="chat-problem" role="alert">
+                Your latest question didn't save.{' '}
+                <button type="button" className="text-link" onClick={() => keepChat(entry.chat ?? [])}>Try again</button>
+              </p>
+            )}
             <DeleteEntry id={entry.id} />
             <Onward stops={[findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${entry.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
           </>

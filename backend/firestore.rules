@@ -40,18 +40,32 @@ service cloud.firestore {
     }
 
     // The journal. Each person can reach only their own saved readings, and
-    // after saving one can change only its notes.
+    // after saving one can change only its notes and add follow-up questions.
     match /users/{uid}/readings/{readingId} {
       function validNotes() {
         return request.resource.data.notes is string
           && request.resource.data.notes.size() <= 10000;
       }
 
+      // One follow-up question and its answer. Passes when there is no turn i.
+      function validTurn(chat, i) {
+        return chat.size() <= i || (chat[i].keys().hasOnly(['question', 'answer'])
+          && chat[i].question is string && chat[i].question.size() <= 300
+          && chat[i].answer is string && chat[i].answer.size() <= 5000);
+      }
+      function validChat() {
+        let chat = request.resource.data.get('chat', []);
+        return chat is list && chat.size() <= 5
+          && validTurn(chat, 0) && validTurn(chat, 1) && validTurn(chat, 2)
+          && validTurn(chat, 3) && validTurn(chat, 4);
+      }
+
       allow read, delete: if isOwner(uid);
       allow create: if isOwner(uid)
         && validNotes()
+        && validChat()
         && request.resource.data.keys().hasOnly(
-          ['spread', 'title', 'positions', 'cards', 'reading', 'question', 'reader', 'notes', 'createdAt'])
+          ['spread', 'title', 'positions', 'cards', 'reading', 'question', 'reader', 'chat', 'notes', 'createdAt'])
         && request.resource.data.spread is string
         && request.resource.data.spread.size() <= 100
         && request.resource.data.title is string
@@ -70,7 +84,8 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(uid)
         && validNotes()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
+        && validChat()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes', 'chat']);
     }
 
     // The card of the day, one for each date. A pull can't be changed or

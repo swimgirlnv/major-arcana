@@ -35,7 +35,7 @@ firebase functions:secrets:set ANTHROPIC_API_KEY
 firebase deploy --only functions,firestore
 ```
 
-`backend/functions/src/claude.ts` limits calls to Claude to 20 a day for each account and 200 a day in total. A reading is one call, and finding the cards in a photo is another.
+`backend/functions/src/claude.ts` limits calls to Claude to 20 a day for each account and 200 a day in total. A reading is one call, finding the cards in a photo is another, and so is each follow-up question.
 
 ## Add a spread
 
@@ -46,6 +46,10 @@ The spreads and their categories are listed in `major-arcana-frontend/src/spread
 Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.
 
 `/journal/patterns` shows the cards that turn up most, each month on a calendar, and the balance of the elements. It's worked out in the browser from every saved reading and card of the day, by `src/patterns.ts`. `src/elements.ts` gives each card its element.
+
+## Follow-up questions
+
+Under a reading, people can ask their reader up to five more questions, there or later in the journal. `askFollowUp` (`backend/functions/src/followUp.ts`) answers in the same reader's voice. It keeps nothing itself, so the site sends the reading and the conversation each time. A saved reading keeps its conversation in `chat`. Titles are sent only for spreads people built themselves, since other titles can hold someone's name. Deploy the functions and rules before the site.
 
 ## Posters
 
