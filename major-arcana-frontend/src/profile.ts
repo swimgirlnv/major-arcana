@@ -43,6 +43,10 @@ function profileDoc() {
   return doc(db, ...userPath(), 'profile', 'astrology');
 }
 
+function signsDoc() {
+  return doc(db, ...userPath(), 'profile', 'signs');
+}
+
 function horoscopeDoc(date: string) {
   return doc(db, ...userPath(), 'horoscopes', date);
 }
@@ -55,8 +59,26 @@ export async function getProfile(): Promise<Profile | null> {
 }
 
 export async function saveProfile(profile: Profile): Promise<void> {
-  await setDoc(profileDoc(), profile);
+  const batch = writeBatch(db);
+  batch.set(profileDoc(), profile);
+  batch.set(signsDoc(), await findSigns(profile));
+  await batch.commit();
   await saveAccountName(profile.name);
+}
+
+// The names of someone's signs, which friends see if they agree to it. Stored at
+// users/{uid}/profile/signs, next to the birth details they come from.
+export type SharedSigns = Partial<Record<'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Rising', string>>;
+
+async function findSigns(details: BirthDetails): Promise<SharedSigns> {
+  const [{ birthChart }, { signsOf }] = await Promise.all([import('./astrology'), import('./match')]);
+  return signsOf(birthChart(details));
+}
+
+// For birth details saved before the site kept the signs too.
+export async function keepSigns(): Promise<void> {
+  const profile = await getProfile();
+  if (profile) await setDoc(signsDoc(), await findSigns(profile));
 }
 
 // The name belongs to the account, so people can have one without birth
@@ -90,6 +112,7 @@ export async function deleteProfile(): Promise<void> {
     docs.slice(i, i + 500).forEach(({ ref }) => batch.delete(ref));
     await batch.commit();
   }
+  await deleteDoc(signsDoc());
   await deleteDoc(profileDoc());
 }
 

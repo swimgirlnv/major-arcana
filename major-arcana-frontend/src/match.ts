@@ -1,4 +1,5 @@
 import { AspectName, aspectsBetween, certainSign, Chart, PlanetName, signIndex, SIGNS } from './astrology';
+import type { SharedSigns } from './profile';
 
 // Compares two birth charts, all in the browser. The bonds and MAX_LINKS must
 // match backend/functions/src/match.ts.
@@ -36,7 +37,7 @@ export const TONE_NAMES: Record<Tone, string> = {
 };
 
 // What each planet says about a pair, in the order the page shows them.
-const AREAS: { planet: PlanetName; title: string; lines: Record<Tone, string> }[] = [
+const AREAS: { planet: 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars'; title: string; lines: Record<Tone, string> }[] = [
   {
     planet: 'Sun',
     title: 'At heart',
@@ -106,7 +107,6 @@ export type Comparison = {
   vibe: { title: string; text: string };
   // Left out when the birth details can't settle one of the two signs.
   areas: { title: string; planet: PlanetName; yours: string; theirs: string; tone: Tone; text: string }[];
-  links: Link[];
 };
 
 const toneOf = (yours: string, theirs: string): Tone => {
@@ -116,13 +116,26 @@ const toneOf = (yours: string, theirs: string): Tone => {
 };
 
 // The outer planets move so slowly that everyone of the same age shares their
-// links, so a link counts only when one of these is in it.
-const PERSONAL: PlanetName[] = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'];
+// links, so a link counts only when one of these is in it. Friends share the
+// signs of these, and backend/functions/src/friends.ts has the same list.
+const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'] as const;
+const isPersonal = (planet: PlanetName) => PERSONAL.some((personal) => personal === planet);
 
-export function compareCharts(yours: Chart, theirs: Chart): Comparison {
+// The signs that are certain, and nothing that would give away a birth date.
+export function signsOf(chart: Chart): SharedSigns {
+  return {
+    ...Object.fromEntries(PERSONAL.flatMap((planet) => {
+      const sign = certainSign(chart, planet);
+      return sign ? [[planet, sign]] : [];
+    })),
+    ...(chart.rising !== undefined && { Rising: SIGNS[signIndex(chart.rising)].name }),
+  };
+}
+
+export function compareSigns(yours: SharedSigns, theirs: SharedSigns): Comparison {
   const areas = AREAS.flatMap(({ planet, title, lines }) => {
-    const mine = certainSign(yours, planet);
-    const other = certainSign(theirs, planet);
+    const mine = yours[planet];
+    const other = theirs[planet];
     if (!mine || !other) return [];
     const tone = toneOf(mine, other);
     return [{ title, planet, yours: mine, theirs: other, tone, text: lines[tone] }];
@@ -138,23 +151,23 @@ export function compareCharts(yours: Chart, theirs: Chart): Comparison {
   return {
     vibe: VIBES[winner ? winner[0] : 'puzzle'],
     areas,
-    links: aspectsBetween(yours.placements, theirs.placements)
-      .filter(({ from, to }) => PERSONAL.includes(from) || PERSONAL.includes(to))
-      .slice(0, MAX_LINKS)
-      .map(({ from, aspect, to }) => ({ yours: from, aspect, theirs: to })),
   };
 }
 
+export function findLinks(yours: Chart, theirs: Chart): Link[] {
+  return aspectsBetween(yours.placements, theirs.placements)
+    .filter(({ from, to }) => isPersonal(from) || isPersonal(to))
+    .slice(0, MAX_LINKS)
+    .map(({ from, aspect, to }) => ({ yours: from, aspect, theirs: to }));
+}
+
 // `useStars` is the person's choice in My Stars about their readings.
-export function matchFor(bond: Bond, theirs: Chart, links: Link[], useStars: boolean): Match {
+export function matchFor(bond: Bond, { Rising, ...theirs }: SharedSigns, links: Link[], useStars: boolean): Match {
   if (!useStars) return { bond, theirs: [], links: [] };
   return {
     bond,
-    theirs: PERSONAL.flatMap((planet) => {
-      const sign = certainSign(theirs, planet);
-      return sign ? [{ body: planet, sign }] : [];
-    }),
-    ...(theirs.rising !== undefined && { rising: SIGNS[signIndex(theirs.rising)].name }),
+    theirs: Object.entries(theirs).map(([body, sign]) => ({ body, sign })),
+    ...(Rising && { rising: Rising }),
     links,
   };
 }

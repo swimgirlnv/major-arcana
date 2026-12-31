@@ -21,6 +21,7 @@ function TopBar({ onLogout }: Props) {
       <TarotSpreads />
       <NavLink className="nav-link" to="/astrology">My Stars</NavLink>
       <NavLink className="nav-link" to="/journal">Journal</NavLink>
+      <NavLink className="nav-link" to="/friends">Friends</NavLink>
       <NavLink className="nav-link wide-only" to="/tips">Tips</NavLink>
       <NavLink className="nav-link wide-only" to="/about">About</NavLink>
       <NavLink

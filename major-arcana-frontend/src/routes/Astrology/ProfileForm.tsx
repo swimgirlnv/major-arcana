@@ -82,7 +82,8 @@ function ProfileForm({ profile, onSaved, onCancel }: Props) {
         Let my signs color my tarot readings
       </label>
       <p>
-        Only you can see these details. Your readings and horoscope are written by an AI, which is
+        Only you can see these details. Friends can see the names of your signs, but only the friends you choose.
+        Your readings and horoscope are written by an AI, which is
         told your signs and planets but never your name, birth date, time or place.
       </p>
       <div className="journal-actions">

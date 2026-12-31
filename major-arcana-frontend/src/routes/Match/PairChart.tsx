@@ -1,63 +1,19 @@
-import { Chart, PLANETS, SIGNS } from '../../astrology';
-import { CARD_BACK, CARDS } from '../../cards';
-import { Comparison, describeLink, TONE_NAMES } from '../../match';
+import { Chart, SIGNS } from '../../astrology';
+import { Comparison, describeLink, Link } from '../../match';
 import ChartWheel from '../Astrology/ChartWheel';
+import PairSigns from './PairSigns';
 
-function SunCard({ name, chart }: { name: string; chart: Chart }) {
-  const { signs } = chart.placements.find(({ planet }) => planet === 'Sun')!;
-  // Someone born as the Sun changed signs could be either.
-  const card = signs.length === 1 ? CARDS[SIGNS[signs[0]].card] : undefined;
-  return (
-    <figure>
-      <img src={card?.smallImage ?? CARD_BACK} alt={card?.name ?? ''} width={190} height={326} />
-      <figcaption>
-        <b>{name}</b>
-        {signs.map((sign) => SIGNS[sign].name).join(' or ')} Sun
-      </figcaption>
-    </figure>
-  );
-}
+const sunOf = (chart: Chart) =>
+  chart.placements.find(({ planet }) => planet === 'Sun')!.signs.map((sign) => SIGNS[sign].name);
 
-type Props = { name: string; yours: Chart; theirs: Chart; comparison: Comparison };
+type Props = { name: string; yours: Chart; theirs: Chart; comparison: Comparison; links: Link[] };
 
 // How two people's charts compare.
-function PairChart({ name, yours, theirs, comparison }: Props) {
-  const { vibe, areas, links } = comparison;
-  const glyph = (planet: string) => `${PLANETS.find((found) => found.name === planet)!.glyph}\uFE0E`;
-
+function PairChart({ name, yours, theirs, comparison, links }: Props) {
   return (
     <>
-      <section className="match-pair">
-        <SunCard name="You" chart={yours} />
-        <div className="match-vibe">
-          <p>You and {name} are</p>
-          <h2 id="match-vibe" tabIndex={-1}>{vibe.title}</h2>
-          <p>{vibe.text}</p>
-        </div>
-        <SunCard name={name} chart={theirs} />
-      </section>
-
-      {areas.length > 0 && (
-        <>
-          <h2 className="section-title">How you two click</h2>
-          <ul className="match-areas">
-            {areas.map((area) => (
-              <li key={area.planet}>
-                <h3>{area.title}</h3>
-                <span className={`match-tone ${area.tone}`}>{TONE_NAMES[area.tone]}</span>
-                <p className="match-signs">
-                  <span aria-hidden="true">{glyph(area.planet)} </span>
-                  {area.yours === area.theirs
-                    ? `Both ${area.planet} in ${area.yours}`
-                    : `${area.planet} in ${area.yours} and ${area.theirs}`}
-                </p>
-                <p>{area.text}</p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {areas.length < 5 && (
+      <PairSigns name={name} yourSun={sunOf(yours)} theirSun={sunOf(theirs)} comparison={comparison} />
+      {comparison.areas.length < 5 && (
         <p className="match-note">
           Some of your planets were changing signs that day. Birth times and places, yours in My Stars
           and {name}'s here, will fill in the rest.

@@ -32,6 +32,9 @@ export const PATTERNS: Stop = {
 export const STARS: Stop = {
   to: '/astrology', title: 'My Stars', text: "Your birth chart and today's horoscope.", card: 17, color: 'cosmic',
 };
+export const FRIENDS: Stop = {
+  to: '/friends', title: 'Your friends', text: 'See how you match, and do a spread together.', card: 6, color: 'love',
+};
 export const SPREADS: Stop = {
   to: '/spreads', title: 'All the spreads', text: 'Find one for whatever is on your mind.', card: 1, color: 'love',
 };

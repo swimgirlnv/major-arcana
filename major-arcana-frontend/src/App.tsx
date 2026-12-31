@@ -29,6 +29,11 @@ const BuildSpread = lazy(() => import('./routes/Build/BuildSpread'));
 const Tips = lazy(() => import('./routes/Tips/Tips'));
 const Invites = lazy(() => import('./routes/Invites/Invites'));
 const ProfilePage = lazy(() => import('./routes/Profile/Profile'));
+const Friends = lazy(() => import('./routes/Friends/Friends'));
+const AddFriend = lazy(() => import('./routes/Friends/AddFriend'));
+const FriendMatch = lazy(() => import('./routes/Friends/FriendMatch'));
+const NewGroup = lazy(() => import('./routes/Friends/NewGroup'));
+const GroupSpread = lazy(() => import('./routes/Friends/GroupSpread'));
 const Quiz = lazy(() => import('./routes/Quiz/Quiz'));
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
 const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
@@ -136,6 +141,11 @@ function Site({ access }: { access: Access }) {
             <Route path="/profile" element={<ProfilePage onLogout={handleLogout} isOwner={access.owner} />} />
             <Route path="/about" element={<About />} />
             <Route path="/tips" element={<Tips />} />
+            <Route path="/friends" element={<Friends />} />
+            <Route path="/friends/add" element={<AddFriend />} />
+            <Route path="/friends/match/:uids" element={<FriendMatch />} />
+            <Route path="/friends/new/:uids" element={<NewGroup />} />
+            <Route path="/friends/spread/:id" element={<GroupSpread />} />
             <Route path="/quiz" element={<Quiz />} />
             <Route path="/invites" element={<Invites />} />
             <Route path="/join" element={<Navigate to="/" replace state={{ welcome: access.isNew }} />} />
