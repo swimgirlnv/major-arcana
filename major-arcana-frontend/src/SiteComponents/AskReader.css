@@ -50,10 +50,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px 12px;
+  overflow: hidden;
+  padding-bottom: 18px;
   border: var(--outline);
   border-radius: 24px;
-  background: var(--paper);
+  background: var(--cream);
   line-height: 1.35;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -63,10 +64,12 @@
   transform: translate(-2px, -2px);
 }
 
-/* The whole tile is the control. The input stays for keyboards and screen readers. */
+/* The whole tile is the control. */
 .reader-option input {
-  position: absolute;
-  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 12px 0 8px;
+  accent-color: var(--blue);
 }
 
 .reader-option:has(:focus-visible) {
@@ -75,27 +78,38 @@
 }
 
 .reader-option:has(:checked) {
-  background: var(--gold);
-  box-shadow: var(--lift);
+  box-shadow: 0 0 0 3px var(--bark), 9px 9px 0 var(--bark);
 }
-
-.reader-option.cosmicGrandma:has(:checked) { background: var(--mint); }
-.reader-option.bluntBestie:has(:checked) { background: var(--peach); }
-.reader-option.discoOracle:has(:checked) { background: var(--turquoise); }
 
 .reader-portrait {
-  width: 76px;
-  height: 76px;
-  margin-bottom: 10px;
-  stroke: var(--bark);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
+/* The wavy stripes, until the reader has a painted portrait */
+.reader-portrait.stripes {
+  aspect-ratio: auto;
+  height: 104px;
+  background: url(../assets/stripes.svg) center bottom -2px / 180px repeat-x, var(--gold);
+}
+
+.cosmicGrandma .reader-portrait.stripes { background-color: var(--mint); }
+.bluntBestie .reader-portrait.stripes { background-color: var(--peach); }
+.discoOracle .reader-portrait.stripes { background-color: var(--turquoise); }
+
 .reader-name {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.reader-option > span:not(.reader-portrait) {
+  padding: 0 12px;
+}
+
+.reader-about {
+  margin-top: 6px;
 }
 
 .ask-reader fieldset:disabled .reader-option,
