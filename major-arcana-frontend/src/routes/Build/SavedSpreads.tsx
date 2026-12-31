@@ -17,7 +17,7 @@ function SavedSpreads({ spreads, openId, onUse, onDeleted, disabled }: Props) {
   return (
     <section className="saved-spreads">
       <h2 className="section-title">Your spreads</h2>
-      <ul>
+      <ul className="card-row">
         {spreads.map((spread) => {
           const { id, name, positions } = spread;
           const more = positions.length - SHOWN;

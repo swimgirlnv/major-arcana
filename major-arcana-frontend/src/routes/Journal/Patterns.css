@@ -26,13 +26,12 @@
 
 /* The month */
 .patterns-month {
-  max-width: 760px;
-  margin: 28px auto 0;
+  margin-top: 28px;
   padding: 28px clamp(10px, 4vw, 36px) 32px;
   border: var(--outline);
   border-radius: 32px;
   background: var(--paper);
-  box-shadow: 8px 8px 0 var(--bark);
+  box-shadow: var(--lift);
 }
 
 .patterns-month-title {
@@ -142,10 +141,9 @@ button.patterns-day[aria-pressed='true'] {
 
 /* Cards that keep coming back */
 .patterns-following {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
   list-style: none;
 }
 
@@ -153,7 +151,6 @@ button.patterns-day[aria-pressed='true'] {
   display: flex;
   align-items: center;
   gap: 18px;
-  width: min(100%, 360px);
   padding: 18px;
   border: var(--outline);
   border-radius: 24px;
@@ -190,8 +187,6 @@ button.patterns-day[aria-pressed='true'] {
 .patterns-elements {
   display: grid;
   gap: 18px;
-  max-width: 720px;
-  margin: 0 auto;
   list-style: none;
 }
 
@@ -234,6 +229,13 @@ button.patterns-day[aria-pressed='true'] {
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 20px 12px;
   list-style: none;
+}
+
+/* Two full rows of eleven */
+@media (min-width: 1001px) {
+  .patterns-met {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
 }
 
 .patterns-met li {

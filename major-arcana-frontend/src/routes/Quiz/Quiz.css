@@ -1,11 +1,9 @@
 .quiz-panel {
-  max-width: 900px;
-  margin: 0 auto;
   padding: clamp(20px, 4vw, 40px);
   border: var(--outline);
   border-radius: 36px;
   background: var(--paper);
-  box-shadow: 8px 8px 0 var(--bark);
+  box-shadow: var(--lift);
   /* Clears the top bar, which stays put. */
   scroll-margin-top: 92px;
 }
@@ -145,7 +143,8 @@
 }
 
 .quiz-options.pictures {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 190px));
+  justify-content: space-evenly;
 }
 
 .quiz-options.pictures button {

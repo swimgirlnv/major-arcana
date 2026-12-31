@@ -1,7 +1,7 @@
 .ritual {
-  max-width: 940px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 16px 72px;
+  padding: 16px 24px 72px;
   text-align: center;
 }
 
@@ -42,7 +42,7 @@
   overflow: hidden;
   border: var(--outline);
   border-radius: 24px;
-  background: url(../assets/waves.webp) center / 900px;
+  background: url(../assets/waves.webp) center / cover;
   box-shadow: var(--lift);
   user-select: none;
   -webkit-user-select: none;

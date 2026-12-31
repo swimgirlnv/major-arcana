@@ -5,15 +5,6 @@
   perspective: 1100px;
 }
 
-.card.flip {
-  animation: card-lift 0.7s ease-in-out;
-}
-
-/* Uses scale, because the turn itself is a transition on transform. */
-@keyframes card-lift {
-  45% { scale: 1.12; }
-}
-
 /* The picked cards land one after the other. */
 .content-box.dealt {
   scroll-margin-top: 92px;
@@ -48,7 +39,9 @@
   font-weight: 700;
 }
 
-/* The meaning for the way up that the card didn't land */
-.other-meaning {
-  opacity: 0.7;
+/* Leaves room for the words, so the page stays put when a card is turned over. */
+.card-meaning {
+  min-height: 104px;
+  text-align: center;
+  text-wrap: balance;
 }

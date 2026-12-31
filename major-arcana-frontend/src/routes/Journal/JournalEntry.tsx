@@ -77,7 +77,7 @@ function JournalEntry() {
                 <p>{entry.question}</p>
               </section>
             )}
-            <ol className="journal-cards">
+            <ol className="journal-cards card-row small">
               {entry.cards.map((card, i) => {
                 const { name, upright, reverse } = ALL_CARDS[card.id];
                 return (

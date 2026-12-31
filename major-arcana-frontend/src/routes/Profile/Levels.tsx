@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { HttpsCallableResult } from 'firebase/functions';
 import { Allowance, dayText } from '../../allowance';
 import { CARDS } from '../../cards';
-import { FREE_LOOK, LOOKS, manageBilling, priceText, startCheckout } from '../../levels';
+import { FREE_LOOK, LOOKS, manageBilling, priceText, savings, startCheckout } from '../../levels';
 import { errorText } from '../../reading';
 
 // Where people choose how many readings they get, and pay for more.
@@ -33,9 +33,9 @@ function Levels({ allowance }: { allowance: Allowance }) {
   };
 
   const tiles = [
-    { key: null, look: FREE_LOOK, price: 'Free', readings: freeReadings },
+    { key: null, look: FREE_LOOK, price: 'Free', readings: freeReadings, badge: undefined, detail: undefined },
     ...levels.map((level) => ({
-      key: level.key, look: LOOKS[level.key], price: priceText(level), readings: level.readings,
+      key: level.key, look: LOOKS[level.key], price: priceText(level), readings: level.readings, ...savings(level, levels),
     })),
   ];
 
@@ -43,13 +43,15 @@ function Levels({ allowance }: { allowance: Allowance }) {
     <section className="levels" aria-labelledby="levels-title">
       <h2 id="levels-title" className="section-title">{isPaying ? 'Your level' : 'Want more readings?'}</h2>
       <ul className="level-list">
-        {tiles.map(({ key, look, price, readings }) => {
+        {tiles.map(({ key, look, price, readings, badge, detail }) => {
           const { name, smallImage } = CARDS[look.card];
           return (
             <li key={price} className={`level ${look.color}`} aria-current={key === current || undefined}>
               <img src={smallImage} alt={name} />
               <h3>{price}</h3>
+              {badge && <p className="level-badge">{badge}</p>}
               <p><b>{readings} readings a month</b></p>
+              {detail && <p>{detail}</p>}
               <p>{look.about}</p>
               {key === current && <p className="level-current">You're here</p>}
               {key && !isPaying && (
