@@ -2,7 +2,9 @@ import { initializeApp } from "firebase-admin/app";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
 import { CARDS } from "./cards";
-import { SPREADS } from "./spreads";
+import { parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
+
+export { readSpreadPhoto } from "./photo";
 
 initializeApp();
 
@@ -21,11 +23,13 @@ function isDrawnCard(card: unknown): card is DrawnCard {
 }
 
 function parseRequest(data: unknown): string {
-  const { spread: key, cards } = (data ?? {}) as Record<string, unknown>;
+  const { spread: key, cards, positions } = (data ?? {}) as Record<string, unknown>;
   const spread =
-    typeof key === "string" && Object.hasOwn(SPREADS, key)
-      ? SPREADS[key]
-      : undefined;
+    key === PHOTO_SPREAD
+      ? parsePhotoSpread(positions)
+      : typeof key === "string" && Object.hasOwn(SPREADS, key)
+        ? SPREADS[key]
+        : undefined;
   if (
     !spread ||
     !Array.isArray(cards) ||
@@ -41,6 +45,9 @@ function parseRequest(data: unknown): string {
     const drawn = reversed ? `reversed (${reverse})` : `upright (${upright})`;
     return `The card representing ${position} is ${name}, ${drawn}.`;
   });
+  if (cards.length > 5) {
+    lines.push(`With ${cards.length} cards, you may use up to 450 words.`);
+  }
   return [spread.request, ...lines].join("\n");
 }
 
