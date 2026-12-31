@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import CardOfTheDay from "../../CardOfTheDay";
 import Tile from "../../SiteComponents/Tile";
 
 function Daily() {
@@ -16,6 +17,7 @@ function Daily() {
           let our daily tarot readings help guide you towards a brighter future.
         </p>
       </div>
+      <CardOfTheDay />
       <div className="page-body">
         <div className="tile-grid">
           <Tile

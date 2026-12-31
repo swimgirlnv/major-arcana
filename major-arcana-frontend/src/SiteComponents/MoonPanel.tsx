@@ -46,7 +46,6 @@ function MoonPanel() {
       aria-labelledby="moon-heading"
     >
       <div className="moon-panel-inner">
-        {picture && <img className="moon-picture" src={picture} alt="" />}
         <div className="moon-text">
           <p className="moon-when">{when}</p>
           <h2 id="moon-heading">{name}</h2>
@@ -75,6 +74,8 @@ function MoonPanel() {
             )}
           </div>
         </div>
+        {/* Below the slider, so that it doesn't move the slider mid-drag. */}
+        {picture && <img className="moon-picture" src={picture} alt="" />}
       </div>
     </section>
   );

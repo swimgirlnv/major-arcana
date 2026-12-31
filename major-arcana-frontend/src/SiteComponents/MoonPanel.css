@@ -17,36 +17,29 @@
 
 .moon-panel-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 32px 56px;
-  max-width: 1000px;
+  gap: 28px;
+  max-width: 700px;
   margin: 0 auto;
 }
 
 .moon-picture {
-  width: min(100%, 360px);
+  width: min(100%, 420px);
   border: var(--outline);
   border-radius: 24px;
 }
 
 .moon-text {
-  flex: 0 1 640px;
+  width: 100%;
   text-align: center;
 }
 
-/* Leaves room for the picture beside the words. */
-.moon-picture + .moon-text {
-  flex-basis: 480px;
-}
-
-/* Keeps the words readable over a painted sky. */
+/* Dims a painted sky behind the words, so that they stay readable. */
 .moon-panel.painted .moon-text {
   padding: 28px;
-  border: var(--outline);
-  border-radius: 24px;
-  background: var(--blue);
+  border-radius: 32px;
+  background: rgb(13 38 52 / 0.72);
 }
 
 .moon-when {

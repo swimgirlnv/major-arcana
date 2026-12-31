@@ -6,6 +6,7 @@ import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
+import Patterns from './routes/Journal/Patterns';
 import About from './routes/About/About';
 import PhotoSpread from './routes/Photo/PhotoSpread';
 
@@ -60,6 +61,7 @@ function App() {
             <Route path="/daily" element={<Daily />} />
             <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/journal" element={<Journal />} />
+            <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
             <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
             <Route path="/about" element={<About />} />

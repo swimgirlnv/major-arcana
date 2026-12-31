@@ -7,7 +7,7 @@ import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
 import { errorText, getReading } from '../reading';
 import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
-import SaveReading from './SaveReading';
+import ReadingActions from './ReadingActions';
 import ShuffleRitual from './ShuffleRitual';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
@@ -105,7 +105,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
           </Button>
           <CardBody whiteSpace="pre-wrap" aria-live="polite">{reading}</CardBody>
           {status === 'done' && (
-            <SaveReading
+            <ReadingActions
               entry={{
                 spread,
                 title,
