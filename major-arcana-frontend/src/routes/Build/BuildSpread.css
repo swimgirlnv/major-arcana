@@ -293,6 +293,11 @@
     padding: 0 4px;
   }
 
+  /* Leaves room for Remove on one line. */
+  .spot-actions button:not(.text-link) {
+    min-width: 34px;
+  }
+
   .picker-search,
   .picker-results {
     padding-inline: 16px;

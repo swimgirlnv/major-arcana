@@ -1,7 +1,7 @@
 import { HttpsError } from "firebase-functions/v2/https";
 import { describeSigns } from "./astrology";
 import { CARDS } from "./cards";
-import { describeMatch } from "./match";
+import { describeMatch, UNKNOWN_BOND } from "./match";
 import { moonLine } from "./moon";
 import { parseQuestion, parseReader, QUESTION_RULES, questionLine, Reader, readerVoice } from "./readers";
 import { CUSTOM_SPREAD, parseCustomSpread, parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
@@ -58,7 +58,7 @@ export function parseRequest(data: unknown): { system: string; prompt: string } 
   }
   // Sent only when the person allows it in their profile.
   if (astrology !== undefined) lines.push(describeSigns(astrology));
-  if (key === "cosmicMatch" && match !== undefined) lines.push(describeMatch(match));
+  if (key === "cosmicMatch") lines.push(match === undefined ? UNKNOWN_BOND : describeMatch(match));
   lines.push(moonLine(moon, key === "moonlight"));
   return {
     system: systemPrompt(parseReader(reader)),

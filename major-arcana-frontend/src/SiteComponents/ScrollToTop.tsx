@@ -11,6 +11,8 @@ function ScrollToTop() {
     const part = hash && document.getElementById(hash.slice(1));
     if (part) part.scrollIntoView();
     else window.scrollTo(0, 0);
+    // The link that led here is often gone, so keyboards and screen readers start at the new page.
+    document.querySelector<HTMLElement>('.site-main')?.focus({ preventScroll: true });
   }, [pathname, hash, navigationType]);
 
   return null;

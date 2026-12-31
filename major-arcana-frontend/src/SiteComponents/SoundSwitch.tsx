@@ -5,7 +5,7 @@ import './SoundSwitch.css';
 function SoundSwitch() {
   const [isOpen, setIsOpen] = useState(false);
   const { cards, music } = useSoundSettings();
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Logging out takes the switch away, so the music stops too.
@@ -35,7 +35,7 @@ function SoundSwitch() {
   const isOn = cards || music;
 
   return (
-    <div className="sound-switch" ref={boxRef}>
+    <aside className="sound-switch" ref={boxRef} aria-label="Sound settings">
       <button
         ref={buttonRef}
         type="button"
@@ -61,7 +61,7 @@ function SoundSwitch() {
           </label>
         </div>
       )}
-    </div>
+    </aside>
   );
 }
 
