@@ -1,9 +1,11 @@
 import { initializeApp } from "firebase-admin/app";
 import { onCall } from "firebase-functions/v2/https";
-import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { spendReading } from "./allowance";
+import { anthropicApiKey, askClaude } from "./claude";
 import { requireMember } from "./members";
 import { parseRequest } from "./reading";
 
+export { getAllowance } from "./allowance";
 export { askFollowUp } from "./followUp";
 export { getHoroscope } from "./horoscope";
 export { checkInvite, join, manageInvite } from "./members";
@@ -16,7 +18,6 @@ export const getReading = onCall(
   async (request): Promise<{ reading: string }> => {
     const uid = requireMember(request);
     const ask = parseRequest(request.data);
-    await countReading(uid);
-    return { reading: await askClaude(ask) };
+    return { reading: await spendReading(uid, () => askClaude(ask)) };
   },
 );

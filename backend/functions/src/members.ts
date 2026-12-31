@@ -20,7 +20,7 @@ const sharedRef = () => getFirestore().doc("settings/invite");
 
 const MAX_NAME_LENGTH = 60;
 
-// A user id that has passed requireMember. countReading takes only these, so
+// A user id that has passed requireMember. spendReading takes only these, so
 // nothing can call Claude without the check.
 export type MemberId = string & { readonly isMember: true };
 

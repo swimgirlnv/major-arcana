@@ -8,6 +8,7 @@ import { JOURNAL, SPREADS, STARS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
 import ReadingActions from '../../SiteComponents/ReadingActions';
+import ReadingsLeft from '../../SiteComponents/ReadingsLeft';
 import KeepSpread from './KeepSpread';
 import SavedSpreads from './SavedSpreads';
 import SpreadSpots, { Spot, spotName } from './SpreadSpots';
@@ -149,6 +150,7 @@ function Builder({ shared }: { shared?: Layout }) {
               {!busy && (missing ? `Choose ${missing} more ${missing === 1 ? 'card' : 'cards'} to get your reading` : 'Get your reading!')}
             </button>
           )}
+          {!reading && !busy && <ReadingsLeft />}
         </section>
 
         <p role="alert">{problem}</p>

@@ -28,6 +28,7 @@ const PhotoSpread = lazy(() => import('./routes/Photo/PhotoSpread'));
 const BuildSpread = lazy(() => import('./routes/Build/BuildSpread'));
 const Tips = lazy(() => import('./routes/Tips/Tips'));
 const Invites = lazy(() => import('./routes/Invites/Invites'));
+const ProfilePage = lazy(() => import('./routes/Profile/Profile'));
 const Quiz = lazy(() => import('./routes/Quiz/Quiz'));
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
 const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
@@ -132,6 +133,7 @@ function Site({ access }: { access: Access }) {
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<JournalEntry />} />
             <Route path="/astrology" element={<Astrology />} />
+            <Route path="/profile" element={<ProfilePage onLogout={handleLogout} />} />
             <Route path="/about" element={<About />} />
             <Route path="/tips" element={<Tips />} />
             <Route path="/quiz" element={<Quiz />} />

@@ -1,7 +1,8 @@
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { describeSky } from "./astrology";
-import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { spendReading } from "./allowance";
+import { anthropicApiKey, askClaude } from "./claude";
 import { requireMember } from "./members";
 
 const SYSTEM_PROMPT = `You are the astrologer for Major Arcana, a warm and playful tarot website.
@@ -38,8 +39,7 @@ export const getHoroscope = onCall(
     const saved = await ref.get();
     if (saved.exists) return { text: saved.get("text") };
 
-    await countReading(uid);
-    const text = await askClaude({ system: SYSTEM_PROMPT, prompt });
+    const text = await spendReading(uid, () => askClaude({ system: SYSTEM_PROMPT, prompt }));
     await ref.set({ text, createdAt: FieldValue.serverTimestamp() });
     return { text };
   },
