@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CARDS, drawCards } from './cards';
 import { DAILY_MESSAGES } from './dailyMessages';
 import { DailyPull, listDailyPulls, localDate, saveDailyPull } from './dailyPulls';
 import { playSound } from './sounds';
-import { showSurprise } from './surprises';
 import cardBack from './assets/card-back.webp';
 import './SiteComponents/TarotCard.css';
 import './CardOfTheDay.css';
@@ -41,7 +40,6 @@ function CardOfTheDay() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'pulling' | 'failed'>('loading');
   // Counts up to load again after a failure.
   const [attempt, setAttempt] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
 
   // A page left open overnight moves on to the new day when it's next seen.
   useEffect(() => {
@@ -91,7 +89,6 @@ function CardOfTheDay() {
       setPulls((found) => [...found, drawn]);
       setStatus('ready');
       playSound('flip');
-      showSurprise(id, stageRef.current);
     } catch (error) {
       console.error(error);
       // Another tab or device may have pulled today's card already.
@@ -110,7 +107,7 @@ function CardOfTheDay() {
   return (
     <section className="daily-card" aria-labelledby="daily-card-title">
       <div className="daily-card-inner">
-        <div ref={stageRef} className="daily-card-stage">
+        <div className="daily-card-stage">
           <button
             type="button"
             className={`daily-card-flip ${card ? 'flipped' : ''}`}
@@ -123,20 +120,24 @@ function CardOfTheDay() {
               {card && <img className={pull.card.reversed ? 'reversed' : ''} src={card.image} alt="" />}
             </span>
           </button>
+          <div className="daily-card-meaning" aria-live="polite">
+            {card && (
+              <>
+                {/* The card shows its own name, which is upside down when it's reversed. */}
+                {pull.card.reversed
+                  ? <p><span className="reversed-label">{card.name}, reversed</span></p>
+                  : <p className="daily-card-hidden">{card.name}</p>}
+                <p>{pull.card.reversed ? card.reverse : card.upright}</p>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="daily-card-text">
           <h2 id="daily-card-title">Your card of the day</h2>
           <div aria-live="polite">
             {card ? (
-              <>
-                {/* The card shows its own name, which is upside down when it's reversed. */}
-                {pull.card.reversed
-                  ? <p><span className="reversed-label">{card.name}, reversed</span></p>
-                  : <p className="daily-card-hidden">{card.name}</p>}
-                <p className="daily-card-keywords">{pull.card.reversed ? card.reverse : card.upright}</p>
-                <p className="daily-card-message">{DAILY_MESSAGES[card.id][pull.card.reversed ? 'reversed' : 'upright']}</p>
-              </>
+              <p className="daily-card-message">{DAILY_MESSAGES[card.id][pull.card.reversed ? 'reversed' : 'upright']}</p>
             ) : status === 'failed' ? (
               <p>Your card didn't come through. Please try again.</p>
             ) : (

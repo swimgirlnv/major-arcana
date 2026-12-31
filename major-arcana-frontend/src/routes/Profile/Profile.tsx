@@ -97,30 +97,32 @@ function ProfilePage({ onLogout, isOwner }: { onLogout: () => void; isOwner: boo
       </PageHero>
       <div className="page-body profile">
         {hasPaid && <Thanks />}
-        <section className="profile-panel" aria-live="polite">
-          <h2>Readings</h2>
-          {allowance && <Readings allowance={allowance} />}
-          {!allowance && checking && <p>Counting your cards...</p>}
-          {!allowance && !checking && (
-            <>
-              <p>We couldn't count your readings just now. You can still ask for one.</p>
-              <button type="button" className="groovy-button" onClick={check}>Try again</button>
-            </>
-          )}
-        </section>
+        <div className="profile-top">
+          <section className="profile-panel" aria-live="polite">
+            <h2>Readings</h2>
+            {allowance && <Readings allowance={allowance} />}
+            {!allowance && checking && <p>Counting your cards...</p>}
+            {!allowance && !checking && (
+              <>
+                <p>We couldn't count your readings just now. You can still ask for one.</p>
+                <button type="button" className="groovy-button" onClick={check}>Try again</button>
+              </>
+            )}
+          </section>
+
+          <section className="profile-panel">
+            <h2>What uses one up</h2>
+            <ul>
+              <li>A reading of any spread</li>
+              <li>A follow-up question to your reader</li>
+              <li>Finding the cards in a photo</li>
+              <li>Your horoscope, once a day</li>
+            </ul>
+            <p>Your card of the day, the daily quiz and everything in your journal are always free.</p>
+          </section>
+        </div>
 
         {allowance && <Levels allowance={allowance} />}
-
-        <section className="profile-panel">
-          <h2>What uses one up</h2>
-          <ul>
-            <li>A reading of any spread</li>
-            <li>A follow-up question to your reader</li>
-            <li>Finding the cards in a photo</li>
-            <li>Your horoscope, once a day</li>
-          </ul>
-          <p>Your card of the day, the daily quiz and everything in your journal are always free.</p>
-        </section>
 
         <Account name={name} onName={setName} isOwner={isOwner} onLogout={onLogout} />
         <Onward stops={[SPREADS, JOURNAL, STARS]} />

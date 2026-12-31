@@ -13,7 +13,6 @@
   justify-content: center;
   gap: 18px;
   width: 100%;
-  max-width: 640px;
   min-height: 220px;
   padding: 28px;
   border: 3px dashed var(--bark);
@@ -49,8 +48,8 @@
 }
 
 .photo-section .journal-panel {
-  max-width: 720px;
-  margin: 24px auto 0;
+  margin-top: 24px;
+  padding-inline: var(--text-inset);
   text-align: left;
 }
 
@@ -71,12 +70,7 @@
 }
 
 .found-cards ol {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
   margin-bottom: 24px;
-  list-style: none;
 }
 
 .found-cards li {
@@ -84,7 +78,6 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: 210px;
   overflow: hidden;
   padding-bottom: 16px;
   border: var(--outline);
@@ -108,8 +101,8 @@
 }
 
 .found-cards img {
-  width: 112px;
-  height: 192px;
+  width: 126px;
+  height: 216px;
   border-radius: 8px;
   background: var(--cream);
   box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
@@ -147,16 +140,7 @@
   opacity: 0.4;
 }
 
-/* Two cards to a row on phones */
 @media (max-width: 520px) {
-  .found-cards ol {
-    gap: 20px 14px;
-  }
-
-  .found-cards li {
-    width: calc(50% - 7px);
-  }
-
   .found-cards select {
     width: calc(100% - 16px);
   }
