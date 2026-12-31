@@ -1,6 +1,9 @@
 .doorway {
   display: grid;
   flex: 1;
+  /* Keeps the cards from stretching the panel past the edge of a small phone. */
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
   min-height: 80vh;
   padding: 32px 20px 56px;
   place-items: center;
@@ -10,7 +13,6 @@
 
 .doorway-inner {
   width: 100%;
-  max-width: 520px;
 }
 
 .doorway-cards {

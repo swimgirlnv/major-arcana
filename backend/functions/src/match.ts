@@ -10,6 +10,11 @@ const BONDS: Record<string, string> = {
   family: "The two are family. Keep it about family, never romance.",
 };
 const MAX_LINKS = 5;
+const NEVER_JUDGE = "Never say whether they should stay together or part.";
+
+// Used for follow-up questions, because the journal doesn't keep the bond.
+export const UNKNOWN_BOND = `Go by the kind of bond that the reading describes, and never treat friends or family as a romance.
+${NEVER_JUDGE}`;
 
 // Lines about the pair for a cosmic match reading's prompt. The charts are left
 // out when the person keeps their stars out of their readings.
@@ -31,6 +36,6 @@ export function describeMatch(data: unknown): string {
       ? [`Closest contacts between their two charts, strongest first: ${contacts.join("; ")}.`]
       : []),
     ...(hasStars ? ["Tie one or two of these to the cards in plain words."] : []),
-    "Never say whether they should stay together or part.",
+    NEVER_JUDGE,
   ].join("\n");
 }

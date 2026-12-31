@@ -1,6 +1,6 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { FirebaseError } from 'firebase/app';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../../firebase';
 
 const PROBLEMS: Record<string, string> = {
@@ -21,11 +21,14 @@ function AccountForm({ isNew = false }: { isNew?: boolean }) {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
+  const [note, setNote] = useState('');
+  const emailField = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
     setProblem('');
+    setNote('');
     try {
       await (isNew ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, email, password);
     } catch (error) {
@@ -35,11 +38,32 @@ function AccountForm({ isNew = false }: { isNew?: boolean }) {
     }
   };
 
+  const handleForgot = async () => {
+    setProblem('');
+    setNote('');
+    // Shows the browser's own hint if the email is missing or looks wrong.
+    if (!emailField.current?.reportValidity()) return;
+    setBusy(true);
+    try {
+      await sendPasswordResetEmail(auth, email);
+    } catch (error) {
+      console.error(error);
+      // An unknown address gets the same note, so nobody can check who has an account.
+      if (!(error instanceof FirebaseError && error.code === 'auth/user-not-found')) {
+        setProblem((error instanceof FirebaseError && PROBLEMS[error.code]) || 'Something went wrong. Please try again.');
+        setBusy(false);
+        return;
+      }
+    }
+    setNote(`If ${email} has an account, a link to pick a new password is on its way. Check your spam folder too.`);
+    setBusy(false);
+  };
+
   return (
     <form className="account-form" onSubmit={handleSubmit}>
       <label>
         Email
-        <input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+        <input ref={emailField} type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
       </label>
       <label>
         Password
@@ -58,6 +82,10 @@ function AccountForm({ isNew = false }: { isNew?: boolean }) {
       <button type="submit" className="groovy-button" disabled={busy}>
         {isNew ? (busy ? 'Making your account...' : 'Join Major Arcana') : (busy ? 'Logging in...' : 'Log in')}
       </button>
+      {!isNew && (
+        <button type="button" className="text-link" disabled={busy} onClick={handleForgot}>Forgot your password?</button>
+      )}
+      <div role="status">{note && <p>{note}</p>}</div>
     </form>
   );
 }

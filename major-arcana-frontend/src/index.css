@@ -4,6 +4,8 @@
   --ink: #3f3130;
   --bark: #4a3b3a;
   --orange: #f25c2a;
+  /* Orange behind words. Dark text is hard to read on the deeper one. */
+  --tangerine: #ff7a45;
   --peach: #ff9e5f;
   --gold: #ffb52e;
   --mint: #b0e1cd;
@@ -33,6 +35,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+/* Takes the keyboard's place on each new page, so it never shows an outline. */
+.site-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  outline: none;
 }
 
 h1,

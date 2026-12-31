@@ -9,7 +9,7 @@ function SunCard({ name, chart }: { name: string; chart: Chart }) {
   const card = signs.length === 1 ? CARDS[SIGNS[signs[0]].card] : undefined;
   return (
     <figure>
-      <img src={card?.image ?? CARD_BACK} alt={card?.name ?? ''} width={190} height={326} />
+      <img src={card?.smallImage ?? CARD_BACK} alt={card?.name ?? ''} width={190} height={326} />
       <figcaption>
         <b>{name}</b>
         {signs.map((sign) => SIGNS[sign].name).join(' or ')} Sun

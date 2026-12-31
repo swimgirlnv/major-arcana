@@ -1,9 +1,9 @@
-import { CARDS, cardPicture, smallPicture, TarotCardInfo } from './cards';
+import { CARDS, pictures, TarotCardInfo } from './cards';
 
 // The Minor Arcana. The site deals only the Major Arcana, so these turn up only
 // in people's own spreads. Ids carry on from cards.ts, and must match
 // backend/functions/src/cards.ts.
-const MINOR_CARDS: Omit<TarotCardInfo, 'image'>[] = [
+const MINOR_CARDS: Omit<TarotCardInfo, 'image' | 'smallImage'>[] = [
   { id: 22, name: "Ace of Wands", upright: "Inspiration, spark, new venture", reverse: "Delays, false start, lack of drive" },
   { id: 23, name: "Two of Wands", upright: "Planning, choices, bold vision", reverse: "Fear of change, playing safe, indecision" },
   { id: 24, name: "Three of Wands", upright: "Expansion, foresight, progress", reverse: "Setbacks, delays, short sight" },
@@ -65,8 +65,5 @@ const MINOR_CARDS: Omit<TarotCardInfo, 'image'>[] = [
 // Every card by its id. Each suit of the Minor Arcana shares one painting.
 export const ALL_CARDS: TarotCardInfo[] = [
   ...CARDS,
-  ...MINOR_CARDS.map((card) => ({ ...card, image: cardPicture(card.name.toLowerCase().replace(/ /g, '-')) })),
+  ...MINOR_CARDS.map((card) => ({ ...card, ...pictures(card.name.toLowerCase().replace(/ /g, '-')) })),
 ];
-
-// The smallest picture there is of any card. Only the Major Arcana have small copies.
-export const anySmallPicture = (id: number) => (id < CARDS.length ? smallPicture(id) : ALL_CARDS[id].image);

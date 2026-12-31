@@ -86,9 +86,16 @@ export async function playSound(name: SoundName, volume = 1) {
 }
 
 let music: HTMLAudioElement | undefined;
+// Whether the sound switch is on the page. Without it nobody could stop the music.
+let hasSwitch = false;
+
+export function showSwitch(shown: boolean) {
+  hasSwitch = shown;
+  updateMusic();
+}
 
 function updateMusic() {
-  if (!settings.music || document.hidden) {
+  if (!settings.music || !hasSwitch || document.hidden) {
     music?.pause();
     return;
   }

@@ -1,6 +1,6 @@
 // Puts the border, number, name and wavy stripes on the painted cards, and saves
-// them in src/assets/cards. The Major Arcana are also saved in src/assets/cards/small,
-// for the places where many of them show at once.
+// them in src/assets/cards, with smaller copies in src/assets/cards/small for the
+// places that show them small or many at once.
 //
 //   node scripts/frame-cards.mjs <folder of paintings>
 //
@@ -131,6 +131,6 @@ for (const card of cards) {
   }, { ...card, painting: `data:image/${type};base64,${paintings.get(path)}` });
   const save = (path, url) => writeFileSync(join(out, path), Buffer.from(url.split(',')[1], 'base64'));
   save(`${card.file}.webp`, urls[0]);
-  if (/^\d/.test(card.file)) save(`small/${card.file}.webp`, urls[1]);
+  save(`small/${card.file}.webp`, urls[1]);
 }
 await browser.close();

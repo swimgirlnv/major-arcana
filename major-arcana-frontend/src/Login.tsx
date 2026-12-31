@@ -25,9 +25,6 @@ function Login() {
         Major Arcana is invite-only for now. If you're new, ask a friend for the invite link.
       </p>
       <AccountForm />
-      <p>
-        Having trouble? <a href="mailto:oracle@majorarcana.net">Contact The Oracle</a>
-      </p>
     </Doorway>
   );
 }

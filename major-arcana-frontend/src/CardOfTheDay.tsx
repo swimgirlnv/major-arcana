@@ -162,7 +162,7 @@ function CardOfTheDay() {
                   <li key={date} className={offset === 0 ? 'today' : undefined}>
                     <span aria-hidden="true">{weekday(date, 'narrow')}</span>
                     <span className="daily-card-day" title={found && CARDS[found.card.id].name}>
-                      {found && <img className={found.card.reversed ? 'reversed' : ''} src={CARDS[found.card.id].image} alt="" />}
+                      {found && <img className={found.card.reversed ? 'reversed' : ''} src={CARDS[found.card.id].smallImage} alt="" />}
                     </span>
                     <span className="daily-card-hidden">
                       {weekday(date, 'long')}: {found ? CARDS[found.card.id].name : 'no card'}

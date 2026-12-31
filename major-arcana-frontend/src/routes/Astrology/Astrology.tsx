@@ -31,7 +31,7 @@ function BigThree({ chart }: { chart: Chart }) {
         return (
           <li key={title}>
             <h2>{title}: {signNames(signs)}</h2>
-            {signs.length === 1 && <img src={card.image} alt={card.name} />}
+            {signs.length === 1 && <img src={card.smallImage} alt={card.name} />}
             <p>{signs.length === 1 ? text : 'Add your birth time and place to find out which.'}</p>
           </li>
         );

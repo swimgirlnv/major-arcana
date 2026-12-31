@@ -1,0 +1,15 @@
+.oops {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 48px 24px;
+  background: url(../assets/stripes.svg) repeat-x bottom / auto 100px;
+  text-align: center;
+}
+
+.oops h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}

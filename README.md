@@ -99,7 +99,7 @@ To publish this, deploy the functions and Firestore rules before the site.
 
 ## Card art
 
-The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. Each minor arcana suit shares one painting.
+The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. It also saves the small copies in `cards/small`, which pages with many cards use so they load faster. Each minor arcana suit shares one painting.
 
 ## The moon and hidden surprises
 

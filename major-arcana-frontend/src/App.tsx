@@ -7,28 +7,28 @@ import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
-import Patterns from './routes/Journal/Patterns';
-import About from './routes/About/About';
-import PhotoSpread from './routes/Photo/PhotoSpread';
 import AllSpreads from './routes/Spreads/AllSpreads';
 import CategoryPage from './routes/Spreads/CategoryPage';
 import Spread from './SiteComponents/Spread';
 import { CATEGORIES, spreadPath } from './spreads';
-import BuildSpread from './routes/Build/BuildSpread';
 
 import Doorway from './routes/Join/Doorway';
 import Join from './routes/Join/Join';
 import NoInvite from './routes/Join/NoInvite';
-import Invites from './routes/Invites/Invites';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
 import SoundSwitch from './SiteComponents/SoundSwitch';
 import Footer from './SiteComponents/Footer';
-import Tips from './routes/Tips/Tips';
-import Quiz from './routes/Quiz/Quiz';
 
-// Loaded only when opened, because the star chart maths is large.
+// Loaded only when opened, to keep the first visit quick.
+const Patterns = lazy(() => import('./routes/Journal/Patterns'));
+const About = lazy(() => import('./routes/About/About'));
+const PhotoSpread = lazy(() => import('./routes/Photo/PhotoSpread'));
+const BuildSpread = lazy(() => import('./routes/Build/BuildSpread'));
+const Tips = lazy(() => import('./routes/Tips/Tips'));
+const Invites = lazy(() => import('./routes/Invites/Invites'));
+const Quiz = lazy(() => import('./routes/Quiz/Quiz'));
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
 const Moonlight = lazy(() => import('./routes/Moon/Moonlight'));
 const CosmicMatch = lazy(() => import('./routes/Match/CosmicMatch'));
@@ -105,38 +105,42 @@ function Site({ access }: { access: Access }) {
   return (
     <>
       <TopBar onLogout={handleLogout} />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/spreads" element={<AllSpreads />} />
-        {CATEGORIES.map((category) => (
-          <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
-        ))}
-        {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
-          const props = { spread, category: category.key };
-          const Special = SPECIAL_SPREADS[spread.key];
-          return (
-            <Route
-              key={spread.key}
-              path={spreadPath(spread)}
-              element={Special
-                ? <Suspense fallback={<div className="page" />}><Special {...props} /></Suspense>
-                : <Spread key={spread.key} {...props} />}
-            />
-          );
-        }))}
-        <Route path="/photo" element={<PhotoSpread />} />
-        <Route path="/build" element={<BuildSpread />} />
-        <Route path="/journal" element={<Journal />} />
-        <Route path="/journal/patterns" element={<Patterns />} />
-        <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
-        <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
-        <Route path="/about" element={<About />} />
-        <Route path="/tips" element={<Tips />} />
-        <Route path="/quiz" element={<Quiz />} />
-        <Route path="/invites" element={<Invites />} />
-        <Route path="/join" element={<Navigate to="/" replace state={{ welcome: access.isNew }} />} />
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+      <main className="site-main" tabIndex={-1}>
+        <Suspense fallback={<div className="page" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/spreads" element={<AllSpreads />} />
+            {CATEGORIES.map((category) => (
+              <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
+            ))}
+            {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
+              const props = { spread, category: category.key };
+              const Special = SPECIAL_SPREADS[spread.key];
+              return (
+                <Route
+                  key={spread.key}
+                  path={spreadPath(spread)}
+                  element={Special
+                    ? <Special {...props} />
+                    : <Spread key={spread.key} {...props} />}
+                />
+              );
+            }))}
+            <Route path="/photo" element={<PhotoSpread />} />
+            <Route path="/build" element={<BuildSpread />} />
+            <Route path="/journal" element={<Journal />} />
+            <Route path="/journal/patterns" element={<Patterns />} />
+            <Route path="/journal/:id" element={<JournalEntry />} />
+            <Route path="/astrology" element={<Astrology />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/tips" element={<Tips />} />
+            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/invites" element={<Invites />} />
+            <Route path="/join" element={<Navigate to="/" replace state={{ welcome: access.isNew }} />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </Suspense>
+      </main>
       <Surprise />
       <SoundSwitch />
       <Footer onLogout={handleLogout} isOwner={access.owner} />

@@ -13,6 +13,8 @@ function CardLibrary() {
   const pick = (id: number) => {
     setOpen(id);
     dialog.current?.showModal();
+    // Opening puts the focus on a button, which can scroll the card out of sight.
+    dialog.current?.scrollTo(0, 0);
   };
 
   const step = (by: number) => setOpen((open + by + CARDS.length) % CARDS.length);

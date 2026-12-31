@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { smallPicture } from '../cards';
+import { usePageTitle } from '../pageTitle';
 import './PageHero.css';
 
 type Props = {
@@ -14,6 +15,8 @@ type Props = {
 };
 
 function PageHero({ className, title, cards, before, children }: Props) {
+  usePageTitle(title);
+
   return (
     <header className={`page-hero ${className}`}>
       {before}

@@ -28,6 +28,13 @@
   animation: surprise-caption 0.4s 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
 }
 
+/* Clear of the sound switch in the corner. */
+@media (max-width: 760px) {
+  .surprise p {
+    bottom: 84px;
+  }
+}
+
 @keyframes surprise-caption {
   from { opacity: 0; translate: 0 60px; }
 }
