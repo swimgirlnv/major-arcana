@@ -3,7 +3,7 @@ import type { BirthDetails, ReadingSigns } from './profile';
 
 // The names of signs, planets, aspects and focuses must match
 // backend/functions/src/astrology.ts.
-type Element = 'fire' | 'earth' | 'air' | 'water';
+export type Element = 'fire' | 'earth' | 'air' | 'water';
 
 // `card` is the id of the Major Arcana card that tarot tradition (the Golden
 // Dawn) gives each sign.
