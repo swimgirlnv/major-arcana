@@ -148,13 +148,8 @@
   box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
 }
 
-.journal-cards h3 {
-  padding: 0 14px;
-  font-size: 1.15rem;
-}
-
 .journal-cards .reversed-label {
-  margin-top: 6px;
+  max-width: calc(100% - 16px);
 }
 
 .journal-cards p {

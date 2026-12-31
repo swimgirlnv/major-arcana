@@ -130,10 +130,10 @@ function CardOfTheDay() {
           <div aria-live="polite">
             {card ? (
               <>
-                <p className="card-title">
-                  {card.name}
-                  {pull.card.reversed && <span className="reversed-label">Reversed</span>}
-                </p>
+                {/* The card shows its own name, which is upside down when it's reversed. */}
+                {pull.card.reversed
+                  ? <p><span className="reversed-label">{card.name}, reversed</span></p>
+                  : <p className="daily-card-hidden">{card.name}</p>}
                 <p className="daily-card-keywords">{pull.card.reversed ? card.reverse : card.upright}</p>
                 <p className="daily-card-message">{DAILY_MESSAGES[card.id][pull.card.reversed ? 'reversed' : 'upright']}</p>
               </>

@@ -1,5 +1,6 @@
 import './Tips.css';
 import { useRef, useState } from 'react';
+import { VisuallyHidden } from '@chakra-ui/react';
 import { CARDS, smallPicture } from '../../cards';
 import { CARD_NOTES } from './cardNotes';
 
@@ -36,8 +37,9 @@ function CardLibrary() {
       >
         <div className="library-open">
           <img key={card.id} src={card.image} alt="" />
-          <div>
-            <h3 id="library-name" aria-live="polite">{card.name}</h3>
+          <div aria-live="polite">
+            {/* For screen readers. Everyone else can read it on the card. */}
+            <VisuallyHidden as="h3" id="library-name">{card.name}</VisuallyHidden>
             <p className="library-note">{CARD_NOTES[card.id]}</p>
             <p><b>Upright:</b> {card.upright}</p>
             <p><b>Reversed:</b> {card.reverse}</p>
