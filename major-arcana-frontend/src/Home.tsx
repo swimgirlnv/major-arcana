@@ -50,6 +50,13 @@ const Home: React.FC<Props> = ({ userName }) => {
             onClick={() => navigate("/daily")}
           />
         </div>
+        <section className="home-photo">
+          <div>
+            <h2>Got your own deck?</h2>
+            <p>Lay out your cards, take a picture and find out what they say about your question.</p>
+          </div>
+          <button className="groovy-button" onClick={() => navigate("/photo")}>Read my spread</button>
+        </section>
       </div>
     </div>
   );

@@ -3,7 +3,9 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { CARDS } from "./cards";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
 import { parseQuestion, parseReader, QUESTION_RULES, questionLine, Reader, readerVoice } from "./readers";
-import { SPREADS } from "./spreads";
+import { parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
+
+export { readSpreadPhoto } from "./photo";
 
 initializeApp();
 
@@ -28,11 +30,13 @@ function isDrawnCard(card: unknown): card is DrawnCard {
 }
 
 function parseRequest(data: unknown): { system: string; prompt: string } {
-  const { spread: key, cards, question, reader } = (data ?? {}) as Record<string, unknown>;
+  const { spread: key, cards, positions, question, reader } = (data ?? {}) as Record<string, unknown>;
   const spread =
-    typeof key === "string" && Object.hasOwn(SPREADS, key)
-      ? SPREADS[key]
-      : undefined;
+    key === PHOTO_SPREAD
+      ? parsePhotoSpread(positions)
+      : typeof key === "string" && Object.hasOwn(SPREADS, key)
+        ? SPREADS[key]
+        : undefined;
   if (
     !spread ||
     !Array.isArray(cards) ||
@@ -48,6 +52,9 @@ function parseRequest(data: unknown): { system: string; prompt: string } {
     const drawn = reversed ? `reversed (${reverse})` : `upright (${upright})`;
     return `The card representing ${position} is ${name}, ${drawn}.`;
   });
+  if (cards.length > 5) {
+    lines.push(`With ${cards.length} cards, you may use up to 450 words.`);
+  }
   return {
     system: systemPrompt(parseReader(reader)),
     prompt: [spread.request, ...lines, questionLine(parseQuestion(question))].join("\n").trim(),
