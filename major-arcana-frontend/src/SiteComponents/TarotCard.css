@@ -5,29 +5,8 @@
   perspective: 1100px;
 }
 
-/* Rays that burst out behind a card the first time it turns over */
-.card-stage::before {
-  content: '';
-  position: absolute;
-  inset: -90px -130px;
-  z-index: -1;
-  background: repeating-conic-gradient(var(--gold) 0 10deg, var(--peach) 10deg 20deg);
-  clip-path: circle(0);
-  opacity: 0;
-}
-
-.card-stage.revealed::before {
-  animation: card-burst 0.95s ease-out;
-}
-
 .card.flip {
   animation: card-lift 0.7s ease-in-out;
-}
-
-@keyframes card-burst {
-  0% { clip-path: circle(0); opacity: 1; rotate: 0deg; }
-  60% { opacity: 0.9; }
-  100% { clip-path: circle(75%); opacity: 0; rotate: 25deg; }
 }
 
 /* Uses scale, because the turn itself is a transition on transform. */
