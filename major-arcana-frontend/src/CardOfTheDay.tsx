@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CARDS, drawCards } from './cards';
 import { DAILY_MESSAGES } from './dailyMessages';
 import { DailyPull, listDailyPulls, localDate, saveDailyPull } from './dailyPulls';
+import { playSound } from './sounds';
 import { showSurprise } from './surprises';
 import cardBack from './assets/card-back.webp';
 import './SiteComponents/TarotCard.css';
@@ -89,6 +90,7 @@ function CardOfTheDay() {
       await saveDailyPull(drawn);
       setPulls((found) => [...found, drawn]);
       setStatus('ready');
+      playSound('flip');
       showSurprise(id, stageRef.current);
     } catch (error) {
       console.error(error);
