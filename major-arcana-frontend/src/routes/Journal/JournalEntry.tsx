@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
 import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
+import { describeMoon, moonOn } from '../../moon';
 import DeleteEntry from './DeleteEntry';
 import DrawnCardImage from './DrawnCardImage';
 import Notes from './Notes';
@@ -34,7 +35,7 @@ function JournalEntry() {
     <div className="page">
       <div className="page-hero journal">
         <h1>{entry ? entry.title : 'Your Tarot Journal'}</h1>
-        {entry && <p>{formatDate(entry.createdAt)}</p>}
+        {entry && <p>{formatDate(entry.createdAt)}, under {describeMoon(moonOn(entry.createdAt))}</p>}
       </div>
       <div className="page-body">
         <Link className="text-link" to="/journal">Back to your journal</Link>

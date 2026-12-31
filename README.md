@@ -54,3 +54,9 @@ The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astro
 The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
 
 To publish this, deploy the functions and Firestore rules before the site.
+
+## The moon and hidden surprises
+
+`major-arcana-frontend/src/moon.ts` works out tonight's moon in the browser. It sets CSS variables that put the moon behind the waves on every page and darken the wave artwork as the moon fades. Each reading sends the moon's phase and sign, and `backend/functions/src/moon.ts` turns them into a line of the prompt. The `/moonlight` spread is built around it. The journal works out the moon from a reading's date, so nothing extra is stored.
+
+Some cards do something silly when they are first turned over. They are listed in `major-arcana-frontend/src/surprises.ts`. People who turn off animations see only the caption.
