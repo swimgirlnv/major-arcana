@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FirebaseError } from 'firebase/app';
-import { httpsCallable } from 'firebase/functions';
 import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
-import { functions } from '../../firebase';
 import { drawCards } from '../cards';
+import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
+import { errorText, getReading } from '../reading';
+import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
 import TarotCard from './TarotCard';
@@ -22,38 +22,28 @@ type Props = {
   positions: string[];
 }
 
-const getReading = httpsCallable<{ spread: string; cards: { id: number; reversed: boolean }[] }, { reading: string }>(
-  functions,
-  'getReading',
-  { timeout: 120_000 },
-);
-
-// These errors carry a message that the backend wrote for the reader.
-const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhausted', 'functions/unavailable'];
-
 function Spread({ spread, title, description, heroClassName, backTo, positions }: Props) {
   const navigate = useNavigate();
   const [cards] = useState(() => drawCards(positions.length));
   const [revealed, setRevealed] = useState<number[]>([]);
+  const [question, setQuestion] = useState('');
+  const [reader, setReader] = useState<ReaderKey>(DEFAULT_READER);
   const [reading, setReading] = useState('');
   const [status, setStatus] = useState<'ready' | 'loading' | 'done'>('ready');
 
+  const asked = { reader, ...(question.trim() && { question: question.trim() }) };
   const allRevealed = revealed.length === positions.length;
 
   const handleReading = async () => {
     setStatus('loading');
-    setReading('Waiting on the spirits...');
+    setReading(`${READERS[reader].name} is looking at your cards...`);
     try {
-      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })) });
+      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...asked });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
       console.error(error);
-      setReading(
-        error instanceof FirebaseError && READER_ERRORS.includes(error.code)
-          ? error.message
-          : 'Something went wrong. Please try again.',
-      );
+      setReading(errorText(error));
       setStatus('ready');
     }
   };
@@ -70,6 +60,13 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
           <FlipCardPrompt />
         </div>
       </div>
+      <AskReader
+        question={question}
+        onQuestion={setQuestion}
+        reader={reader}
+        onReader={setReader}
+        disabled={status !== 'ready'}
+      />
       <div className="content-box">
         {cards.map((card, i) => (
           <TarotCard
@@ -98,6 +95,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
                 positions,
                 cards: cards.map(({ id, reversed }) => ({ id, reversed })),
                 reading,
+                ...asked,
               }}
             />
           )}

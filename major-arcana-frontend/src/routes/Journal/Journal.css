@@ -174,3 +174,24 @@ textarea.journal-panel {
 .groovy-button.danger {
   background: var(--orange);
 }
+
+.tile-text .journal-asked {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.journal-question {
+  max-width: 720px;
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+.journal-question h2 {
+  font-size: 1.4rem;
+}
+
+.journal-question p {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
