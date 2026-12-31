@@ -161,10 +161,6 @@
   stroke-linecap: round;
 }
 
-.wheel-sun { fill: var(--gold); }
-.wheel-sun.middle { fill: var(--peach); }
-.wheel-sun.inner { fill: var(--orange); }
-
 .placements {
   list-style: none;
 }
