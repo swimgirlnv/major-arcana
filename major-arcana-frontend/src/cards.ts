@@ -4,6 +4,12 @@ import cardBack from './assets/card-back.webp';
 const PICTURES = import.meta.glob<string>('./assets/cards/*.webp', { eager: true, import: 'default' });
 export const cardPicture = (file: string) => PICTURES[`./assets/cards/${file}.webp`];
 
+// Smaller copies of the Major Arcana, in order, for places that show many cards.
+const SMALL_PICTURES = Object.entries(
+  import.meta.glob<string>('./assets/cards/small/*.webp', { eager: true, import: 'default', query: '?url' }),
+).sort(([a], [b]) => a.localeCompare(b)).map(([, url]) => url);
+export const smallPicture = (id: number) => SMALL_PICTURES[id] ?? CARDS[id].image;
+
 export type TarotCardInfo = {
   id: number;
   name: string;

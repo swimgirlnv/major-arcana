@@ -1,8 +1,8 @@
 .about-hero {
   display: flex;
   justify-content: center;
-  padding: 40px 24px;
-  border-bottom: var(--outline);
+  position: relative;
+  padding: 48px 24px 150px;
   background: url(../../assets/waves.webp) center / cover;
 }
 
@@ -13,4 +13,12 @@
   border-radius: 32px;
   background: var(--cream);
   box-shadow: 8px 8px 0 var(--bark);
+}
+
+.about-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: var(--tide);
+  background: url(../../assets/stripes.svg) repeat-x center / auto 100%;
 }

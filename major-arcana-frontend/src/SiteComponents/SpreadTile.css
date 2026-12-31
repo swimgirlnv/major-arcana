@@ -1,0 +1,173 @@
+.spread-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Four sit two by two instead of three and one. */
+.spread-grid:not(.compact):has(> :nth-child(4):last-child) {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.spread-grid.compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 22px;
+}
+
+.spread-tile {
+  --tile: var(--gold);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 356px;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spread-tile:hover {
+  transform: translate(-3px, -3px) rotate(-0.8deg);
+  box-shadow: 10px 10px 0 var(--bark);
+}
+
+.spread-tile.career { --tile: var(--turquoise); }
+.spread-tile.love { --tile: var(--peach); }
+.spread-tile.classics { --tile: #f1dcb8; }
+.spread-tile.soul { --tile: var(--mint); }
+.spread-tile.cosmic { --tile: var(--blue); }
+.spread-tile.fun { --tile: var(--avocado); }
+
+.spread-tile-art {
+  --w: 112px;
+  position: relative;
+  flex: none;
+  height: 200px;
+  overflow: hidden;
+  border-bottom: var(--outline);
+  background: url(../assets/waves.webp) 20% 30% / 640px;
+}
+
+.spread-tile:nth-child(3n + 2) .spread-tile-art { background-position: 85% 80%; }
+.spread-tile:nth-child(3n) .spread-tile-art { background-position: 60% 5%; }
+
+.spread-tile-art img {
+  position: absolute;
+  top: 34px;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 380 / 652;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgb(63 49 48 / 0.6);
+  object-fit: fill;
+  transform-origin: 50% 120%;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.spread-tile-art .front {
+  z-index: 1;
+  top: 20px;
+  box-shadow: 0 0 0 2px var(--cream), 0 3px 10px rgb(63 49 48 / 0.6);
+}
+
+.spread-tile:hover .front {
+  transform: translateY(-9px) rotate(3deg);
+}
+
+.spread-tile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 22px 22px;
+}
+
+.spread-tile-title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.spread-tile-count {
+  margin-top: auto;
+  padding: 2px 13px;
+  border-radius: 999px;
+  background: var(--tile);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.spread-tile.cosmic .spread-tile-count {
+  color: var(--cream);
+}
+
+/* The short row */
+.spread-tile.compact {
+  flex-direction: row;
+  max-width: none;
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--bark);
+}
+
+.compact .spread-tile-art {
+  --w: 66px;
+  width: 116px;
+  height: auto;
+  min-height: 136px;
+  border-right: var(--outline);
+  border-bottom: 0;
+  background: var(--tile);
+}
+
+.compact .spread-tile-art img {
+  top: 26px;
+  border-radius: 5px;
+}
+
+.compact .spread-tile-art .front {
+  top: 16px;
+}
+
+.compact .spread-tile-text {
+  gap: 5px;
+  padding: 13px 16px 14px;
+  line-height: 1.4;
+}
+
+.compact .spread-tile-title {
+  font-size: 1.2rem;
+}
+
+.compact .spread-tile-count {
+  margin-top: auto;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .spread-tile:not(.compact) .spread-tile-art {
+    height: 176px;
+  }
+
+  /* Keeps the long list short enough to scroll through. */
+  .compact .spread-tile-about {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .compact .spread-tile-art {
+    width: 96px;
+    min-height: 118px;
+  }
+
+  .spread-grid.compact {
+    gap: 16px;
+  }
+}

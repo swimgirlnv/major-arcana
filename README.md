@@ -39,7 +39,7 @@ firebase deploy --only functions,firestore
 
 ## Add a spread
 
-The spreads and their categories are listed in `major-arcana-frontend/src/spreads.ts`, which the menu, home page, category pages and routes all read. Add the same key to `backend/functions/src/spreads.ts`, with what each card stands for in the same order. The two lists must have the same number of cards. Deploy the functions before the site, or readings for a new spread will fail.
+The spreads and their categories are listed in `major-arcana-frontend/src/spreads.ts`, which the menu, home page, category pages and routes all read. `card` is the painted card shown on it. Add the same key to `backend/functions/src/spreads.ts`, with what each card stands for in the same order. The two lists must have the same number of cards. Deploy the functions before the site, or readings for a new spread will fail.
 
 ## The journal
 

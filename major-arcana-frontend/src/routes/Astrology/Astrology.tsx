@@ -3,6 +3,9 @@ import { birthChart, Chart, PLANETS, signIndex, SIGNS } from '../../astrology';
 import { CARDS } from '../../cards';
 import { deleteProfile, getProfile, Profile } from '../../profile';
 import ConfirmDelete from '../../SiteComponents/ConfirmDelete';
+import { JOURNAL, spreadStop } from '../../onward';
+import Onward from '../../SiteComponents/Onward';
+import PageHero from '../../SiteComponents/PageHero';
 import ChartWheel from './ChartWheel';
 import Horoscope from './Horoscope';
 import ProfileForm from './ProfileForm';
@@ -102,10 +105,9 @@ function Astrology() {
 
   return (
     <div className="page">
-      <div className="page-hero stars">
-        <h1>{profile?.name ? `${profile.name}'s Stars` : 'Your Stars'}</h1>
+      <PageHero className="stars" title={profile?.name ? `${profile.name}'s Stars` : 'Your Stars'} cards={[19, 18, 17]}>
         <p>Your birth chart, the tarot cards that go with it, and a horoscope written just for you.</p>
-      </div>
+      </PageHero>
       <div className="page-body">
         <div className="journal-message" aria-live="polite">
           {status === 'loading' && <p>Looking up at the sky...</p>}
@@ -139,6 +141,7 @@ function Astrology() {
                 }}
               />
             </div>
+            <Onward title="Take it to the cards" stops={[spreadStop('sunMoonRising'), spreadStop('moonlight'), JOURNAL]} />
           </>
         )}
       </div>

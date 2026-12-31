@@ -1,5 +1,6 @@
 // Puts the border, number, name and wavy stripes on the painted cards, and saves
-// them in src/assets/cards.
+// them in src/assets/cards. The Major Arcana are also saved in src/assets/cards/small,
+// for the places where many of them show at once.
 //
 //   node scripts/frame-cards.mjs <folder of paintings>
 //
@@ -49,7 +50,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.setContent(`<style>@font-face{font-family:Shrikhand;src:url(data:font/woff2;base64,${font})}</style>`);
 
-mkdirSync(out, { recursive: true });
+mkdirSync(join(out, 'small'), { recursive: true });
 const paintings = new Map();
 for (const card of cards) {
   const path = ['jpeg', 'jpg', 'png', 'webp'].map((type) => join(source, `${card.painting}.${type}`)).find(existsSync);
@@ -59,7 +60,7 @@ for (const card of cards) {
   }
   if (!paintings.has(path)) paintings.set(path, read(path));
   const type = path.endsWith('g') && !path.endsWith('png') ? 'jpeg' : path.split('.').pop();
-  const url = await page.evaluate(async ({ painting, label, name, width }) => {
+  const urls = await page.evaluate(async ({ painting, label, name, width }) => {
     await document.fonts.load('40px Shrikhand');
     const image = new Image();
     image.src = painting;
@@ -122,8 +123,14 @@ for (const card of cards) {
     ctx.roundRect(190 - tab, -20, tab * 2, 62, 16);
     ctx.fill();
     write(label, 32, 23, 200, cream);
-    return canvas.toDataURL('image/webp', 0.84);
+    const small = Object.assign(document.createElement('canvas'), { width: 360, height: 618 });
+    const smallCtx = small.getContext('2d');
+    smallCtx.imageSmoothingQuality = 'high';
+    smallCtx.drawImage(canvas, 0, 0, 360, 618);
+    return [canvas, small].map((size) => size.toDataURL('image/webp', 0.84));
   }, { ...card, painting: `data:image/${type};base64,${paintings.get(path)}` });
-  writeFileSync(join(out, `${card.file}.webp`), Buffer.from(url.split(',')[1], 'base64'));
+  const save = (path, url) => writeFileSync(join(out, path), Buffer.from(url.split(',')[1], 'base64'));
+  save(`${card.file}.webp`, urls[0]);
+  if (/^\d/.test(card.file)) save(`small/${card.file}.webp`, urls[1]);
 }
 await browser.close();

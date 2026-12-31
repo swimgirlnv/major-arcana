@@ -1,6 +1,6 @@
 .moon-panel {
   position: relative;
-  padding: 52px 24px 172px;
+  padding: 116px 24px 172px;
   background: var(--blue) center / cover;
   color: var(--cream);
 }
@@ -12,6 +12,17 @@
   height: var(--tide);
   background: url(../assets/stripes.svg) repeat-x center / auto 100%;
   transition: height 0.4s ease;
+  pointer-events: none;
+}
+
+/* The same stripes hang from the top, upside down. */
+.moon-panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 84px;
+  background: url(../assets/stripes.svg) repeat-x center / auto 100%;
+  transform: scaleY(-1);
   pointer-events: none;
 }
 

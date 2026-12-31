@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CARDS } from '../../cards';
 import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
 import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
 import { describeMoon, moonOn } from '../../moon';
 import MakePoster from '../../SiteComponents/MakePoster';
+import { OWN_DECK, PATTERNS, spreadStop, STARS } from '../../onward';
+import Onward from '../../SiteComponents/Onward';
+import PageHero from '../../SiteComponents/PageHero';
+import { findSpread } from '../../spreads';
 import DeleteEntry from './DeleteEntry';
 import DrawnCardImage from './DrawnCardImage';
 import Notes from './Notes';
@@ -34,12 +39,15 @@ function JournalEntry() {
 
   return (
     <div className="page">
-      <div className="page-hero journal">
-        <h1>{entry ? entry.title : 'Your Tarot Journal'}</h1>
+      <PageHero
+        className="journal"
+        title={entry ? entry.title : 'Your Tarot Journal'}
+        cards={entry ? entry.cards.filter(({ id }) => id < CARDS.length).slice(0, 3).map(({ id }) => id) : []}
+        before={<Link className="hero-back" to="/journal">Back to your journal</Link>}
+      >
         {entry && <p>{formatDate(entry.createdAt)}, under {describeMoon(moonOn(entry.createdAt))}</p>}
-      </div>
+      </PageHero>
       <div className="page-body">
-        <Link className="text-link" to="/journal">Back to your journal</Link>
         {!entry && (
           <div className="journal-message" aria-live="polite">
             {failed && <p>This reading didn't load. Please refresh the page to try again.</p>}
@@ -80,6 +88,7 @@ function JournalEntry() {
               <Notes key={entry.id} entry={entry} />
             </div>
             <DeleteEntry id={entry.id} />
+            <Onward stops={[findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${entry.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
           </>
         )}
       </div>

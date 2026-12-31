@@ -67,18 +67,18 @@ export async function saveEntry(id: string, entry: NewEntry): Promise<void> {
 }
 
 // Returns one page of entries, newest first, starting after `last`.
-export async function listEntries(last?: QueryDocumentSnapshot) {
+export async function listEntries(last?: QueryDocumentSnapshot, pageSize = PAGE_SIZE) {
   const { docs } = await getDocs(query(
     readings(),
     orderBy('createdAt', 'desc'),
     ...(last ? [startAfter(last)] : []),
-    limit(PAGE_SIZE + 1),
+    limit(pageSize + 1),
   ));
-  const page = docs.slice(0, PAGE_SIZE);
+  const page = docs.slice(0, pageSize);
   return {
     entries: page.map(toEntry),
     // Pass this back in to get the next page. Undefined on the last page.
-    next: docs.length > PAGE_SIZE ? page[page.length - 1] : undefined,
+    next: docs.length > pageSize ? page[page.length - 1] : undefined,
   };
 }
 

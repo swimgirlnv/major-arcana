@@ -11,38 +11,70 @@
   margin-bottom: 40px;
 }
 
-/* The drawn cards, side by side over the wave artwork. The a. outranks the
-   fanned card backs that other tiles have. */
+.journal-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--mint);
+  rotate: -0.9deg;
+  box-shadow: var(--lift);
+  transition: transform 0.2s ease, rotate 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Scattered a little, like pages on a table. */
+.journal-tile:nth-child(even) { rotate: 0.8deg; }
+.journal-tile:nth-child(3n) { rotate: 1.2deg; }
+
+.journal-tile .tile-text {
+  flex: 1;
+  padding: 18px 22px 22px;
+}
+
+.journal-tile h2 {
+  font-size: 1.5rem;
+}
+
+.journal-tile .tile-text p {
+  margin-top: 8px;
+}
+
+/* The drawn cards, side by side over the wave artwork. */
 .journal-tile .tile-art {
+  height: 190px;
+  overflow: hidden;
+  border-bottom: var(--outline);
+  background: url(../../assets/waves.webp) center / 620px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-a.journal-tile .tile-art img {
-  position: static;
+.journal-tile:nth-child(3n + 2) .tile-art { background-position: 15% 85%; }
+.journal-tile:nth-child(3n) .tile-art { background-position: 85% 20%; }
+
+.journal-tile .tile-art img {
+  flex: none;
   width: 84px;
   height: 144px;
-  margin: 0 -10px;
+  /* Bigger spreads overlap more, so that all of their cards fit. */
+  margin: 0 calc(-1 * max(4px, (84px * var(--cards) - 280px) / (2 * var(--cards) - 1)));
   border: 2px solid var(--bark);
   background: var(--paper);
+  border-radius: 6px;
   font-size: 0.8rem;
-  transform: none;
-  transform-origin: center;
 }
 
-a.journal-tile .tile-art img.reversed,
+.journal-tile .tile-art img.reversed,
 .journal-cards img.reversed {
   transform: rotate(180deg);
 }
 
 .journal-tile:hover {
-  transform: translate(-3px, -3px) rotate(-0.6deg);
+  rotate: 0deg;
+  transform: translate(-3px, -3px);
   box-shadow: 10px 10px 0 var(--bark);
-}
-
-.journal-tile .tile-text {
-  background: var(--mint);
 }
 
 .journal-tile time {
@@ -201,4 +233,27 @@ textarea.journal-panel {
   margin-top: 8px;
   font-size: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .journal-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .journal-cards li {
+    width: auto;
+  }
+
+  .journal-cards li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
+  }
+
+  .journal-cards img {
+    width: 104px;
+    height: 178px;
+  }
 }

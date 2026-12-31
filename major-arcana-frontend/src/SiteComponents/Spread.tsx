@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button, Card, CardBody } from '@chakra-ui/react';
-import { ArrowBackIcon } from '@chakra-ui/icons';
 import { DrawnCard } from '../cards';
 import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
 import { errorText, getReading } from '../reading';
-import type { SpreadInfo } from '../spreads';
+import { CATEGORIES, SpreadInfo } from '../spreads';
 import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
+import { JOURNAL, nextSpread, STARS } from '../onward';
+import Onward from './Onward';
+import PageHero from './PageHero';
 import ReadingActions from './ReadingActions';
 import ShuffleRitual from './ShuffleRitual';
+import SurpriseMe from './SurpriseMe';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
@@ -21,7 +24,9 @@ type Props = {
 
 function Spread({ spread, category }: Props) {
   const { key, title, description, positions } = spread;
-  const navigate = useNavigate();
+  const { name: categoryName, card: categoryCard } = CATEGORIES.find((found) => found.key === category)!;
+  // SurpriseMe sets this when it picked the spread.
+  const isSurprise = Boolean(useLocation().state?.surprise);
   // Empty until the person has shuffled and picked.
   const [cards, setCards] = useState<DrawnCard[]>([]);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -58,18 +63,26 @@ function Spread({ spread, category }: Props) {
     }
   };
 
+  const startOver = () => {
+    setCards([]);
+    setRevealed([]);
+    setReading('');
+    setStatus('ready');
+    window.scrollTo(0, 0);
+  };
+
   return (
     <div className="spread-page">
-      <div className={`hero-container ${category}`}>
-        <div className="spread-hero">
-          <h1>
-            <Button aria-label="Back" onClick={() => navigate(`/${category}`)} background="transparent" size="m" _hover={{ backgroundColor: 'transparent' }}><ArrowBackIcon /></Button>
-            {title}
-          </h1>
-          <p>{description}</p>
-          <FlipCardPrompt />
-        </div>
-      </div>
+      <PageHero
+        className={category}
+        title={title}
+        cards={[spread.card, categoryCard === spread.card ? 1 : categoryCard]}
+        before={<Link className="hero-back" to={`/${category}`}>All {categoryName} spreads</Link>}
+      >
+        {isSurprise && <p className="surprise-pick">The deck picked this one for you. <SurpriseMe className="text-link" /></p>}
+        <p>{description}</p>
+        <FlipCardPrompt />
+      </PageHero>
       <AskReader
         question={question}
         onQuestion={setQuestion}
@@ -113,8 +126,16 @@ function Spread({ spread, category }: Props) {
               }}
             />
           )}
+          {status === 'done' && (
+            <button type="button" className="text-link shuffle-again" onClick={startOver}>Shuffle and ask again</button>
+          )}
         </Card>
       </div>
+      {status === 'done' && (
+        <div className="spread-onward">
+          <Onward stops={[nextSpread(key), JOURNAL, STARS]} />
+        </div>
+      )}
     </div>
   );
 }

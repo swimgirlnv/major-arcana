@@ -1,0 +1,75 @@
+.onward {
+  width: 100%;
+  max-width: 1160px;
+  margin: 72px auto 0;
+}
+
+.onward ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.onward a {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  min-height: 146px;
+  overflow: hidden;
+  padding: 18px 18px 18px 22px;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--gold);
+  text-align: left;
+  box-shadow: var(--lift);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.onward a:hover {
+  transform: translate(-3px, -3px) rotate(-0.8deg);
+  box-shadow: 10px 10px 0 var(--bark);
+}
+
+.onward .career { background: var(--turquoise); }
+.onward .love { background: var(--peach); }
+.onward .classics { background: var(--paper); }
+.onward .soul { background: var(--mint); }
+.onward .cosmic { background: var(--blue); color: var(--cream); }
+.onward .fun { background: var(--avocado); }
+
+.onward a > span {
+  flex: 1;
+}
+
+.onward-name {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.onward-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Leans up out of the bottom corner. */
+.onward img {
+  flex: none;
+  align-self: flex-start;
+  width: 88px;
+  height: 151px;
+  margin: 14px 0 -80px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px var(--cream), 0 3px 9px rgb(63 49 48 / 0.5);
+  rotate: 9deg;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.onward a:hover img {
+  transform: translateY(-10px);
+}

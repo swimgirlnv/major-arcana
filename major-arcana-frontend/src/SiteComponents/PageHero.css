@@ -1,0 +1,86 @@
+/* Cards that come up out of the stripes: one on each side of the words, or a
+   small hand under them where there's no room. The third card is for the hand. */
+.hero-cards img {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 176px;
+  height: auto;
+  border-radius: 9%/5.2%;
+  box-shadow: 0 0 0 2px var(--cream), -5px 5px 0 2px rgb(74 59 58 / 0.45);
+  animation: hero-card-rise 0.8s cubic-bezier(0.3, 1.25, 0.5, 1) backwards;
+}
+
+.hero-cards img:nth-child(1) {
+  margin-left: -570px;
+  rotate: -11deg;
+}
+
+.hero-cards img:nth-child(2) {
+  margin-left: 394px;
+  rotate: 11deg;
+  animation-delay: 0.1s;
+}
+
+.hero-cards img:nth-child(3) {
+  display: none;
+}
+
+/* Leaves room for the cards. */
+.page-hero h1 {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+@keyframes hero-card-rise {
+  from { translate: 0 100%; }
+}
+
+.hero-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 16px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.hero-back:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+@media (max-width: 1160px) {
+  .page-hero:has(.hero-cards img) {
+    padding-bottom: 0;
+  }
+
+  .hero-cards {
+    display: flex;
+    justify-content: center;
+    height: calc(var(--tide) + 96px);
+    margin-top: 26px;
+  }
+
+  .hero-cards img,
+  .hero-cards img:nth-child(3) {
+    display: block;
+    position: static;
+    flex: none;
+    width: 112px;
+    height: 192px;
+    margin: 0 -8px;
+  }
+
+  .hero-cards img:nth-child(1) {
+    margin: 12px -8px 0;
+    rotate: -9deg;
+  }
+
+  .hero-cards img:nth-child(2) {
+    z-index: 0;
+    order: 3;
+    margin: 12px -8px 0;
+    rotate: 9deg;
+  }
+}
