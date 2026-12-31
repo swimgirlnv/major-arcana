@@ -1,12 +1,16 @@
+import { VisuallyHidden } from '@chakra-ui/react';
+import { usePageTitle } from '../../pageTitle';
 import './About.css';
 import logo from '../../assets/logo.webp';
 
 
 function About(){
+usePageTitle('About');
 
 return (
     <div className="page">
       <div className="about-hero">
+        <VisuallyHidden as="h1">About Major Arcana</VisuallyHidden>
         <img alt="Major Arcana" src={logo} />
       </div>
       <div className="page-body">

@@ -134,9 +134,9 @@ function MetCards({ draws }: { draws: Draw[] }) {
         {minor > 0 && `Your own spreads have also brought in ${plural(minor, 'Minor Arcana card')}.`}
       </p>
       <ul className="patterns-met">
-        {CARDS.map(({ id, name, image }) => (
+        {CARDS.map(({ id, name, smallImage }) => (
           <li key={id} className={counts.has(id) ? undefined : 'unmet'}>
-            <img src={counts.has(id) ? image : CARD_BACK} alt="" />
+            <img src={counts.has(id) ? smallImage : CARD_BACK} alt="" loading="lazy" />
             <span>{name}</span>
             {!counts.has(id) && <span className="patterns-hidden">, not met yet</span>}
           </li>

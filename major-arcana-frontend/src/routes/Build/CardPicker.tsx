@@ -40,10 +40,10 @@ function CardPicker({ position, used, onPick, onClose }: Props) {
 
   const results = (cards: TarotCardInfo[]) => (
     <ul className="picker-cards">
-      {cards.map(({ id, name, image }) => (
+      {cards.map(({ id, name, smallImage }) => (
         <li key={id}>
           <button type="button" disabled={used.has(id)} onClick={() => pick(id)}>
-            <img src={image} alt="" loading="lazy" />
+            <img src={smallImage} alt="" loading="lazy" />
             <span>{name}</span>
             {used.has(id) && <small>Already in your spread</small>}
           </button>

@@ -1,12 +1,13 @@
 import { ALL_CARDS } from '../../minorCards';
 
 function DrawnCardImage({ card }: { card: { id: number; reversed: boolean } }) {
-  const { name, image } = ALL_CARDS[card.id];
+  const { name, smallImage } = ALL_CARDS[card.id];
 
   return (
     <img
       className={card.reversed ? 'reversed' : undefined}
-      src={image}
+      src={smallImage}
+      loading="lazy"
       alt={card.reversed ? `${name}, reversed` : name}
     />
   );

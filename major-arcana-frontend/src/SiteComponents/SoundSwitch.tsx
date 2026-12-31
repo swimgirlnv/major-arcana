@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { setSound, useSoundSettings } from '../sounds';
+import { setSound, showSwitch, useSoundSettings } from '../sounds';
 import './SoundSwitch.css';
 
 function SoundSwitch() {
@@ -7,6 +7,12 @@ function SoundSwitch() {
   const { cards, music } = useSoundSettings();
   const boxRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Logging out takes the switch away, so the music stops too.
+  useEffect(() => {
+    showSwitch(true);
+    return () => showSwitch(false);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CARD_BACK, CARDS, smallPicture } from '../../cards';
 import { localDate } from '../../dailyPulls';
-import { ALL_CARDS, anySmallPicture } from '../../minorCards';
+import { ALL_CARDS } from '../../minorCards';
 import { JOURNAL, SPREADS, spreadStop } from '../../onward';
 import { Answer, knownCards, makeQuiz, QUIZ_LENGTH, QuizResult, quizStreak, seededRandom } from '../../quiz';
 import { listQuizResults, saveQuizResult } from '../../quizResults';
@@ -146,7 +146,7 @@ function Quiz() {
                     <li key={card} className={i === at ? 'now' : undefined}>
                       <img
                         className={answers[i] && (answers[i].correct ? 'right' : 'wrong')}
-                        src={answers[i] ? anySmallPicture(card) : CARD_BACK}
+                        src={answers[i] ? ALL_CARDS[card].smallImage : CARD_BACK}
                         alt=""
                       />
                     </li>
@@ -170,7 +170,7 @@ function Quiz() {
               <ul>
                 {score.map(({ card, correct }) => (
                   <li key={card} className={correct ? 'right' : 'wrong'}>
-                    <img src={anySmallPicture(card)} alt={ALL_CARDS[card].name} />
+                    <img src={ALL_CARDS[card].smallImage} alt={ALL_CARDS[card].name} />
                     <span>{correct ? '✓ Got it' : 'Next time'}</span>
                   </li>
                 ))}

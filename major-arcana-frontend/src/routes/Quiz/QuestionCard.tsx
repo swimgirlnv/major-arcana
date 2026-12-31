@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { smallPicture } from '../../cards';
 import { ALL_CARDS } from '../../minorCards';
 import { keywords, Question } from '../../quiz';
 import { CARD_NOTES } from '../Tips/cardNotes';
@@ -92,7 +91,7 @@ function QuestionCard({ question, number, onAnswer, onNext, nextLabel }: Props) 
             <li key={option}>
               <button type="button" className={mark(option)} disabled={answered} onClick={() => pick(option)}>
                 {kind === 'picture'
-                  ? <img src={smallPicture(option)} alt={ALL_CARDS[option].name} width={360} height={618} />
+                  ? <img src={ALL_CARDS[option].smallImage} alt={ALL_CARDS[option].name} width={360} height={618} />
                   : <span>{kind === 'closeup' ? ALL_CARDS[option].name : keywords(option, kind)}</span>}
                 {mark(option) === 'right' && <b className="quiz-mark">✓ This one</b>}
                 {mark(option) === 'wrong' && <b className="quiz-mark">Your pick</b>}
@@ -104,7 +103,7 @@ function QuestionCard({ question, number, onAnswer, onNext, nextLabel }: Props) 
       {answered && (
         <div className="quiz-reveal">
           <div className="quiz-answer">
-            {kind === 'closeup' && <img src={smallPicture(card)} alt="" />}
+            {kind === 'closeup' && <img src={info.smallImage} alt="" />}
             <div>
               <h3 ref={verdict} tabIndex={-1}>
                 {picked === card ? CHEERS[number % CHEERS.length] : `Not quite. ${kind === 'closeup' || kind === 'picture' ? `It's ${info.name}.` : "Here's what it means."}`}
