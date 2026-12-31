@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { getAuth } from "firebase-admin/auth";
-import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
+import { getAuth, UserRecord } from "firebase-admin/auth";
+import { DocumentSnapshot, FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 
 // Anyone can make a Firebase account, but only members can use the site.
@@ -10,9 +10,15 @@ import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https
 // Accounts made before the site was invite-only are members without a link.
 const INVITES_BEGAN = Date.parse("2026-12-31T06:50:00Z");
 
-// The one link that works now, as { code, joined, createdAt }. Missing when
-// invites are off.
-const inviteRef = () => getFirestore().doc("settings/invite");
+// A link for one person, as { name, createdAt } and, once it's used,
+// { uid, joinedAt }. A used link lets nobody else in.
+const invites = () => getFirestore().collection("invites");
+
+// The first link was shared by everyone, as { code, joined, createdAt }. It
+// works until the owner turns it off, and no more like it can be made.
+const sharedRef = () => getFirestore().doc("settings/invite");
+
+const MAX_NAME_LENGTH = 60;
 
 // A user id that has passed requireMember. countReading takes only these, so
 // nothing can call Claude without the check.
@@ -35,19 +41,43 @@ function isOwner(uid: string): boolean {
 
 function parseCode(data: unknown): string {
   const { code } = (data ?? {}) as Record<string, unknown>;
-  return typeof code === "string" ? code : "";
+  return typeof code === "string" && /^[0-9a-f]{24}$/.test(code) ? code : "";
 }
 
-// Lets the invite page say that a link is old before someone fills in the form.
-export const checkInvite = onCall({ maxInstances: 5 }, async (request): Promise<{ valid: boolean }> => {
-  const code = parseCode(request.data);
-  if (!code) return { valid: false };
-  const invite = await inviteRef().get();
-  return { valid: invite.get("code") === code };
-});
+// Lets the invite page say that a link is old or used before someone fills in
+// the form.
+export const checkInvite = onCall(
+  { maxInstances: 5 },
+  async (request): Promise<{ valid: boolean; used: boolean }> => {
+    const code = parseCode(request.data);
+    if (!code) return { valid: false, used: false };
+    const [invite, shared] = await getFirestore().getAll(invites().doc(code), sharedRef());
+    const used = invite.get("uid") !== undefined;
+    return { valid: (invite.exists && !used) || shared.get("code") === code, used };
+  },
+);
 
-// Makes the logged-in person a member, if they were here before invites, own
-// the site or have the current code. The site then refreshes their token.
+// Uses up a link. False if it doesn't work.
+async function useInvite(code: string, uid: string): Promise<boolean> {
+  return getFirestore().runTransaction(async (tx) => {
+    const ref = invites().doc(code);
+    const [invite, shared] = await tx.getAll(ref, sharedRef());
+    if (invite.exists) {
+      const usedBy = invite.get("uid");
+      if (usedBy === undefined) tx.update(ref, { uid, joinedAt: FieldValue.serverTimestamp() });
+      // The same person can try again if something failed after this step.
+      return usedBy === undefined || usedBy === uid;
+    }
+    if (shared.get("code") !== code) return false;
+    tx.update(sharedRef(), { joined: FieldValue.increment(1) });
+    return true;
+  });
+}
+
+const isEarly = (user: UserRecord) => Date.parse(user.metadata.creationTime) < INVITES_BEGAN;
+
+// Makes the logged-in person a member, if they have a working link, were here
+// before invites or own the site. The site then refreshes their token.
 export const join = onCall({ maxInstances: 5 }, async (request): Promise<{ joined: boolean }> => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Please log in first.");
@@ -57,25 +87,69 @@ export const join = onCall({ maxInstances: 5 }, async (request): Promise<{ joine
   if (user.customClaims?.member === true) return { joined: true };
 
   const owner = isOwner(uid);
-  if (!owner && Date.parse(user.metadata.creationTime) >= INVITES_BEGAN) {
+  if (!owner) {
     const code = parseCode(request.data);
-    const accepted = code !== "" && await getFirestore().runTransaction(async (tx) => {
-      const invite = await tx.get(inviteRef());
-      if (invite.get("code") !== code) return false;
-      tx.update(inviteRef(), { joined: FieldValue.increment(1) });
-      return true;
-    });
-    if (!accepted) return { joined: false };
+    const invited = code !== "" && await useInvite(code, uid);
+    if (!invited && !isEarly(user)) return { joined: false };
   }
   await getAuth().setCustomUserClaims(uid, { ...user.customClaims, member: true, ...(owner && { owner }) });
   return { joined: true };
 });
 
-type Invite = { code: string; joined: number; createdAt: number };
+type Invites = {
+  // Links that nobody has used yet, newest first.
+  waiting: { code: string; name: string; createdAt: number }[];
+  shared: { code: string; joined: number } | null;
+  // Every member but the owner, newest first. `name` is what the owner called
+  // their link. The others used the shared link or were here before invites.
+  people: { uid: string; name?: string; email: string; joinedAt: number; via: "link" | "shared" | "early" }[];
+};
 
-// For the owner: "get" reads the current invite, "new" replaces it, which
-// stops the old link, and "off" stops it without a replacement.
-export const manageInvite = onCall({ maxInstances: 5 }, async (request): Promise<{ invite: Invite | null }> => {
+async function listMembers(): Promise<UserRecord[]> {
+  const members: UserRecord[] = [];
+  let pageToken: string | undefined;
+  do {
+    const page = await getAuth().listUsers(1000, pageToken);
+    members.push(...page.users.filter(({ uid, customClaims }) => customClaims?.member === true && !isOwner(uid)));
+    pageToken = page.pageToken;
+  } while (pageToken);
+  return members;
+}
+
+async function listInvites(): Promise<Invites> {
+  const [{ docs }, shared, members] = await Promise.all([invites().get(), sharedRef().get(), listMembers()]);
+  const time = (doc: DocumentSnapshot, field: string) => (doc.get(field) as Timestamp).toMillis();
+  const usedBy = new Map(docs.map((doc) => [doc.get("uid") as string | undefined, doc]));
+
+  return {
+    waiting: docs
+      .filter((doc) => doc.get("uid") === undefined)
+      .map((doc) => ({ code: doc.id, name: doc.get("name") as string, createdAt: time(doc, "createdAt") }))
+      .sort((a, b) => b.createdAt - a.createdAt),
+    shared: shared.exists ? { code: shared.get("code"), joined: shared.get("joined") } : null,
+    people: members
+      .map((user) => {
+        const { uid, email = "", metadata } = user;
+        const invite = usedBy.get(uid);
+        return invite
+          ? { uid, email, name: invite.get("name") as string, joinedAt: time(invite, "joinedAt"), via: "link" as const }
+          : { uid, email, joinedAt: Date.parse(metadata.creationTime), via: isEarly(user) ? "early" as const : "shared" as const };
+      })
+      .sort((a, b) => b.joinedAt - a.joinedAt),
+  };
+}
+
+function parseName(value: unknown): string {
+  const name = typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+  if (!name || name.length > MAX_NAME_LENGTH) {
+    throw new HttpsError("invalid-argument", "Please say who the link is for.");
+  }
+  return name;
+}
+
+// For the owner: "new" makes a link for the person called `name`, "off" stops
+// the link with `code`, and both answer with the whole list, as "get" does.
+export const manageInvite = onCall({ maxInstances: 5 }, async (request): Promise<Invites> => {
   const uid = requireMember(request);
   if (!isOwner(uid)) {
     throw new HttpsError("permission-denied", "Only the owner of the site can do that.");
@@ -86,23 +160,24 @@ export const manageInvite = onCall({ maxInstances: 5 }, async (request): Promise
     await getAuth().setCustomUserClaims(uid, { member: true, owner: true });
   }
 
-  const { action } = (request.data ?? {}) as Record<string, unknown>;
+  const { action, name } = (request.data ?? {}) as Record<string, unknown>;
   if (action === "new") {
-    const code = randomBytes(12).toString("hex");
-    await inviteRef().set({ code, joined: 0, createdAt: FieldValue.serverTimestamp() });
+    await invites().doc(randomBytes(12).toString("hex")).create({
+      name: parseName(name),
+      createdAt: FieldValue.serverTimestamp(),
+    });
   } else if (action === "off") {
-    await inviteRef().delete();
+    const code = parseCode(request.data);
+    if (!code) throw new HttpsError("invalid-argument", "That isn't an invite.");
+    await getFirestore().runTransaction(async (tx) => {
+      const ref = invites().doc(code);
+      const [invite, shared] = await tx.getAll(ref, sharedRef());
+      // A used link stays, because it says who joined.
+      if (invite.exists && invite.get("uid") === undefined) tx.delete(ref);
+      if (shared.get("code") === code) tx.delete(sharedRef());
+    });
   } else if (action !== "get") {
     throw new HttpsError("invalid-argument", "That isn't something you can do to an invite.");
   }
-
-  const invite = await inviteRef().get();
-  if (!invite.exists) return { invite: null };
-  return {
-    invite: {
-      code: invite.get("code"),
-      joined: invite.get("joined"),
-      createdAt: (invite.get("createdAt") as Timestamp).toMillis(),
-    },
-  };
+  return listInvites();
 });

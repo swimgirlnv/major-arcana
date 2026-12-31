@@ -5,13 +5,13 @@ import Doorway from './Doorway';
 
 // Where an invite link leads.
 function Join({ code }: { code: string }) {
-  const [status, setStatus] = useState<'checking' | 'valid' | 'old'>('checking');
+  const [status, setStatus] = useState<'checking' | 'valid' | 'used' | 'old'>('checking');
   const [isLogin, setIsLogin] = useState(false);
 
   useEffect(() => {
     let current = true;
     checkInvite({ code })
-      .then(({ data }) => current && setStatus(data.valid ? 'valid' : 'old'))
+      .then(({ data }) => current && setStatus(data.valid ? 'valid' : data.used ? 'used' : 'old'))
       .catch((error) => {
         console.error(error);
         // The code is checked again when they join.
@@ -24,6 +24,16 @@ function Join({ code }: { code: string }) {
 
   if (status === 'checking') {
     return <Doorway title="You're invited!" cards={[6, 0, 19]}><p role="status">Checking your invite...</p></Doorway>;
+  }
+
+  // Often the person it was for, back again from the same message.
+  if (status === 'used') {
+    return (
+      <Doorway title="Welcome back!" cards={[6, 0, 19]}>
+        <p>This invite has been used. If that was you, log in here. If not, ask your friend for a link of your own.</p>
+        <AccountForm />
+      </Doorway>
+    );
   }
 
   if (status === 'old') {

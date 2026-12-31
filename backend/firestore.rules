@@ -155,7 +155,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // Everything else, such as readingCounts and the invite, is for the backend only.
+    // Everything else, such as readingCounts and the invites, is for the backend only.
     match /{document=**} {
       allow read, write: if false;
     }
