@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { auth } from "../firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { readShareLink } from "./mySpreads";
 import "./Login.css";
 
 const Login: React.FC = () => {
@@ -9,13 +10,16 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
+  const { pathname, hash } = useLocation();
+  const isShared = pathname === "/build" && readShareLink(hash) !== undefined;
 
   const handleAuth = async () => {
     try {
       await (isLogin
         ? signInWithEmailAndPassword(auth, email, password)
         : createUserWithEmailAndPassword(auth, email, password));
-      navigate("/"); // Redirect to the home page
+      // A friend's link opens the spread. Everyone else goes to the home page.
+      if (!isShared) navigate("/");
     } catch (error) {
       console.error("Authentication Error:", error);
       alert("Authentication failed. Please try again.");
@@ -26,6 +30,7 @@ const Login: React.FC = () => {
     <div className="login-wrap-wrapper">
       <div className="login-wrapper">
         <h1>Welcome to Major Arcana!</h1>
+        {isShared && <div><strong>A friend shared a tarot spread with you. Log in or sign up to open it.</strong></div>}
         <div>
           This site is currently only open for use by a select group of initiates, who may log in using their email.
         </div>

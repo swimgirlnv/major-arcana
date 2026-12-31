@@ -59,6 +59,8 @@ On `/photo`, people take a picture of a spread they laid out themselves. `readSp
 
 On `/build`, people name a spread, write what each card stands for, find each card with a search (`src/cardSearch.ts`) and choose upright or reversed. `getReading` reads it as the `custom` spread, and the journal saves it like any other. Deploy the functions before the site, or these readings will fail.
 
+People can save a spread's name and what each card stands for, at `users/{uid}/spreads/{id}` in Firestore. Deploy the rules before the site, or saving will fail. A shared spread isn't stored for others to read: the link carries it after the `#` (`src/mySpreads.ts`), and never includes the question or cards.
+
 ## The card of the day
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
