@@ -35,9 +35,31 @@ firebase functions:secrets:set ANTHROPIC_API_KEY
 firebase deploy --only functions,firestore
 ```
 
-`backend/functions/src/allowance.ts` limits calls to Claude to 20 a day for each account and 200 a day in total, starting over at midnight UTC. A reading is one call, finding the cards in a photo is another, and so are each follow-up question and the day's horoscope. If Claude doesn't answer, the person gets that one back.
+The backend also needs the two Stripe keys described in the next section, or this command stops and asks for them.
 
-`getAllowance` tells the site how many are left, for the top bar, the profile page (`/profile`) and the reading buttons. Deploy the functions before the site, or the number won't show.
+## Readings and payments
+
+Everyone has a number of readings a month, from their level. `backend/functions/src/levels.ts` holds the prices and amounts, and is the one place to change them. The names and card pictures are in `major-arcana-frontend/src/levels.ts`.
+
+| Level | Price | Readings a month |
+| --- | --- | --- |
+| The Fool | Free | 22 |
+| The Empress | $3 a month | 56 |
+| The Chariot | $7 a month | 156 |
+| The World | $78 a year | 156 |
+
+A reading is one call to Claude, finding the cards in a photo is another, and so are each follow-up question and the day's horoscope. If Claude doesn't answer, the person gets that one back. `spendReading` in `allowance.ts` does the counting. Months start at midnight Pacific time. People on the free level also share 200 readings a day (UTC), to limit what a crowd of new accounts can cost.
+
+Stripe takes the payments on its own pages. `billing.ts` creates the products, prices and the "Change or cancel" page in Stripe the first time someone goes to pay. When a price changes, people who already pay keep the old one until they switch. Stripe tells `stripeWebhook` about each change, and the result is kept in Firestore at `memberships/{uid}`, which only the backend can reach. If a renewal can't be charged, the person is on the free level until they fix it.
+
+To set it up, start with a Stripe sandbox and its test keys, try it with the card number 4242 4242 4242 4242, then do the same with the live keys:
+
+1. In Stripe, open Workbench > API keys and copy the secret key. In `backend`, run `firebase functions:secrets:set STRIPE_SECRET_KEY` and paste it there.
+2. In Stripe, open Workbench > Webhooks and add a destination for `https://us-central1-major-arcana-68c17.cloudfunctions.net/stripeWebhook` with the events `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. Copy its signing secret, and store it with `firebase functions:secrets:set STRIPE_WEBHOOK_SECRET`.
+3. In Stripe's billing settings, set subscriptions to cancel when every retry of a failed payment has failed.
+4. Deploy the functions, then the site.
+
+To give someone their money back, refund the payment and cancel the subscription in Stripe. A refund alone doesn't end the level.
 
 ## Invites
 
@@ -53,13 +75,13 @@ To say who the owner is, create `backend/functions/.env.<project id>`, which Git
 OWNER_UID=the account's User UID, from Firebase console > Authentication > Users
 ```
 
-Deploy from a folder that has this file, or nobody will be able to make links. To remove someone, disable their account in Firebase console > Authentication; it stops working within an hour.
+Deploy from a folder that has this file, or nobody will be able to make links. To remove someone, disable their account in Firebase console > Authentication; it stops working within an hour. If they pay for a level, cancel it in Stripe too.
 
 ## Profiles
 
 On `/profile` people change their name, email and password (`major-arcana-frontend/src/account.ts`, after asking for the password again). The name is the account's display name in Firebase Authentication, with a copy in the birth details. A new email only takes effect when the person opens the link sent to it; the words of that message are in Firebase console > Authentication > Templates. Everything is stored under the account's User UID, so a new email changes nothing else.
 
-`deleteAccount` (`backend/functions/src/account.ts`) deletes an account and everything under `users/{uid}`. It refuses the owner's account. Anything new that belongs to a person should go under `users/{uid}` too, so that it's deleted with the rest.
+`deleteAccount` (`backend/functions/src/account.ts`) deletes an account, everything under `users/{uid}` and the person's Stripe customer, which cancels their level. It refuses the owner's account. Anything new that belongs to a person should go under `users/{uid}` too, so that it's deleted with the rest.
 
 ## Add a spread
 
@@ -105,7 +127,7 @@ Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in t
 
 The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astrology`, which only that person can reach. The site works out the chart in the browser (`major-arcana-frontend/src/astrology.ts`, with the astronomy-engine package) and sends the backend only the names of signs, planets and the angles between them. Birth dates, times and places never go to Claude.
 
-`getHoroscope` writes one horoscope a day for each person, saved at `users/{uid}/horoscopes/{date}`. It counts toward the same daily limits as readings.
+`getHoroscope` writes one horoscope a day for each person, saved at `users/{uid}/horoscopes/{date}`. It uses up one reading.
 
 The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
 

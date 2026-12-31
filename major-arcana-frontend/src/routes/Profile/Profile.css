@@ -37,7 +37,7 @@
 
 .profile-deck {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(11, 1fr);
   gap: clamp(4px, 1.4vw, 10px);
   width: 100%;
 }
@@ -93,6 +93,104 @@
   min-height: 44px;
 }
 
-.account-row [role='status']:empty {
+
+.profile-panel.thanks {
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.levels {
+  padding: 24px 0;
+}
+
+.level-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 18px 28px;
+  border: var(--outline);
+  border-radius: 32px;
+  box-shadow: var(--lift);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.level.classics { background: var(--paper); }
+.level.fun { background: var(--avocado); }
+.level.love { background: var(--peach); }
+.level.soul { background: var(--mint); }
+
+.level img {
+  width: min(100%, 170px);
+  margin-bottom: 8px;
+  border-radius: 12px;
+}
+
+.level h3 {
+  font-size: 1.6rem;
+}
+
+.level :is(.groovy-button, .level-current) {
+  margin-top: auto;
+}
+
+.level .groovy-button {
+  padding-inline: 16px;
+}
+
+.level-current {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.level-notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 60ch;
+  margin: 32px auto 0;
+  text-align: center;
+}
+
+.level-notes p:empty {
   display: none;
+}
+
+@media (max-width: 960px) {
+  .level-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .level-list {
+    gap: 14px;
+  }
+
+  .level {
+    padding: 16px 10px 20px;
+    border-radius: 24px;
+  }
+
+  .level h3 {
+    font-size: 1.3rem;
+  }
+
+  .level .groovy-button {
+    padding-inline: 10px;
+    font-size: 0.95rem;
+  }
 }

@@ -183,7 +183,7 @@ function Account({ name, onName, isOwner, onLogout }: Props) {
           >
             <p>
               This deletes your account and everything you saved. It can't be undone,
-              and you'd need a new invite to come back.
+              and you'd need a new invite to come back. A paid level ends right away, without a refund.
             </p>
             <CurrentPassword />
           </Row>
