@@ -1,6 +1,7 @@
 import React from "react";
 import "./Home.css";
 import { useNavigate } from "react-router-dom";
+import CardOfTheDay from "./CardOfTheDay";
 import Tile from "./SiteComponents/Tile";
 import logo from "./assets/logo.webp";
 
@@ -27,6 +28,8 @@ const Home: React.FC<Props> = ({ userName }) => {
           </div>
         </div>
       </div>
+
+      <CardOfTheDay />
 
       <div className="page-body" id="services">
         <h2 className="section-title">Pick your path</h2>
