@@ -1,0 +1,26 @@
+// What the card of the day says, by card id. Written here rather than by
+// Claude, so the card is instant and doesn't use up a reading.
+export const DAILY_MESSAGES: { upright: string; reversed: string }[] = [
+  { upright: "Say yes to one thing you'd normally overthink. Beginners get the best stories.", reversed: "Leap if you like, but look first. Check one detail before you jump in today." },
+  { upright: "You already have what you need. Pick one idea and make it real before the day ends.", reversed: "Your energy is scattered in ten directions. Choose one trick and do it well." },
+  { upright: "Your gut knows something your to-do list doesn't. Get quiet for five minutes and listen.", reversed: "You've been talking over your own intuition. Notice the thing you keep brushing aside." },
+  { upright: "Tend to something today: a plant, a friend, a half-made project. It will grow.", reversed: "You can't pour from an empty cup. Do one kind thing for yourself before anyone else." },
+  { upright: "Take the wheel. A small plan this morning saves a lot of fuss tonight.", reversed: "Loosen your grip. Something will go better today if you don't try to run it." },
+  { upright: "Ask someone who's been there. Old wisdom fits a new problem today.", reversed: "Question a rule you've been following on autopilot. It may not be yours." },
+  { upright: "Choose with your whole heart. The people who light you up deserve your time today.", reversed: "Something feels out of tune. An honest little conversation could bring it back in key." },
+  { upright: "Eyes ahead and foot down. Finish the thing you've been circling.", reversed: "Going faster won't help if you're pointed the wrong way. Stop and check your map." },
+  { upright: "Gentle is powerful. Meet the roaring thing with a soft voice and steady hands.", reversed: "Go easy on yourself. Resting your courage isn't the same as losing it." },
+  { upright: "Take some time alone on purpose. The answer is easier to hear without company.", reversed: "You've been in the cave a while. Send one message and let somebody in." },
+  { upright: "Things are turning in a new direction. Stay loose and ride along with the surprise.", reversed: "Stuck in a loop? Change one tiny habit and see what else starts to move." },
+  { upright: "Be fair and be clear today, with yourself as well. The truth will do the heavy lifting.", reversed: "Something isn't balanced. Own your part of it, and leave the rest where it belongs." },
+  { upright: "Pause and look at it upside down. The delay is showing you something.", reversed: "You've waited long enough. Make a small decision and get your feet back on the ground." },
+  { upright: "Let one old thing go today, and enjoy the space it leaves behind.", reversed: "You're holding a door that wants to close. What would it take to let go of the handle?" },
+  { upright: "A little of this, a little of that. Today goes best at a mellow, even pace.", reversed: "Something has tipped too far. Find the one thing to have less of today." },
+  { upright: "Notice what has a hold on you. Naming the craving takes away half its charm.", reversed: "A chain is coming loose. Celebrate one habit that no longer runs the show." },
+  { upright: "If a plan falls apart today, let it. What's still standing is worth building on.", reversed: "You feel the wobble already. Fix the small crack now, while it's still small." },
+  { upright: "Make a wish and mean it. Something hopeful is closer than it looks.", reversed: "Your light is dimmed, not gone. Do one thing that used to make you feel sparkly." },
+  { upright: "Not everything is clear yet, and that's fine. Follow the odd little hints.", reversed: "The fog is lifting. A worry looks smaller today than it did last night." },
+  { upright: "Shine without apologizing. Go outside, laugh loudly and share the good news.", reversed: "The sun is still there behind the clouds. Look for one small, silly joy." },
+  { upright: "You're being called to something. Answer it, and forgive yourself for taking your time.", reversed: "Turn down your inner critic. You've learned the lesson and can stop retaking the test." },
+  { upright: "Take a bow. Notice what you've finished before you rush to the next thing.", reversed: "You're nearly there. Tie up one loose end today and feel the click." },
+];
