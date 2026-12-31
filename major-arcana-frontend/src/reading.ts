@@ -2,6 +2,7 @@ import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
 import type { FollowUp, NewEntry } from './journal';
+import type { Match } from './match';
 import type { Moon } from './moon';
 import { getReadingSigns, ReadingSigns } from './profile';
 import { DEFAULT_READER, ReaderKey } from './readers';
@@ -13,6 +14,8 @@ type ReadingRequest = {
   positions?: string[];
   // What the person called their "custom" spread.
   name?: string;
+  // The two charts compared. Only the "cosmicMatch" spread sends this.
+  match?: Match;
   question?: string;
   reader: ReaderKey;
 };

@@ -140,7 +140,7 @@ function Astrology() {
                 }}
               />
             </div>
-            <Onward title="Take it to the cards" stops={[spreadStop('sunMoonRising'), spreadStop('moonlight'), JOURNAL]} />
+            <Onward title="Take it to the cards" stops={[spreadStop('cosmicMatch'), spreadStop('sunMoonRising'), JOURNAL]} />
           </>
         )}
       </div>
