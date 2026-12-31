@@ -1,5 +1,6 @@
 import { VisuallyHidden } from '@chakra-ui/react';
 import { usePageTitle } from '../../pageTitle';
+import { ALL_SPREADS } from '../../spreads';
 import './About.css';
 import logo from '../../assets/logo.webp';
 
@@ -38,6 +39,23 @@ return (
         readings with reversed cards, as well as including more tarot spreads and creating a journal element that allows users 
         to both save the spread/interprestation combo and write about their Tarot experience. Overall, Major Arcana is a 
         culmination of my computer science skills gained at Brown.
+        </p>
+      </section>
+      <section className="prose">
+        <h2>How It Has Grown</h2>
+        <p>
+        That was the story when Major Arcana was just getting started. Since then, the features on that list have all
+        arrived: readings with reversed cards, {ALL_SPREADS.length} spreads to choose from, and a journal where you can save your readings and
+        write about them.
+        </p>
+        <p>
+        The readings have changed too. They are now written by Claude, Anthropic's AI, instead of GPT3. You can bring your own
+        question, pick one of four readers, each with their own voice, and ask follow-up questions when you want to know more.
+        </p>
+        <p>
+        And some things weren't on the list at all. There is a card of the day, a painted deck, birth charts and
+        horoscopes, a Cosmic Match for two, and a way to get a reading from a photo of your own cards. The idea is still the
+        same one from 2022: tarot for the modern mystic, whenever you have a minute.
         </p>
       </section>
       </div>
