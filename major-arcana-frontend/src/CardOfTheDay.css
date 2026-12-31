@@ -78,6 +78,7 @@
 }
 
 .daily-card .reversed-label {
+  margin-bottom: 8px;
   background: var(--mint);
 }
 
@@ -156,7 +157,6 @@
     text-align: center;
   }
 
-  .daily-card-text .card-title,
   .daily-card-streak ol {
     justify-content: center;
   }
