@@ -1,0 +1,71 @@
+import { CARDS, TarotCardInfo } from './cards';
+import { drawMinorCard, Suit } from './minorCardArt';
+
+// The Minor Arcana. The site deals only the Major Arcana, so these turn up only
+// in photos of people's own spreads. Ids carry on from cards.ts, and must match
+// backend/functions/src/cards.ts.
+const MINOR_CARDS: { id: number; suit: Suit; rank: string; name: string; upright: string; reverse: string }[] = [
+  { id: 22, suit: "Wands", rank: "Ace", name: "Ace of Wands", upright: "Inspiration, spark, new venture", reverse: "Delays, false start, lack of drive" },
+  { id: 23, suit: "Wands", rank: "Two", name: "Two of Wands", upright: "Planning, choices, bold vision", reverse: "Fear of change, playing safe, indecision" },
+  { id: 24, suit: "Wands", rank: "Three", name: "Three of Wands", upright: "Expansion, foresight, progress", reverse: "Setbacks, delays, short sight" },
+  { id: 25, suit: "Wands", rank: "Four", name: "Four of Wands", upright: "Celebration, home, harmony", reverse: "Tension at home, instability, postponed joy" },
+  { id: 26, suit: "Wands", rank: "Five", name: "Five of Wands", upright: "Competition, clashing ideas, tension", reverse: "Truce, avoided conflict, common ground" },
+  { id: 27, suit: "Wands", rank: "Six", name: "Six of Wands", upright: "Victory, recognition, confidence", reverse: "Self-doubt, fall from favor, pride" },
+  { id: 28, suit: "Wands", rank: "Seven", name: "Seven of Wands", upright: "Standing your ground, courage, persistence", reverse: "Overwhelm, giving up, defensiveness" },
+  { id: 29, suit: "Wands", rank: "Eight", name: "Eight of Wands", upright: "Speed, momentum, news", reverse: "Delays, haste, mixed signals" },
+  { id: 30, suit: "Wands", rank: "Nine", name: "Nine of Wands", upright: "Resilience, boundaries, last stand", reverse: "Exhaustion, stubbornness, paranoia" },
+  { id: 31, suit: "Wands", rank: "Ten", name: "Ten of Wands", upright: "Burden, duty, hard work", reverse: "Letting go, delegating, burnout" },
+  { id: 32, suit: "Wands", rank: "Page", name: "Page of Wands", upright: "Curiosity, adventure, fresh ideas", reverse: "Restlessness, false starts, lack of direction" },
+  { id: 33, suit: "Wands", rank: "Knight", name: "Knight of Wands", upright: "Passion, daring, action", reverse: "Recklessness, impatience, scattered energy" },
+  { id: 34, suit: "Wands", rank: "Queen", name: "Queen of Wands", upright: "Confidence, warmth, determination", reverse: "Jealousy, insecurity, demanding" },
+  { id: 35, suit: "Wands", rank: "King", name: "King of Wands", upright: "Leadership, vision, boldness", reverse: "Impulsiveness, arrogance, unrealistic aims" },
+  { id: 36, suit: "Cups", rank: "Ace", name: "Ace of Cups", upright: "New love, open heart, compassion", reverse: "Blocked feelings, emptiness, self-love needed" },
+  { id: 37, suit: "Cups", rank: "Two", name: "Two of Cups", upright: "Partnership, mutual attraction, connection", reverse: "Imbalance, tension, breakup" },
+  { id: 38, suit: "Cups", rank: "Three", name: "Three of Cups", upright: "Friendship, community, celebration", reverse: "Overindulgence, gossip, isolation" },
+  { id: 39, suit: "Cups", rank: "Four", name: "Four of Cups", upright: "Contemplation, apathy, reevaluation", reverse: "New awareness, acceptance, moving on" },
+  { id: 40, suit: "Cups", rank: "Five", name: "Five of Cups", upright: "Loss, regret, grief", reverse: "Acceptance, healing, forgiveness" },
+  { id: 41, suit: "Cups", rank: "Six", name: "Six of Cups", upright: "Nostalgia, childhood, kindness", reverse: "Stuck in the past, growing up, letting go" },
+  { id: 42, suit: "Cups", rank: "Seven", name: "Seven of Cups", upright: "Choices, daydreams, illusion", reverse: "Clarity, focus, facing reality" },
+  { id: 43, suit: "Cups", rank: "Eight", name: "Eight of Cups", upright: "Walking away, seeking more, leaving behind", reverse: "Fear of change, drifting, staying too long" },
+  { id: 44, suit: "Cups", rank: "Nine", name: "Nine of Cups", upright: "Contentment, wishes granted, gratitude", reverse: "Dissatisfaction, greed, hollow success" },
+  { id: 45, suit: "Cups", rank: "Ten", name: "Ten of Cups", upright: "Happiness, family, fulfillment", reverse: "Disconnection, discord, broken ideals" },
+  { id: 46, suit: "Cups", rank: "Page", name: "Page of Cups", upright: "Creative spark, surprise, gentle message", reverse: "Moodiness, creative block, immaturity" },
+  { id: 47, suit: "Cups", rank: "Knight", name: "Knight of Cups", upright: "Romance, charm, following the heart", reverse: "Unrealistic hopes, jealousy, moodiness" },
+  { id: 48, suit: "Cups", rank: "Queen", name: "Queen of Cups", upright: "Compassion, care, intuition", reverse: "Codependence, insecurity, neglected self" },
+  { id: 49, suit: "Cups", rank: "King", name: "King of Cups", upright: "Emotional balance, diplomacy, calm", reverse: "Manipulation, volatility, coldness" },
+  { id: 50, suit: "Swords", rank: "Ace", name: "Ace of Swords", upright: "Clarity, breakthrough, truth", reverse: "Confusion, harsh words, clouded judgment" },
+  { id: 51, suit: "Swords", rank: "Two", name: "Two of Swords", upright: "Stalemate, hard choice, avoidance", reverse: "Indecision, overload, truth revealed" },
+  { id: 52, suit: "Swords", rank: "Three", name: "Three of Swords", upright: "Heartbreak, sorrow, painful truth", reverse: "Recovery, forgiveness, release" },
+  { id: 53, suit: "Swords", rank: "Four", name: "Four of Swords", upright: "Rest, recovery, contemplation", reverse: "Restlessness, burnout, stagnation" },
+  { id: 54, suit: "Swords", rank: "Five", name: "Five of Swords", upright: "Conflict, winning at a cost, tension", reverse: "Reconciliation, regret, making amends" },
+  { id: 55, suit: "Swords", rank: "Six", name: "Six of Swords", upright: "Transition, moving on, calmer waters", reverse: "Unfinished business, resistance, baggage" },
+  { id: 56, suit: "Swords", rank: "Seven", name: "Seven of Swords", upright: "Strategy, secrecy, deception", reverse: "Coming clean, conscience, being caught" },
+  { id: 57, suit: "Swords", rank: "Eight", name: "Eight of Swords", upright: "Feeling trapped, self-doubt, restriction", reverse: "Release, new perspective, freedom" },
+  { id: 58, suit: "Swords", rank: "Nine", name: "Nine of Swords", upright: "Anxiety, worry, sleepless nights", reverse: "Hope, reaching out, easing fears" },
+  { id: 59, suit: "Swords", rank: "Ten", name: "Ten of Swords", upright: "Painful ending, rock bottom, betrayal", reverse: "Recovery, survival, a new dawn" },
+  { id: 60, suit: "Swords", rank: "Page", name: "Page of Swords", upright: "Curiosity, vigilance, new ideas", reverse: "Gossip, haste, all talk" },
+  { id: 61, suit: "Swords", rank: "Knight", name: "Knight of Swords", upright: "Ambition, drive, quick thinking", reverse: "Impulsiveness, aggression, no direction" },
+  { id: 62, suit: "Swords", rank: "Queen", name: "Queen of Swords", upright: "Independence, honesty, clear boundaries", reverse: "Coldness, bitterness, harsh judgment" },
+  { id: 63, suit: "Swords", rank: "King", name: "King of Swords", upright: "Intellect, authority, fairness", reverse: "Misuse of power, manipulation, severity" },
+  { id: 64, suit: "Pentacles", rank: "Ace", name: "Ace of Pentacles", upright: "Opportunity, prosperity, solid start", reverse: "Missed chance, poor planning, scarcity" },
+  { id: 65, suit: "Pentacles", rank: "Two", name: "Two of Pentacles", upright: "Balance, juggling, adaptability", reverse: "Overcommitted, disorganized, off balance" },
+  { id: 66, suit: "Pentacles", rank: "Three", name: "Three of Pentacles", upright: "Teamwork, skill, learning", reverse: "Disharmony, poor work, lack of recognition" },
+  { id: 67, suit: "Pentacles", rank: "Four", name: "Four of Pentacles", upright: "Security, saving, control", reverse: "Greed, letting go, financial worry" },
+  { id: 68, suit: "Pentacles", rank: "Five", name: "Five of Pentacles", upright: "Hardship, worry, feeling left out", reverse: "Recovery, help arriving, improvement" },
+  { id: 69, suit: "Pentacles", rank: "Six", name: "Six of Pentacles", upright: "Generosity, giving and receiving, sharing", reverse: "Strings attached, debt, one-sided giving" },
+  { id: 70, suit: "Pentacles", rank: "Seven", name: "Seven of Pentacles", upright: "Patience, investment, long view", reverse: "Impatience, little reward, wasted effort" },
+  { id: 71, suit: "Pentacles", rank: "Eight", name: "Eight of Pentacles", upright: "Diligence, craft, mastery", reverse: "Perfectionism, boredom, shortcuts" },
+  { id: 72, suit: "Pentacles", rank: "Nine", name: "Nine of Pentacles", upright: "Independence, luxury, self-sufficiency", reverse: "Overwork, showing off, setbacks" },
+  { id: 73, suit: "Pentacles", rank: "Ten", name: "Ten of Pentacles", upright: "Legacy, family, lasting wealth", reverse: "Family disputes, short-term thinking, loss" },
+  { id: 74, suit: "Pentacles", rank: "Page", name: "Page of Pentacles", upright: "Ambition, study, new skill", reverse: "Procrastination, lack of progress, distraction" },
+  { id: 75, suit: "Pentacles", rank: "Knight", name: "Knight of Pentacles", upright: "Routine, reliability, hard work", reverse: "Boredom, stagnation, stubbornness" },
+  { id: 76, suit: "Pentacles", rank: "Queen", name: "Queen of Pentacles", upright: "Nurturing, practicality, comfort", reverse: "Work-life imbalance, smothering, self-neglect" },
+  { id: 77, suit: "Pentacles", rank: "King", name: "King of Pentacles", upright: "Abundance, security, steady leadership", reverse: "Materialism, stubbornness, poor choices" },
+];
+
+// Every card by its id. There are no pictures of the Minor Arcana, so theirs
+// are drawn from the rank and suit.
+export const ALL_CARDS: TarotCardInfo[] = [
+  ...CARDS,
+  ...MINOR_CARDS.map(({ suit, rank, ...card }) => ({ ...card, image: drawMinorCard(rank, suit) })),
+];

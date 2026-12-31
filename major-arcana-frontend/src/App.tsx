@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { auth } from "../firebase";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
@@ -8,6 +8,7 @@ import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
 import JournalEntry from './routes/Journal/JournalEntry';
 import About from './routes/About/About';
+import PhotoSpread from './routes/Photo/PhotoSpread';
 
 // Love Imports
 import Love from './routes/Love/Love';
@@ -27,6 +28,9 @@ import TrustYourGut from './routes/Daily/TrustYourGut';
 import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
 import Completionist from './routes/Career/Completionist';
+
+// Loaded only when opened, because the star chart maths is large.
+const Astrology = lazy(() => import('./routes/Astrology/Astrology'));
 
 function App() {
   // undefined until Firebase has checked for a saved login.
@@ -52,8 +56,10 @@ function App() {
             <Route path="/career" element={<Career />} />
             <Route path="/love" element={<Love />} />
             <Route path="/daily" element={<Daily />} />
+            <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/:id" element={<JournalEntry />} />
+            <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
             <Route path="/about" element={<About />} />
             <Route path="/HTF" element={<HTF />} />
             <Route path="/linearDay" element={<LinearDay />} />

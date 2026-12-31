@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FirebaseError } from 'firebase/app';
-import { httpsCallable } from 'firebase/functions';
 import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
-import { functions } from '../../firebase';
-import { drawCards } from '../cards';
+import { DrawnCard } from '../cards';
 import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
+import { errorText, getReading } from '../reading';
 import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
+import ShuffleRitual from './ShuffleRitual';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
@@ -24,25 +23,11 @@ type Props = {
   positions: string[];
 }
 
-type ReadingRequest = {
-  spread: string;
-  cards: { id: number; reversed: boolean }[];
-  question?: string;
-  reader: ReaderKey;
-};
-
-const getReading = httpsCallable<ReadingRequest, { reading: string }>(
-  functions,
-  'getReading',
-  { timeout: 120_000 },
-);
-
-// These errors carry a message that the backend wrote for the reader.
-const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhausted', 'functions/unavailable'];
-
 function Spread({ spread, title, description, heroClassName, backTo, positions }: Props) {
   const navigate = useNavigate();
-  const [cards] = useState(() => drawCards(positions.length));
+  // Empty until the person has shuffled and picked.
+  const [cards, setCards] = useState<DrawnCard[]>([]);
+  const cardsRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
   const [question, setQuestion] = useState('');
   const [reader, setReader] = useState<ReaderKey>(DEFAULT_READER);
@@ -51,6 +36,16 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
 
   const asked = { reader, ...(question.trim() && { question: question.trim() }) };
   const allRevealed = revealed.length === positions.length;
+
+  // The cards take the shuffle table's place, so bring them into view.
+  useEffect(() => {
+    if (!cards.length) return;
+    cardsRef.current?.focus({ preventScroll: true });
+    cardsRef.current?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }, [cards]);
 
   const handleReading = async () => {
     setStatus('loading');
@@ -61,11 +56,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
       setStatus('done');
     } catch (error) {
       console.error(error);
-      setReading(
-        error instanceof FirebaseError && READER_ERRORS.includes(error.code)
-          ? error.message
-          : 'Something went wrong. Please try again.',
-      );
+      setReading(errorText(error));
       setStatus('ready');
     }
   };
@@ -89,17 +80,21 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
         onReader={setReader}
         disabled={status !== 'ready'}
       />
-      <div className="content-box">
-        {cards.map((card, i) => (
-          <TarotCard
-            key={card.id}
-            header={positions[i]}
-            card={card}
-            onReveal={() => setRevealed((ids) => (ids.includes(card.id) ? ids : [...ids, card.id]))}
-          />
-        ))}
-      </div>
-      <div className="reading">
+      {!cards.length ? (
+        <ShuffleRitual positions={positions} onDeal={setCards} />
+      ) : (
+        <div className="content-box dealt" ref={cardsRef} tabIndex={-1} aria-label="Your cards" role="group">
+          {cards.map((card, i) => (
+            <TarotCard
+              key={card.id}
+              header={positions[i]}
+              card={card}
+              onReveal={() => setRevealed((ids) => (ids.includes(card.id) ? ids : [...ids, card.id]))}
+            />
+          ))}
+        </div>
+      )}
+      <div className="reading" hidden={!cards.length}>
         <Card maxW="lg" w="100%" boxShadow="none">
           <Button
             className="CotD"

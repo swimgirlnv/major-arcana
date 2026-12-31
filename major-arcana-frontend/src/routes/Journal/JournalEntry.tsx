@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CARDS } from '../../cards';
+import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
 import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
 import DeleteEntry from './DeleteEntry';
@@ -55,7 +55,7 @@ function JournalEntry() {
             )}
             <ol className="journal-cards">
               {entry.cards.map((card, i) => {
-                const { name, upright, reverse } = CARDS[card.id];
+                const { name, upright, reverse } = ALL_CARDS[card.id];
                 return (
                   <li key={card.id}>
                     <h2>{entry.positions[i]}</h2>

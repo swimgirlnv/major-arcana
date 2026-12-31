@@ -37,3 +37,31 @@
     text-align: center;
   }
 }
+
+.home-photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  max-width: 1114px;
+  margin: 56px auto 0;
+  padding: clamp(24px, 4vw, 36px);
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--mint);
+  box-shadow: var(--lift);
+}
+
+.home-photo > div {
+  flex: 1 1 300px;
+}
+
+.home-photo h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.home-photo p {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
