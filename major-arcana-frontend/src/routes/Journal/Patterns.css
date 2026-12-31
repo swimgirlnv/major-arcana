@@ -1,0 +1,265 @@
+.patterns-section {
+  margin-top: 72px;
+}
+
+.patterns-section .section-title {
+  margin-bottom: 14px;
+}
+
+.patterns-lead {
+  max-width: 60ch;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Read aloud by screen readers, but not shown. */
+.patterns-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The month */
+.patterns-month {
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 28px clamp(10px, 4vw, 36px) 32px;
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--bark);
+}
+
+.patterns-month-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.patterns-month-title .section-title {
+  margin-bottom: 0;
+}
+
+.patterns-month-title .groovy-button {
+  flex: none;
+  width: 48px;
+  padding: 0 0 6px;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.patterns-month-title .groovy-button:disabled {
+  opacity: 0.35;
+}
+
+.patterns-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 8px);
+}
+
+.patterns-weekday {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.patterns-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: clamp(74px, 14vw, 104px);
+  padding: 4px 2px 6px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 0.85rem;
+}
+
+button.patterns-day {
+  border-color: var(--bark);
+  background: var(--mint);
+  font-weight: 700;
+}
+
+button.patterns-day:hover,
+button.patterns-day[aria-pressed='true'] {
+  background: var(--gold);
+}
+
+.patterns-day img {
+  width: clamp(24px, 6vw, 40px);
+  aspect-ratio: 7 / 12;
+  margin-top: 2px;
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 0;
+  box-shadow: 0 1px 4px rgb(63 49 48 / 0.45);
+}
+
+.patterns-section img.reversed {
+  transform: rotate(180deg);
+}
+
+.patterns-more {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  min-width: 24px;
+  padding: 0 5px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.patterns-day-draws {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.patterns-day-draws h3 {
+  font-size: 1.3rem;
+}
+
+.patterns-day-draws ul {
+  list-style: none;
+}
+
+.patterns-day-draws li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Cards that keep coming back */
+.patterns-following {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.patterns-following li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 360px);
+  padding: 18px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.patterns-following img {
+  flex: none;
+  width: 98px;
+  height: 168px;
+  border-radius: 8px;
+  background: var(--cream);
+  box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
+}
+
+.patterns-following h3 {
+  font-size: 1.35rem;
+}
+
+.patterns-following p {
+  margin-top: 6px;
+}
+
+.patterns-following .patterns-count {
+  font-weight: 700;
+}
+
+.patterns-pair {
+  margin: 32px auto 0;
+}
+
+/* The balance of the elements */
+.patterns-elements {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.patterns-elements li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+}
+
+.patterns-elements h3 {
+  font-size: 1.25rem;
+}
+
+.patterns-elements p {
+  grid-column: 2;
+}
+
+.patterns-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 36px;
+}
+
+.patterns-bar > span {
+  flex: none;
+  height: 22px;
+  border-radius: 0 6px 6px 0;
+  background: var(--orange);
+}
+
+.patterns-bar strong {
+  position: relative;
+}
+
+/* The Major Arcana met so far */
+.patterns-met {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 20px 12px;
+  list-style: none;
+}
+
+.patterns-met li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.patterns-met img {
+  width: 70px;
+  height: 120px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
+}
+
+.patterns-met .unmet {
+  font-weight: 400;
+}
+
+.patterns-met .unmet img {
+  opacity: 0.45;
+}
