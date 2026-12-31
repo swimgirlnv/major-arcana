@@ -8,7 +8,7 @@ export default function FlipCardPrompt() {
   return isOpen ? (
     <div className="flip-prompt">
       <InfoIcon />
-      <span>Click on the Major Arcana cards to reveal their meanings, then click on "Get your reading!"</span>
+      <span>Swirl the deck, cut it and pick your cards. Then turn each one over to see its meaning, and press "Get your reading!"</span>
       <CloseButton aria-label="Hide the instructions" onClick={onClose} />
     </div>
   ) : (

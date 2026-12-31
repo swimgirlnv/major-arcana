@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
 import { functions } from '../../firebase';
-import { drawCards } from '../cards';
+import { DrawnCard } from '../cards';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
+import ShuffleRitual from './ShuffleRitual';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
@@ -33,12 +34,24 @@ const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhauste
 
 function Spread({ spread, title, description, heroClassName, backTo, positions }: Props) {
   const navigate = useNavigate();
-  const [cards] = useState(() => drawCards(positions.length));
+  // Empty until the person has shuffled and picked.
+  const [cards, setCards] = useState<DrawnCard[]>([]);
+  const cardsRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
   const [reading, setReading] = useState('');
   const [status, setStatus] = useState<'ready' | 'loading' | 'done'>('ready');
 
   const allRevealed = revealed.length === positions.length;
+
+  // The cards take the shuffle table's place, so bring them into view.
+  useEffect(() => {
+    if (!cards.length) return;
+    cardsRef.current?.focus({ preventScroll: true });
+    cardsRef.current?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }, [cards]);
 
   const handleReading = async () => {
     setStatus('loading');
@@ -70,17 +83,21 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
           <FlipCardPrompt />
         </div>
       </div>
-      <div className="content-box">
-        {cards.map((card, i) => (
-          <TarotCard
-            key={card.id}
-            header={positions[i]}
-            card={card}
-            onReveal={() => setRevealed((ids) => (ids.includes(card.id) ? ids : [...ids, card.id]))}
-          />
-        ))}
-      </div>
-      <div className="reading">
+      {!cards.length ? (
+        <ShuffleRitual positions={positions} onDeal={setCards} />
+      ) : (
+        <div className="content-box dealt" ref={cardsRef} tabIndex={-1} aria-label="Your cards" role="group">
+          {cards.map((card, i) => (
+            <TarotCard
+              key={card.id}
+              header={positions[i]}
+              card={card}
+              onReveal={() => setRevealed((ids) => (ids.includes(card.id) ? ids : [...ids, card.id]))}
+            />
+          ))}
+        </div>
+      )}
+      <div className="reading" hidden={!cards.length}>
         <Card maxW="lg" w="100%" boxShadow="none">
           <Button
             className="CotD"

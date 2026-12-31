@@ -1,0 +1,152 @@
+.ritual {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 32px 16px 72px;
+  text-align: center;
+}
+
+/* Tall enough for a long card heading, so the table stays put between steps. */
+.ritual-prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .ritual-prompt {
+    min-height: 136px;
+  }
+}
+
+/* It takes focus only to keep the keyboard's place, so it shows no ring. */
+.ritual-prompt h2:focus {
+  outline: none;
+}
+
+.ritual-prompt h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+}
+
+.ritual-prompt p {
+  margin-top: 6px;
+  font-size: 1.1rem;
+  text-wrap: balance;
+}
+
+.ritual-table {
+  position: relative;
+  /* Keeps the cards' stacking order inside the table. */
+  isolation: isolate;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 24px;
+  background: url(../assets/waves.webp) center / 900px;
+  box-shadow: var(--lift);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Swirling must not scroll the page. */
+.ritual-table.shuffle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.ritual-table.shuffle:active {
+  cursor: grabbing;
+}
+
+.ritual-card,
+.ritual-pile {
+  position: absolute;
+  top: calc(50% - var(--card-height) / 2);
+  left: calc(50% - var(--card-width) / 2);
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: 7px;
+}
+
+.ritual-card {
+  transition: transform 0.55s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.ritual-table.shuffle .ritual-card {
+  transition: none;
+  will-change: transform;
+}
+
+.ritual-card:disabled {
+  pointer-events: none;
+}
+
+.ritual-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: 0 2px 6px rgb(63 49 48 / 0.45);
+  transition: transform 0.2s ease;
+}
+
+.ritual-table.pick .ritual-card {
+  touch-action: manipulation;
+}
+
+.ritual-table.pick .ritual-card:focus-visible:not(.picked) img {
+  transform: translateY(-16px);
+}
+
+@media (hover: hover) {
+  .ritual-table.pick .ritual-card:hover:not(.picked) img {
+    transform: translateY(-16px);
+  }
+}
+
+.ritual-card.picked {
+  cursor: default;
+}
+
+.ritual-pile {
+  z-index: 30;
+  outline: 4px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color 0.15s ease;
+}
+
+.ritual-pile:hover,
+.ritual-pile:focus-visible {
+  outline-color: var(--cream);
+}
+
+.ritual-slot {
+  position: absolute;
+  top: calc(50% - 39.5px);
+  left: calc(50% - 23px);
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--bark);
+  border-radius: 6px;
+  background: rgb(251 243 225 / 0.8);
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+
+.ritual-slot.next {
+  border-style: solid;
+  background: var(--gold);
+}
+
+.ritual-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 102px;
+  margin-top: 26px;
+}
+
+.ritual-actions .text-link {
+  min-height: 44px;
+  padding: 0 12px;
+}
