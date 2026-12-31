@@ -1,0 +1,26 @@
+.back img.reversed {
+  transform: rotate(180deg);
+}
+
+.card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-family: var(--display, inherit);
+  font-size: 1.3rem;
+}
+
+.reversed-label {
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: var(--peach, #ff9e5f);
+  font-family: var(--chakra-fonts-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* The meaning for the way up that the card didn't land */
+.other-meaning {
+  opacity: 0.7;
+}

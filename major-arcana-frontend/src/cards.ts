@@ -6,6 +6,9 @@ export type TarotCardInfo = {
   image: string;
 };
 
+// A card as it was dealt.
+export type DrawnCard = TarotCardInfo & { reversed: boolean };
+
 export const CARD_BACK = "https://i.imgur.com/MyvuLmb.png";
 
 // A card's id is its position in this list, which must match
@@ -35,12 +38,12 @@ export const CARDS: TarotCardInfo[] = [
   { id: 21, name: "The World", upright: "Arriving, life, spontaneity", reverse: "Incompletion, emptiness, lack of closure", image: "https://i.imgur.com/gCj43zX.jpg" },
 ];
 
-// Draws `count` different cards at random.
-export function drawCards(count: number): TarotCardInfo[] {
+// Draws `count` different cards at random. Each is as likely to be reversed as upright.
+export function drawCards(count: number): DrawnCard[] {
   const deck = [...CARDS];
   for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  return deck.slice(0, count);
+  return deck.slice(0, count).map((card) => ({ ...card, reversed: Math.random() < 0.5 }));
 }

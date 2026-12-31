@@ -4,7 +4,7 @@ A tarot website with AI readings. The site is in `major-arcana-frontend` (React 
 
 ## Run it locally
 
-You need Node 22, Java 21 or newer (for the Firestore emulator) and the Firebase CLI (`npm install -g firebase-tools`).
+You need Node 22, Java 25 or newer (for the Firestore emulator) and the Firebase CLI (`npm install -g firebase-tools`).
 
 1. In `major-arcana-frontend`, copy `.env.example` to `.env`, fill it in, and set `VITE_USE_EMULATORS=true`.
 2. In `backend/functions`, create `.secret.local` with `ANTHROPIC_API_KEY=your-key`. Git ignores this file.
@@ -23,3 +23,7 @@ firebase deploy --only functions,firestore
 ```
 
 `backend/functions/src/index.ts` limits readings to 20 a day for each account and 200 a day in total.
+
+## The journal
+
+Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.

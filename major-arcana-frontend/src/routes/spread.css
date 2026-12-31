@@ -1,74 +1,181 @@
-.spread-page {
-  min-height: 100vh;
-  background-color: #f5f5f5;
-  position: relative;
+/* The heading. .page-hero in index.css sets the band and its wave stripes. */
+.spread-page,
+.LinearDayPage {
+  flex: 1;
 }
 
+.hero-container:has(.career-hero) { background: var(--turquoise); }
+.hero-container:has(.love-hero) { background: var(--peach); }
+
+.career-hero,
+.daily-hero,
+.love-hero {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.career-hero h1,
+.daily-hero h1,
+.love-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.career-hero > p,
+.daily-hero > p,
+.love-hero > p {
+  margin: 14px 0 22px;
+  font-size: 1.1rem;
+  text-wrap: pretty;
+}
+
+/* The cards */
 .content-box {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-evenly;
-  margin-top: 0px;
-  padding: 20px;
-}
-
-.morning {
-margin-top: 0px;
-}
-
-.reading {
-  display: flex;
   justify-content: center;
-  align-items: center; 
+  gap: 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+
+.content-box .chakra-card {
+  height: 100%;
+  overflow: hidden;
+  justify-content: flex-start;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: var(--lift);
+}
+
+.content-box .chakra-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 18px;
+  border-bottom: var(--outline);
+  background: var(--mint);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.content-box .chakra-card__body {
+  width: 100%;
+  padding: 0 22px 22px;
+}
+
+.content-box .chakra-card__body p + p {
+  margin-top: 8px;
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  max-width: 170px;
+  position: relative;
+  flex: none;
+  width: 190px;
+  height: 326px;
+  margin: 24px 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.card:not(.flip):hover {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bark);
+  box-shadow: 0 4px 12px rgb(63 49 48 / 0.35);
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.front img,
+.back img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 .clickable {
   cursor: pointer;
 }
 
-.card-container {
+/* The reading */
+.reading {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 100vh;
+  padding: 0 24px 72px;
 }
 
-.card {
-  width: 300px;
-  height: 400px;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: all 0.5s ease;
+.reading .chakra-card {
+  max-width: 720px;
+  background: transparent;
+  color: inherit;
 }
 
-.front,
-.back {
-  max-width: 175px;
-  height: 250px;
-  position: absolute;
-  backface-visibility: hidden;
+.reading .CotD {
+  align-self: center;
+  height: auto;
+  min-height: 54px;
+  padding: 12px 30px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: normal;
+  box-shadow: 4px 4px 0 var(--bark);
 }
 
-.front {
+.reading .CotD:hover {
+  background: var(--gold);
+}
+
+.reading .CotD:disabled,
+.reading .CotD:disabled:hover {
+  background: var(--paper);
+  opacity: 0.75;
+  box-shadow: none;
+}
+
+.reading .chakra-card__body {
+  margin-top: 28px;
+  padding: 28px clamp(20px, 5vw, 40px);
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  box-shadow: var(--lift);
+}
+
+.reading .chakra-card__body:empty {
+  display: none;
+}
+
+.save-reading {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-}
-
-.back {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: rotateY(180deg);
-}
-
-.flip {
-  transform: rotateY(180deg);
+  gap: 12px;
+  margin-top: 32px;
+  text-align: center;
 }

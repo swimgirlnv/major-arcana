@@ -1,39 +1,28 @@
 import './TopBar.css';
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ChevronDownIcon } from '@chakra-ui/icons';
+import { Menu, MenuButton, MenuList, MenuItem } from '@chakra-ui/react'
 
-import {
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Button,
-} from '@chakra-ui/react'
+const CATEGORIES = ['Career', 'Daily', 'Love'];
 
 function TarotSpreads() {
-
- let navigate = useNavigate();
-
-  const handleCareer = () => {
-      navigate("/Career");
-  }
-
-  const handleDaily = () => {
-      navigate("/Daily");
-  }
-
-  const handleLove = () => {
-      navigate("/Love");
-  }
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isActive = CATEGORIES.some((name) => pathname.toLowerCase() === `/${name.toLowerCase()}`);
 
   return (
-        <Menu>
-        <MenuButton as={Button} variant="primary" fontSize="xl"  _hover={{color: 'white', background:'#275c7b'}}>Tarot Spreads</MenuButton>
-          <MenuList>
-            <MenuItem className="Career" onClick={handleCareer}>Career</MenuItem>
-            <MenuItem className="Daily" onClick={handleDaily}>Daily</MenuItem>
-            <MenuItem className="Love" onClick={handleLove}>Love</MenuItem>
-          </MenuList>
-        </Menu>
+    <Menu>
+      <MenuButton className={`nav-link ${isActive ? 'active' : ''}`}>
+        Tarot Spreads <ChevronDownIcon />
+      </MenuButton>
+      <MenuList className="spreads-menu">
+        {CATEGORIES.map((name) => (
+          <MenuItem key={name} className={name.toLowerCase()} onClick={() => navigate(`/${name.toLowerCase()}`)}>
+            {name}
+          </MenuItem>
+        ))}
+      </MenuList>
+    </Menu>
   );
 }
 

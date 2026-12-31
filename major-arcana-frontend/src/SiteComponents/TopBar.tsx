@@ -1,25 +1,7 @@
 import './TopBar.css';
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import TarotSpreads from './TarotSpreads';
-import {Button} from '@chakra-ui/react';
-import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
-
-const brandPrimary = defineStyle({
-  background: 'orange.500',
-  color: 'white',
-  fontFamily: 'serif',
-  fontWeight: 'normal',
-
-  // let's also provide dark mode alternatives
-  _dark: {
-    background: 'orange.300',
-    color: 'orange.800',
-  }
-})
-
-export const buttonTheme = defineStyleConfig({
-  variants: { brandPrimary },
-})
+import logo from '../assets/logo.webp';
 
 type Props = {
   userName?: string,
@@ -27,47 +9,18 @@ type Props = {
   onLogout: () => void
 }
 
-function TopBar(props: Props) {
-
- let navigate = useNavigate();
-
-  const handleJournal = () => {
-        navigate("/Journal");
-    }
-  
-  const handleAbout = () => {
-      navigate("/About");
-  }
-
+function TopBar({ onLogout }: Props) {
   return (
-        <div className="top-bar">
-          <div className='sizing-div'>
-            <Button variant="brandPrimary" color="#275c7b" fontSize="xl" 
-            onClick={() => navigate("/")}
-            _hover={{color: 'white', background:'#275c7b'}}
-            >Home</Button>
-          </div>
-          <div className='sizing-div'>
-            <Button variant="brandPrimary" color="#275c7b" fontSize="xl" 
-            onClick={() => navigate("/Tips")} _hover={{color: 'white', background:'#275c7b'}}>Tarot Tips</Button>
-          </div>
-          <div className='sizing-div'>
-            <Button variant="brandPrimary" color="#275c7b" ><TarotSpreads /></Button>
-          </div>
-          <div className='sizing-div'>
-            <Button variant="brandPrimary" color="#275c7b" fontSize="xl" 
-            onClick={handleJournal} _hover={{color: 'white', background:'#275c7b'}}>Journal</Button>
-          </div>
-          <div className='sizing-div'>
-            <Button variant="brandPrimary" color="#275c7b" fontSize="xl" 
-            onClick={handleAbout} _hover={{color: 'white', background:'#275c7b'}}>About</Button>
-          </div>
-          <div className='sizing-div'>
-            {/* <p color="#275c7b">You are communing with the spirits as</p><b>{props.userName}</b>. */}
-            <Button variant="brandPrimary" color="#275c7b" fontSize="xl" 
-            onClick={props.onLogout} _hover={{color: 'white', background:'#275c7b'}}>Log Out</Button>
-          </div>
-        </div>
+    <nav className="top-bar" aria-label="Main">
+      <NavLink className="top-bar-logo" to="/">
+        <img src={logo} alt="Home" />
+      </NavLink>
+      <TarotSpreads />
+      <NavLink className="nav-link" to="/tips">Tarot Tips</NavLink>
+      <NavLink className="nav-link" to="/journal">Journal</NavLink>
+      <NavLink className="nav-link" to="/about">About</NavLink>
+      <button type="button" className="nav-link log-out" onClick={onLogout}>Log Out</button>
+    </nav>
   );
 }
 

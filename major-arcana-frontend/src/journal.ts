@@ -1,0 +1,101 @@
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  QueryDocumentSnapshot,
+  serverTimestamp,
+  setDoc,
+  startAfter,
+  Timestamp,
+  updateDoc,
+} from 'firebase/firestore/lite';
+import { auth, db } from '../firebase';
+
+// Readings are stored at users/{uid}/readings/{id}. backend/firestore.rules
+// lists the allowed fields, so change both together.
+export type NewEntry = {
+  spread: string;
+  title: string;
+  // The heading over each card, in the same order as `cards`.
+  positions: string[];
+  // Look up the rest of a card in cards.ts by its id.
+  cards: { id: number; reversed: boolean }[];
+  reading: string;
+};
+
+export type JournalEntry = NewEntry & {
+  id: string;
+  notes: string;
+  createdAt: Date;
+};
+
+// backend/firestore.rules has the same limit.
+export const MAX_NOTES_LENGTH = 10_000;
+
+const PAGE_SIZE = 24;
+
+function readings() {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Not logged in');
+  return collection(db, 'users', uid, 'readings');
+}
+
+function toEntry(snapshot: QueryDocumentSnapshot): JournalEntry {
+  const data = snapshot.data();
+  return {
+    ...(data as NewEntry & { notes: string }),
+    id: snapshot.id,
+    createdAt: (data.createdAt as Timestamp).toDate(),
+  };
+}
+
+export function newEntryId(): string {
+  return doc(readings()).id;
+}
+
+export async function saveEntry(id: string, entry: NewEntry): Promise<void> {
+  await setDoc(doc(readings(), id), { ...entry, notes: '', createdAt: serverTimestamp() });
+}
+
+// Returns one page of entries, newest first, starting after `last`.
+export async function listEntries(last?: QueryDocumentSnapshot) {
+  const { docs } = await getDocs(query(
+    readings(),
+    orderBy('createdAt', 'desc'),
+    ...(last ? [startAfter(last)] : []),
+    limit(PAGE_SIZE + 1),
+  ));
+  const page = docs.slice(0, PAGE_SIZE);
+  return {
+    entries: page.map(toEntry),
+    // Pass this back in to get the next page. Undefined on the last page.
+    next: docs.length > PAGE_SIZE ? page[page.length - 1] : undefined,
+  };
+}
+
+export async function getEntry(id: string): Promise<JournalEntry | null> {
+  const snapshot = await getDoc(doc(readings(), id));
+  return snapshot.exists() ? toEntry(snapshot) : null;
+}
+
+export async function saveNotes(id: string, notes: string): Promise<void> {
+  await updateDoc(doc(readings(), id), { notes });
+}
+
+export async function deleteEntry(id: string): Promise<void> {
+  await deleteDoc(doc(readings(), id));
+}
+
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString(undefined, {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}

@@ -1,13 +1,12 @@
 .login-wrap-wrapper {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 80vh;
-  padding: 20px;
-  background-image: url(https://i.imgur.com/5kQFm5N.jpg);
-  background-size: cover;
-  background-position: center;
+  padding: 40px 20px;
+  background: url(./assets/waves.webp) center / cover;
 }
 
 .login-wrapper {
@@ -15,37 +14,65 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  max-width: 560px;
-  padding: 32px;
-  background: white;
-  border-radius: 8px;
+  max-width: 520px;
+  padding: 32px clamp(20px, 5vw, 40px) 36px;
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--bark);
+}
+
+.login-wrapper::before {
+  content: '';
+  height: 200px;
+  background: url(./assets/logo.webp) center / contain no-repeat;
 }
 
 .login-wrapper h1 {
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
   text-align: center;
 }
 
 .login-wrapper input {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #b8c4cc;
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--bark);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.login-wrapper input::placeholder {
+  color: #76625f;
 }
 
 .login-wrapper a {
-  color: #275c7b;
+  color: var(--blue);
+  font-weight: 700;
   text-decoration: underline;
 }
 
 .oauth-wrapper {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .oauth-wrapper button {
-  padding: 10px 20px;
-  color: white;
-  background-color: #275c7b;
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.oauth-wrapper button:first-child {
+  background: var(--gold);
+  box-shadow: 4px 4px 0 var(--bark);
+}
+
+.oauth-wrapper button:hover {
+  background: var(--mint);
 }

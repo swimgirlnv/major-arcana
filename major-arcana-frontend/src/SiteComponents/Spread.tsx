@@ -7,6 +7,7 @@ import { ArrowBackIcon } from '@chakra-ui/icons';
 import { functions } from '../../firebase';
 import { drawCards } from '../cards';
 import FlipCardPrompt from './FlipCardPrompt';
+import SaveReading from './SaveReading';
 import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
@@ -21,7 +22,7 @@ type Props = {
   positions: string[];
 }
 
-const getReading = httpsCallable<{ spread: string; cards: number[] }, { reading: string }>(
+const getReading = httpsCallable<{ spread: string; cards: { id: number; reversed: boolean }[] }, { reading: string }>(
   functions,
   'getReading',
   { timeout: 120_000 },
@@ -43,7 +44,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
     setStatus('loading');
     setReading('Waiting on the spirits...');
     try {
-      const result = await getReading({ spread, cards: cards.map((card) => card.id) });
+      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })) });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
@@ -89,6 +90,17 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
             {allRevealed ? 'Get your reading!' : 'Flip every card to get your reading'}
           </Button>
           <CardBody whiteSpace="pre-wrap" aria-live="polite">{reading}</CardBody>
+          {status === 'done' && (
+            <SaveReading
+              entry={{
+                spread,
+                title,
+                positions,
+                cards: cards.map(({ id, reversed }) => ({ id, reversed })),
+                reading,
+              }}
+            />
+          )}
         </Card>
       </div>
     </div>
