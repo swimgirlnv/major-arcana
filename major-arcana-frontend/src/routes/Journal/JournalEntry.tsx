@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { CARDS } from '../../cards';
 import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
-import { FollowUp, formatDate, getEntry, JournalEntry as Entry, saveChat } from '../../journal';
+import { FollowUp, formatDate, getEntry, HOROSCOPE, JournalEntry as Entry, picturedCards, saveChat, splitHoroscope } from '../../journal';
 import { describeMoon, moonOn } from '../../moon';
 import AskMore from '../../SiteComponents/AskMore';
 import MakePoster from '../../SiteComponents/MakePoster';
-import { OWN_DECK, PATTERNS, spreadStop, STARS } from '../../onward';
+import { JOURNAL, OWN_DECK, PATTERNS, spreadStop, STARS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
 import { findSpread } from '../../spreads';
@@ -51,12 +51,15 @@ function JournalEntry() {
     }
   };
 
+  const isHoroscope = entry?.spread === HOROSCOPE;
+  const { sky, tryThis } = splitHoroscope(isHoroscope ? entry.reading : '');
+
   return (
     <div className="page">
       <PageHero
         className="journal"
         title={entry ? entry.title : 'Your Tarot Journal'}
-        cards={entry ? entry.cards.filter(({ id }) => id < CARDS.length).slice(0, 3).map(({ id }) => id) : []}
+        cards={entry ? picturedCards(entry).filter(({ id }) => id < CARDS.length).slice(0, 3).map(({ id }) => id) : []}
         before={<Link className="hero-back" to="/journal">Back to your journal</Link>}
       >
         {entry && <p>{formatDate(entry.createdAt)}, under {describeMoon(moonOn(entry.createdAt))}</p>}
@@ -77,31 +80,37 @@ function JournalEntry() {
                 <p>{entry.question}</p>
               </section>
             )}
-            <ol className="journal-cards card-row small">
-              {entry.cards.map((card, i) => {
-                const { name, upright, reverse } = ALL_CARDS[card.id];
-                return (
-                  <li key={card.id}>
-                    <h2>{entry.positions[i]}</h2>
-                    <DrawnCardImage card={card} />
-                    {/* The card shows its own name, which is upside down when it's reversed. */}
-                    {card.reversed && <span className="reversed-label">{name}, reversed</span>}
-                    <p>{card.reversed ? reverse : upright}</p>
-                  </li>
-                );
-              })}
-            </ol>
+            {!isHoroscope && (
+              <ol className="journal-cards card-row small">
+                {entry.cards.map((card, i) => {
+                  const { name, upright, reverse } = ALL_CARDS[card.id];
+                  return (
+                    <li key={card.id}>
+                      <h2>{entry.positions[i]}</h2>
+                      <DrawnCardImage card={card} />
+                      {/* The card shows its own name, which is upside down when it's reversed. */}
+                      {card.reversed && <span className="reversed-label">{name}, reversed</span>}
+                      <p>{card.reversed ? reverse : upright}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
             <div className="journal-columns">
               <section>
-                <h2 className="section-title">{readerName(entry.reader) ? `${readerName(entry.reader)} says` : 'Your reading'}</h2>
-                <p className="journal-panel">{entry.reading}</p>
-                <div className="journal-actions">
-                  <MakePoster reading={entry} date={entry.createdAt} />
-                </div>
+                <h2 className="section-title">
+                  {isHoroscope ? 'What the sky said' : readerName(entry.reader) ? `${readerName(entry.reader)} says` : 'Your reading'}
+                </h2>
+                <p className="journal-panel">{isHoroscope ? sky : entry.reading}</p>
+                {!isHoroscope && (
+                  <div className="journal-actions">
+                    <MakePoster reading={entry} date={entry.createdAt} />
+                  </div>
+                )}
               </section>
-              <Notes key={entry.id} entry={entry} />
+              <Notes key={entry.id} entry={entry} tryThis={tryThis} />
             </div>
-            <AskMore key={`chat-${entry.id}`} entry={entry} chat={entry.chat ?? []} onChat={keepChat} />
+            {!isHoroscope && <AskMore key={`chat-${entry.id}`} entry={entry} chat={entry.chat ?? []} onChat={keepChat} />}
             {chatFailed && (
               <p className="chat-problem" role="alert">
                 Your latest question didn't save.{' '}
@@ -109,7 +118,7 @@ function JournalEntry() {
               </p>
             )}
             <DeleteEntry id={entry.id} />
-            <Onward stops={[findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${findSpread(entry.spread)!.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
+            <Onward stops={isHoroscope ? [STARS, spreadStop('sunMoonRising'), JOURNAL] : [findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${findSpread(entry.spread)!.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
           </>
         )}
       </div>

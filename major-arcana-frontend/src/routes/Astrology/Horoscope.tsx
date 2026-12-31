@@ -1,8 +1,34 @@
 import { useEffect, useState } from 'react';
 import { Chart, Focus, skyFor, today } from '../../astrology';
-import { formatDate } from '../../journal';
+import { formatDate, getEntry, HOROSCOPE, horoscopeId } from '../../journal';
 import { askForHoroscope, getSavedHoroscope } from '../../profile';
 import { errorText } from '../../reading';
+import SaveReading from '../../SiteComponents/SaveReading';
+import '../spread.css';
+
+function SaveHoroscope({ date, text }: { date: string; text: string }) {
+  const id = horoscopeId(date, text);
+  // undefined while checking.
+  const [isSaved, setIsSaved] = useState<boolean>();
+
+  useEffect(() => {
+    getEntry(id)
+      .then((entry) => setIsSaved(entry !== null))
+      .catch((error) => {
+        console.error(error);
+        setIsSaved(false);
+      });
+  }, [id]);
+
+  if (isSaved === undefined) return null;
+  return (
+    <SaveReading
+      id={id}
+      alreadySaved={isSaved}
+      entry={{ spread: HOROSCOPE, title: 'Your horoscope', positions: [], cards: [], reading: text }}
+    />
+  );
+}
 
 function Horoscope({ chart, focus }: { chart: Chart; focus: Focus | null }) {
   const [date] = useState(today);
@@ -50,6 +76,7 @@ function Horoscope({ chart, focus }: { chart: Chart; focus: Focus | null }) {
           Read my horoscope
         </button>
       )}
+      {status === 'done' && <SaveHoroscope date={date} text={text} />}
     </section>
   );
 }

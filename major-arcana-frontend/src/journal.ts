@@ -36,6 +36,9 @@ export type NewEntry = {
   chat?: FollowUp[];
 };
 
+// A saved horoscope is an entry with this as its spread, and no cards.
+export const HOROSCOPE = 'horoscope';
+
 export type JournalEntry = NewEntry & {
   id: string;
   notes: string;
@@ -68,6 +71,30 @@ function toEntry(snapshot: QueryDocumentSnapshot): JournalEntry {
 
 export function newEntryId(): string {
   return doc(readings()).id;
+}
+
+// The same horoscope always gets the same id, so it can be in the journal only
+// once. One written again after the birth details changed gets its own.
+export function horoscopeId(date: string, text: string): string {
+  let hash = 0;
+  for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  return `horoscope-${date}-${hash.toString(36)}`;
+}
+
+// Splits off the suggestion that a horoscope ends with. It's missing when the
+// horoscope puts it another way.
+export function splitHoroscope(text: string): { sky: string; tryThis?: string } {
+  const match = /\s*\btry this(?: today)?:\s*/i.exec(text);
+  if (!match || match.index === 0) return { sky: text };
+  const tryThis = text.slice(match.index + match[0].length).trim();
+  if (!tryThis) return { sky: text };
+  return { sky: text.slice(0, match.index), tryThis: tryThis[0].toUpperCase() + tryThis.slice(1) };
+}
+
+// The cards to picture an entry with. Horoscopes have none of their own, so
+// they get the Sun, Moon and Star from the top of My Stars.
+export function picturedCards({ spread, cards }: NewEntry): NewEntry['cards'] {
+  return spread === HOROSCOPE ? [19, 18, 17].map((id) => ({ id, reversed: false })) : cards;
 }
 
 export async function saveEntry(id: string, entry: NewEntry): Promise<void> {

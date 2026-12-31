@@ -1,7 +1,7 @@
 import { CSSProperties, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { QueryDocumentSnapshot } from 'firebase/firestore/lite';
-import { formatDate, JournalEntry, listEntries } from '../../journal';
+import { formatDate, HOROSCOPE, JournalEntry, listEntries, picturedCards, splitHoroscope } from '../../journal';
 import PageHero from '../../SiteComponents/PageHero';
 import DrawnCardImage from './DrawnCardImage';
 import './Journal.css';
@@ -37,7 +37,7 @@ function Journal() {
         {status === 'ready' && entries.length === 0 && (
           <div className="journal-message">
             <h2 className="section-title">No saved readings yet</h2>
-            <p>Get a reading, then choose "Save to journal" underneath it.</p>
+            <p>Get a reading, then choose "Save to journal" underneath it. You can save your horoscope too.</p>
             <Link className="groovy-button" to="/spreads">Find a spread</Link>
             <p>
               Been pulling a card of the day? <Link className="text-link" to="/journal/patterns">See your patterns</Link>
@@ -50,19 +50,23 @@ function Journal() {
           </div>
         )}
         <div className="journal-grid">
-          {entries.map((entry) => (
-            <Link key={entry.id} className="tile journal-tile" to={`/journal/${entry.id}`}>
-              <div className="tile-art" style={{ '--cards': entry.cards.length } as CSSProperties}>
-                {entry.cards.map((card) => <DrawnCardImage key={card.id} card={card} />)}
-              </div>
-              <div className="tile-text">
-                <h2>{entry.title}</h2>
-                <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
-                {entry.question && <p className="journal-asked">"{entry.question}"</p>}
-                <p className="journal-preview">{entry.notes || entry.reading}</p>
-              </div>
-            </Link>
-          ))}
+          {entries.map((entry) => {
+            const cards = picturedCards(entry);
+            const tryThis = entry.spread === HOROSCOPE && splitHoroscope(entry.reading).tryThis;
+            return (
+              <Link key={entry.id} className="tile journal-tile" to={`/journal/${entry.id}`}>
+                <div className="tile-art" style={{ '--cards': cards.length } as CSSProperties}>
+                  {cards.map((card) => <DrawnCardImage key={card.id} card={card} />)}
+                </div>
+                <div className="tile-text">
+                  <h2>{entry.title}</h2>
+                  <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
+                  {entry.question && <p className="journal-asked">"{entry.question}"</p>}
+                  <p className="journal-preview">{entry.notes || (tryThis ? `Try this: ${tryThis}` : entry.reading)}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
         <div className="journal-message" aria-live="polite">
           {status === 'loading' && <p>Opening your journal...</p>}

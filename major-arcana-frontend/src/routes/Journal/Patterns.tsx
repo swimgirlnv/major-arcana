@@ -19,7 +19,8 @@ const ENOUGH_FOR_ELEMENTS = 6;
 async function loadDraws(): Promise<Draw[]> {
   const [entries, pulls] = await Promise.all([listAllEntries(), listDailyPulls()]);
   return [
-    ...entries.map(({ id, title, createdAt, cards }) => ({
+    // A horoscope has no cards.
+    ...entries.filter(({ cards }) => cards.length > 0).map(({ id, title, createdAt, cards }) => ({
       link: `/journal/${id}`,
       title,
       date: createdAt,

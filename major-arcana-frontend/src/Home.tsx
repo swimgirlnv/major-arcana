@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { CARD_BACK, smallPicture } from "./cards";
 import { useWaitingRequests } from "./friends";
-import { formatDate, JournalEntry, listEntries } from "./journal";
+import { formatDate, JournalEntry, listEntries, picturedCards } from "./journal";
 import { getName } from "./profile";
 import DrawnCardImage from "./routes/Journal/DrawnCardImage";
 import CardFan from "./SiteComponents/CardFan";
@@ -95,7 +95,7 @@ function Home() {
             </div>
             <div className="wander-cards" aria-hidden="true">
               {latest
-                ? latest.cards.slice(0, 3).map((card) => <DrawnCardImage key={card.id} card={card} />)
+                ? picturedCards(latest).slice(0, 3).map((card) => <DrawnCardImage key={card.id} card={card} />)
                 : [0, 1, 2].map((i) => <img key={i} src={CARD_BACK} alt="" />)}
             </div>
           </Link>
