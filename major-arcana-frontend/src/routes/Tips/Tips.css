@@ -78,13 +78,9 @@
   from { rotate: 8deg; scale: 0.85; }
 }
 
-.library-open h3 {
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-}
-
 .library-note {
-  margin: 12px 0 16px;
-  font-size: 1.1rem;
+  margin: 0 0 16px;
+  font-size: 1.2rem;
   line-height: 1.6;
 }
 
