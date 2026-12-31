@@ -1,111 +1,139 @@
-import { useEffect, useRef, useState } from 'react';
-import { Invite, inviteLink, manageInvite } from '../../access';
+import { FormEvent, useEffect, useState } from 'react';
+import { Invites as InviteList, manageInvite, MAX_INVITE_NAME_LENGTH, Member } from '../../access';
 import { errorText } from '../../reading';
 import PageHero from '../../SiteComponents/PageHero';
+import InviteLink from './InviteLink';
 import './Invites.css';
 
-const joinedText = ({ joined }: Invite) =>
-  joined === 0 ? 'Nobody has joined with it yet.' : `${joined} ${joined === 1 ? 'person has' : 'people have'} joined with it.`;
+const day = (time: number) =>
+  new Date(time).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
-// Where the owner of the site gets the invite link, swaps it or turns it off.
+const HOW: Record<Member['via'], string> = {
+  link: 'Joined',
+  shared: 'Joined with your shared link',
+  early: 'Here before invites, since',
+};
+
+// Where the owner of the site makes a link for each friend and sees who joined.
 function Invites() {
-  const linkField = useRef<HTMLInputElement>(null);
-  // undefined until it has loaded, and null when invites are off.
-  const [invite, setInvite] = useState<Invite | null>();
-  const [confirming, setConfirming] = useState<'new' | 'off'>();
+  // undefined until it has loaded.
+  const [list, setList] = useState<InviteList>();
+  const [name, setName] = useState('');
+  const [newCode, setNewCode] = useState<string>();
   const [busy, setBusy] = useState(true);
-  const [note, setNote] = useState('');
   const [problem, setProblem] = useState('');
 
-  const run = async (action: 'get' | 'new' | 'off') => {
+  // Undefined when it didn't work.
+  const run = async (request: Parameters<typeof manageInvite>[0]) => {
     setBusy(true);
-    setNote('');
     setProblem('');
     try {
-      const { data } = await manageInvite({ action });
-      setInvite(data.invite);
-      setConfirming(undefined);
+      const { data } = await manageInvite(request);
+      setList(data);
+      return data;
     } catch (error) {
       console.error(error);
       setProblem(errorText(error));
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   };
 
   useEffect(() => {
-    run('get');
+    run({ action: 'get' });
   }, []);
 
-  const link = invite ? inviteLink(invite.code) : '';
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setNote('Link copied! Send it to a friend.');
-    } catch (error) {
-      console.error(error);
-      linkField.current?.select();
-      setNote('Press copy on your keyboard or phone to copy the link.');
-    }
+  const handleNew = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!name.trim()) return;
+    const made = await run({ action: 'new', name: name.trim() });
+    if (!made) return;
+    setName('');
+    setNewCode(made.waiting[0]?.code);
   };
 
-  // Closing the share menu is an error too, and needs no message.
-  const share = () => navigator.share({ title: 'Come join Major Arcana', url: link }).catch(console.error);
+  const turnOff = async (code: string) => {
+    await run({ action: 'off', code });
+  };
 
   return (
     <div className="page">
       <PageHero className="fun" title="Invite your friends" cards={[0, 6, 19]}>
-        <p>Major Arcana is invite-only. Anyone who opens your link can make an account and start right away.</p>
+        <p>Make a link for each friend. It lets one person join, so you always know who came in.</p>
       </PageHero>
       <div className="page-body invites">
-        {invite === undefined && busy && <p role="status">Finding your link...</p>}
-        {invite === undefined && !busy && (
-          <button type="button" className="groovy-button" onClick={() => run('get')}>Try again</button>
+        {!list && busy && <p role="status">Finding your invites...</p>}
+        {!list && !busy && (
+          <button type="button" className="groovy-button" onClick={() => run({ action: 'get' })}>Try again</button>
         )}
 
-        {invite === null && (
-          <section className="invite-panel">
-            <h2>Invites are off</h2>
-            <p>Nobody new can join right now. Everyone who already has an account can still use the site.</p>
-            <div className="invite-actions">
-              <button type="button" className="groovy-button" disabled={busy} onClick={() => run('new')}>Make an invite link</button>
+        {list && (
+          <form className="invite-panel invite-form" onSubmit={handleNew}>
+            <label htmlFor="invite-name">Who's it for?</label>
+            <div className="invite-new">
+              <input
+                id="invite-name"
+                autoComplete="off"
+                required
+                maxLength={MAX_INVITE_NAME_LENGTH}
+                aria-describedby="invite-name-note"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+              <button type="submit" className="groovy-button" disabled={busy}>Make their link</button>
             </div>
+            <small id="invite-name-note">Only you see this name.</small>
+          </form>
+        )}
+        <p role="alert">{problem}</p>
+
+        {list && (list.waiting.length > 0 || list.shared) && (
+          <section className="invite-panel">
+            <h2>Waiting to join</h2>
+            <ul>
+              {list.waiting.map(({ code, name: friend, createdAt }) => (
+                <InviteLink
+                  key={code}
+                  code={code}
+                  title={friend}
+                  isNew={code === newCode}
+                  warning={`${friend} won't be able to join with this link.`}
+                  onOff={() => turnOff(code)}
+                >
+                  {code === newCode ? 'Ready to send!' : `Made ${day(createdAt)}`}
+                </InviteLink>
+              ))}
+              {list.shared && (
+                <InviteLink
+                  code={list.shared.code}
+                  title="Your shared link"
+                  warning="Nobody else will be able to join with this link, and you can't turn it back on. People who already joined keep their accounts."
+                  onOff={() => turnOff(list.shared!.code)}
+                >
+                  Anyone who has this one can join, and you'll only see their email. {list.shared.joined} joined so far.
+                </InviteLink>
+              )}
+            </ul>
           </section>
         )}
 
-        {invite && (
+        {list && (
           <section className="invite-panel">
-            <h2>Your invite link</h2>
-            <input ref={linkField} readOnly aria-label="Invite link" value={link} onFocus={(event) => event.target.select()} />
-            <div className="invite-actions">
-              <button type="button" className="groovy-button" onClick={copy}>Copy link</button>
-              {'share' in navigator && <button type="button" className="text-link" onClick={share}>Share it another way</button>}
-              <span role="status">{note}</span>
-            </div>
-            <p>{joinedText(invite)} It works for any number of friends until you replace it or turn it off.</p>
-            {confirming ? (
-              <div className="invite-confirm" role="group" aria-label="Are you sure?">
-                <p>
-                  <b>The link you have now will stop working.</b> People who already joined keep their accounts.
-                </p>
-                <div className="invite-actions">
-                  <button type="button" className="groovy-button" disabled={busy} onClick={() => run(confirming)}>
-                    {confirming === 'new' ? 'Yes, make a new link' : 'Yes, turn it off'}
-                  </button>
-                  <button type="button" className="text-link" autoFocus disabled={busy} onClick={() => setConfirming(undefined)}>
-                    Keep this link
-                  </button>
-                </div>
-              </div>
+            <h2>Who's joined{list.people.length > 0 && ` (${list.people.length})`}</h2>
+            {list.people.length === 0 ? (
+              <p>Nobody yet. Friends show up here once they make an account.</p>
             ) : (
-              <div className="invite-actions">
-                <button type="button" className="text-link" onClick={() => setConfirming('new')}>Replace this link</button>
-                <button type="button" className="text-link" onClick={() => setConfirming('off')}>Turn invites off</button>
-              </div>
+              <ul>
+                {list.people.map(({ uid, name: friend, email, joinedAt, via }) => (
+                  <li key={uid} className="invite-row">
+                    <h3>{friend ?? email}</h3>
+                    <p>{friend && <>{email}<br /></>}{HOW[via]} {day(joinedAt)}</p>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         )}
-        <p role="alert">{problem}</p>
       </div>
     </div>
   );

@@ -52,3 +52,61 @@
 .invite-actions .text-link {
   min-height: 44px;
 }
+
+.invite-form {
+  gap: 10px;
+}
+
+.invite-form label {
+  font-weight: 700;
+}
+
+.invite-new {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.invite-new input {
+  flex: 1 1 220px;
+}
+
+.invite-panel ul {
+  list-style: none;
+}
+
+.invite-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 2px dashed var(--bark);
+}
+
+.invite-row:last-child {
+  padding-bottom: 0;
+}
+
+.invite-row h3 {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.invite-row p {
+  overflow-wrap: anywhere;
+}
+
+.invite-row.new {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--mint);
+}
+
+.invite-row.new + .invite-row {
+  border-top: 0;
+  padding-top: 0;
+}

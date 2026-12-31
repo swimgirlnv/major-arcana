@@ -10,10 +10,10 @@ type Props = {
 // For someone who is logged in but hasn't been invited.
 function NoInvite({ email, isOld, onLogout }: Props) {
   return (
-    <Doorway title={isOld ? 'This invite has expired' : 'You need an invite'} cards={[9, 2, 12]}>
+    <Doorway title={isOld ? "This invite doesn't work" : 'You need an invite'} cards={[9, 2, 12]}>
       <p>
         {isOld
-          ? 'Ask the friend who sent it for a new link, then open it here.'
+          ? 'Each link works for one person. Ask the friend who sent it for a new one, then open it here.'
           : 'Major Arcana is invite-only for now. If a friend sent you an invite link, open it here and you\'re in.'}
       </p>
       {email && <p>You're logged in as <b>{email}</b>.</p>}

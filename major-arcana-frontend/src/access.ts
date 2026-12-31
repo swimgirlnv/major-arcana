@@ -15,11 +15,25 @@ export type Access = {
 
 const callJoin = httpsCallable<{ code: string }, { joined: boolean }>(functions, 'join');
 
-export const checkInvite = httpsCallable<{ code: string }, { valid: boolean }>(functions, 'checkInvite');
+export const checkInvite = httpsCallable<{ code: string }, { valid: boolean; used: boolean }>(functions, 'checkInvite');
 
-export type Invite = { code: string; joined: number; createdAt: number };
+export type Invites = {
+  // Links that nobody has used yet, newest first.
+  waiting: { code: string; name: string; createdAt: number }[];
+  // The first link, which any number of people can use. Null once it's off.
+  shared: { code: string; joined: number } | null;
+  // Everyone else on the site, newest first.
+  people: Member[];
+};
 
-export const manageInvite = httpsCallable<{ action: 'get' | 'new' | 'off' }, { invite: Invite | null }>(
+export type Member = { uid: string; name?: string; email: string; joinedAt: number; via: 'link' | 'shared' | 'early' };
+
+// The backend has the same limit, in members.ts.
+export const MAX_INVITE_NAME_LENGTH = 60;
+
+type InviteRequest = { action: 'get' } | { action: 'new'; name: string } | { action: 'off'; code: string };
+
+export const manageInvite = httpsCallable<InviteRequest, Invites>(
   functions,
   'manageInvite',
 );
