@@ -104,7 +104,8 @@
 
 .poster-looks {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 14px 12px;
 }
 
 .poster-looks label {
@@ -123,8 +124,8 @@
 }
 
 .poster-swatch {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border: var(--outline);
   border-radius: 50%;
 }

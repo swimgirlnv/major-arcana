@@ -27,11 +27,12 @@ const MINT = '#b0e1cd';
 const TURQUOISE = '#7fcbc2';
 const BLUE = '#275c7b';
 
-// The colors of the swirl behind the cards, in turn, and of its sparkles.
+// The color behind the wavy stripes.
 export const LOOKS = {
-  sunshine: { name: 'Sunshine', swirl: [GOLD, PEACH, CREAM, ORANGE], sparkle: PAPER },
-  lagoon: { name: 'Lagoon', swirl: [TURQUOISE, MINT, CREAM, GOLD], sparkle: PAPER },
-  midnight: { name: 'Midnight', swirl: [BLUE, '#1f4a66', BARK, '#1f4a66'], sparkle: GOLD },
+  sunshine: { name: 'Sunshine', ground: GOLD },
+  lagoon: { name: 'Lagoon', ground: MINT },
+  sunset: { name: 'Sunset', ground: PEACH },
+  midnight: { name: 'Midnight', ground: BLUE },
 };
 
 export type PosterLook = keyof typeof LOOKS;
@@ -85,8 +86,10 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return image;
 }
 
-// Returns null when there is no picture, so that the card gets drawn instead.
+// Returns null when there is no picture, so that the card shows its name instead.
 async function loadCard(id: number): Promise<HTMLImageElement | null> {
+  // minorCardArt.ts draws these. Posters use only real card art.
+  if (ALL_CARDS[id].image.startsWith('data:image/svg')) return null;
   try {
     const image = await loadImage(ALL_CARDS[id].image);
     // Imgur answers for a removed picture with a wide "not available" one.
@@ -152,61 +155,15 @@ function drawLines(ctx: Context, text: FittedText, top: number, color: string) {
   text.lines.forEach((line, i) => ctx.fillText(line, 0, top + (i + 0.5) * text.lineHeight));
 }
 
-function drawSwirl(ctx: Context, colors: string[], centerY: number) {
-  const rays = 20;
-  const reach = 1200;
-  const bend = (r: number) => 0.55 * Math.sin(r / 190) + r / 1500;
-  const edge = (ray: number, r: number) => {
-    const angle = (ray / rays) * Math.PI * 2 + bend(r);
-    return [MIDDLE + Math.cos(angle) * r, centerY + Math.sin(angle) * r] as const;
-  };
-  for (let ray = 0; ray < rays; ray++) {
-    ctx.beginPath();
-    for (let r = 0; r <= reach; r += 12) ctx.lineTo(...edge(ray, r));
-    // Reaches a little under the next ray, so no gap shows between them.
-    for (let r = reach; r >= 0; r -= 12) ctx.lineTo(...edge(ray + 1.05, r));
-    ctx.fillStyle = colors[ray % colors.length];
-    ctx.fill();
-  }
-}
-
-// The worn-print flecks of the wave artwork, the same on every poster.
-function drawFlecks(ctx: Context) {
-  let seed = 22;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  ctx.fillStyle = 'rgb(255 250 240 / 0.55)';
-  for (let i = 0; i < 260; i++) {
-    ctx.beginPath();
-    ctx.ellipse(random() * POSTER_WIDTH, random() * POSTER_HEIGHT, 1 + random() * 3, 1 + random() * 1.5, random() * 3, 0, 7);
-    ctx.fill();
-  }
-}
-
-function drawSparkle(ctx: Context, x: number, y: number, size: number, color: string) {
-  const waist = size * 0.16;
-  ctx.beginPath();
-  ctx.moveTo(x, y - size);
-  for (const [cx, cy, px, py] of [[1, -1, 1, 0], [1, 1, 0, 1], [-1, 1, -1, 0], [-1, -1, 0, -1]]) {
-    ctx.quadraticCurveTo(x + cx * waist, y + cy * waist, x + px * size, y + py * size);
-  }
-  ctx.closePath();
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = BARK;
-  ctx.lineWidth = 8;
-  ctx.stroke();
-  ctx.fillStyle = color;
-  ctx.fill();
-}
-
 // The title in the logo's lettering: cream on a deep brown shadow. Returns the
 // bottom of the title.
 function drawTitle(ctx: Context, title: string): number {
   const font = (size: number) => `${size}px ${DISPLAY}`;
   // One line leaves the most room for the cards, unless it would be small.
-  const oneLine = fit(ctx, title, font, { max: 136, min: 92 }, { width: 815, height: 140 }, 0.98);
+  const oneLine = fit(ctx, title, font, { max: 136, min: 92 }, { width: 920, height: 150 }, 0.98);
   const text = oneLine.lines.length === 1
     ? oneLine
-    : fit(ctx, title, font, { max: 128, min: 60 }, { width: 800, height: 250 }, 0.98);
+    : fit(ctx, title, font, { max: 128, min: 60 }, { width: 900, height: 250 }, 0.98);
   ctx.font = text.font;
   ctx.save();
   ctx.translate(MIDDLE, 62 + text.height / 2);
@@ -228,24 +185,13 @@ function drawTitle(ctx: Context, title: string): number {
   return 62 + text.height + 30;
 }
 
-// Stands in for a card whose picture is missing.
-function drawCardFace(ctx: Context, name: string, width: number, height: number) {
-  ctx.fillStyle = CREAM;
+// A card without a picture has its name in the site's lettering.
+function drawNameCard(ctx: Context, name: string, width: number, height: number) {
+  ctx.fillStyle = PAPER;
   ctx.fillRect(-width / 2, 0, width, height);
-  [ORANGE, PEACH, GOLD, TURQUOISE].forEach((color, i) => {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(0, height * 0.42, width * (0.44 - i * 0.075), Math.PI, 0);
-    ctx.lineTo(width * (0.44 - i * 0.075), height);
-    ctx.lineTo(-width * (0.44 - i * 0.075), height);
-    ctx.fill();
-  });
-  drawSparkle(ctx, 0, height * 0.45, width * 0.17, PAPER);
-  ctx.fillStyle = CREAM;
-  ctx.fillRect(-width / 2, height * 0.72, width, height * 0.28);
-  const box = { width: width * 0.88, height: height * 0.22 };
-  const text = fit(ctx, name, (size) => `${size}px ${DISPLAY}`, { max: Math.round(width * 0.17), min: 8 }, box, 1.1);
-  drawLines(ctx, text, height * 0.86 - text.height / 2, INK);
+  const sizes = { max: Math.round(width * 0.2), min: 8 };
+  const text = fit(ctx, name, (size) => `${size}px ${DISPLAY}`, sizes, { width: width * 0.84, height: height * 0.8 }, 1.15);
+  drawLines(ctx, text, (height - text.height) / 2, INK);
 }
 
 // Draws a card around x = 0, with its top at y = 0.
@@ -274,7 +220,7 @@ function drawCard(ctx: Context, image: HTMLImageElement | null, card: Poster['ca
     ctx.rotate(Math.PI);
   }
   if (image) ctx.drawImage(image, -width / 2, 0, width, height);
-  else drawCardFace(ctx, ALL_CARDS[card.id].name, width, height);
+  else drawNameCard(ctx, ALL_CARDS[card.id].name, width, height);
   ctx.restore();
 
   shape();
@@ -283,9 +229,11 @@ function drawCard(ctx: Context, image: HTMLImageElement | null, card: Poster['ca
   ctx.stroke();
 }
 
-// The card's name on a small plate, with its top at y = 0.
+// The card's name on a small plate, with its top at y = 0. The name is empty when
+// the card itself shows it.
 function drawPlate(ctx: Context, position: string, name: string, reversed: boolean, width: number) {
   const small = [position, reversed ? 'reversed' : ''];
+  if (!name && !position && !reversed) return;
   const text = fit(ctx, name, (size) => `${size}px ${DISPLAY}`, { max: 30, min: 18 }, { width: width - 24, height: 64 }, 1.08);
   const above = small[0] ? 26 : 0;
   const below = small[1] ? 26 : 0;
@@ -328,7 +276,7 @@ function drawCards(
       ctx.rotate(offset * 0.045);
       drawCard(ctx, pictures[i], card, width);
       ctx.translate(0, width * CARD_RATIO - 14);
-      drawPlate(ctx, showPositions ? positions[i] : '', ALL_CARDS[card.id].name, card.reversed, Math.max(width - 12, 184));
+      drawPlate(ctx, showPositions ? positions[i] : '', pictures[i] ? ALL_CARDS[card.id].name : '', card.reversed, Math.max(width - 12, 184));
       ctx.restore();
     });
     return;
@@ -357,23 +305,29 @@ function drawCards(
   });
 }
 
-// The site's wave stripes, with the cream panel under them.
+function wave(ctx: Context, y: number, height: number) {
+  ctx.beginPath();
+  for (let x = -20; x <= POSTER_WIDTH + 20; x += 6) ctx.lineTo(x, y + height * Math.cos((x / POSTER_WIDTH) * Math.PI * 6));
+}
+
+// The wavy stripes of the site's page headings (assets/stripes.svg).
+function drawStripes(ctx: Context, top: number, width: number, height: number) {
+  ctx.lineWidth = width + 1;
+  [BARK, ORANGE, PEACH, GOLD, CREAM, TURQUOISE].forEach((color, i) => {
+    wave(ctx, top + i * width, height);
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  });
+}
+
+// The cream panel, under stripes of its own.
 function drawPanel(ctx: Context, top: number) {
-  const wave = (y: number) => {
-    ctx.beginPath();
-    for (let x = -20; x <= POSTER_WIDTH + 20; x += 10) ctx.lineTo(x, y + 24 * Math.sin((x / POSTER_WIDTH) * Math.PI * 4));
-  };
-  wave(top + 60);
+  wave(ctx, top + 60, 30);
   ctx.lineTo(POSTER_WIDTH + 20, POSTER_HEIGHT);
   ctx.lineTo(-20, POSTER_HEIGHT);
   ctx.fillStyle = CREAM;
   ctx.fill();
-  ctx.lineWidth = 15;
-  [BARK, ORANGE, PEACH, GOLD, CREAM, TURQUOISE].forEach((color, i) => {
-    wave(top + i * 13);
-    ctx.strokeStyle = color;
-    ctx.stroke();
-  });
+  drawStripes(ctx, top, 14, 30);
 }
 
 function drawWords(ctx: Context, { cards, question, line, reader }: Poster, top: number, bottom: number) {
@@ -402,7 +356,7 @@ function drawWords(ctx: Context, { cards, question, line, reader }: Poster, top:
       const [word] = (reversed ? card.reverse : card.upright).split(',');
       return word[0].toUpperCase() + word.slice(1);
     });
-    add(fit(ctx, words.map((word) => word.replace(/ /g, '\u00a0')).join('\u00a0✦ '), display, { max: 52, min: 22 }, { width, height: room - 34 }), INK);
+    add(fit(ctx, words.map((word) => word.replace(/ /g, '\u00a0')).join('\u00a0• '), display, { max: 52, min: 22 }, { width, height: room - 34 }), INK);
   }
 
   let y = top + (bottom - top - blocks.reduce((sum, { text, gap }) => sum + text.height + gap, 0)) / 2;
@@ -446,17 +400,15 @@ export async function drawPoster(poster: Poster): Promise<Blob> {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('This browser cannot draw the poster');
 
-  const look = LOOKS[poster.look];
   const panelTop = poster.question ? 820 : 890;
-  drawSwirl(ctx, look.swirl, 540);
-  drawFlecks(ctx);
+  ctx.fillStyle = LOOKS[poster.look].ground;
+  ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
+  // A big set of stripes runs behind the cards.
+  drawStripes(ctx, panelTop - 400, 32, 62);
   const titleBottom = drawTitle(ctx, poster.title);
-  for (const [x, y, size] of [[84, 92, 40], [1000, 80, 30], [1016, 260, 44], [54, 270, 24]]) {
-    drawSparkle(ctx, x, y, size, look.sparkle);
-  }
   drawPanel(ctx, panelTop);
   drawCards(ctx, poster, pictures, titleBottom + 14, panelTop - 6);
-  drawWords(ctx, poster, panelTop + 100, POSTER_HEIGHT - 112);
+  drawWords(ctx, poster, panelTop + 112, POSTER_HEIGHT - 104);
   drawFooter(ctx, logo, poster.date);
 
   return new Promise((resolve, reject) =>

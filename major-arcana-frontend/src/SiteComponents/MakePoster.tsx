@@ -104,10 +104,7 @@ function PosterMaker({ reading, date }: Props) {
             {LOOK_KEYS.map((key) => (
               <label key={key}>
                 <input type="radio" name="poster-look" checked={look === key} onChange={() => setLook(key)} />
-                <span
-                  className="poster-swatch"
-                  style={{ background: `conic-gradient(${LOOKS[key].swirl.map((color, i) => `${color} ${i * 25}% ${i * 25 + 25}%`).join(', ')})` }}
-                />
+                <span className="poster-swatch" style={{ background: LOOKS[key].ground }} />
                 {LOOKS[key].name}
               </label>
             ))}
