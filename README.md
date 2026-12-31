@@ -65,6 +65,10 @@ The birthplace list, `major-arcana-frontend/public/cities.json`, was made from t
 
 To publish this, deploy the functions and Firestore rules before the site.
 
+## Card art
+
+The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. Each minor arcana suit shares one painting.
+
 ## The moon and hidden surprises
 
 `major-arcana-frontend/src/moon.ts` works out tonight's moon in the browser. The home page names its phase and sign, and the wavy stripes on every page rise like a tide as the moon fills. Each reading sends the phase and sign, and `backend/functions/src/moon.ts` turns them into a line of the prompt. The `/moonlight` spread is built around it. The journal works out the moon from a reading's date, so nothing extra is stored. Painted moon pictures can be added later: see `major-arcana-frontend/src/assets/moon/README.md`.
