@@ -9,6 +9,7 @@
   --mint: #b0e1cd;
   --turquoise: #7fcbc2;
   --blue: #275c7b;
+  --avocado: #c9cf6a;
 
   /* How tall the wavy stripes are: lowest at a new moon, highest at a full one.
      paintMoon in moon.ts sets --moon-lit. */
@@ -120,9 +121,13 @@ h3 {
   text-wrap: pretty;
 }
 
-.page-hero.career { background: var(--turquoise); }
-.page-hero.daily { background: var(--gold); }
-.page-hero.love { background: var(--peach); }
+:is(.page-hero, .hero-container).career { background: var(--turquoise); }
+:is(.page-hero, .hero-container).daily { background: var(--gold); }
+:is(.page-hero, .hero-container).love { background: var(--peach); }
+:is(.page-hero, .hero-container).classics { background: var(--cream); }
+:is(.page-hero, .hero-container).soul { background: var(--mint); }
+:is(.page-hero, .hero-container).cosmic { background: var(--blue); color: var(--cream); }
+:is(.page-hero, .hero-container).fun { background: var(--avocado); }
 .page-hero.journal { background: var(--mint); }
 .page-hero.stars { background: var(--turquoise); }
 .page-hero.tips { background: var(--blue); color: var(--cream); }
@@ -234,18 +239,13 @@ button.tile:hover .tile-art img:nth-child(3) { transform: rotate(26deg); }
 .tile.career .tile-text { background: var(--turquoise); }
 .tile.daily .tile-text { background: var(--gold); }
 .tile.love .tile-text { background: var(--peach); }
+.tile.classics .tile-text { background: var(--cream); }
+.tile.soul .tile-text { background: var(--mint); }
+.tile.cosmic .tile-text { background: var(--blue); color: var(--cream); }
+.tile.fun .tile-text { background: var(--avocado); }
 .tile.stars .tile-text { background: var(--mint); }
 
-.tile.soon {
-  border-style: dashed;
-  box-shadow: none;
-}
-
-.tile.soon .tile-art {
-  filter: saturate(0.35) opacity(0.6);
-}
-
-.soon-label {
+.tile-note {
   display: inline-block;
   margin-top: 14px;
   padding: 2px 12px;

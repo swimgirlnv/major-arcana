@@ -70,6 +70,232 @@ export const SPREADS: Record<string, Spread> = {
       "where the relationship is headed",
     ],
   },
+  takeTheLeap: {
+    request: "Do a career tarot reading on whether to make a big change.",
+    positions: [
+      "where they stand now",
+      "what staying put would bring",
+      "what taking the leap would bring",
+      "what they are overlooking",
+      "their next step",
+    ],
+  },
+  moneyVibes: {
+    request: "Do a tarot reading on their feelings and habits around money.",
+    positions: [
+      "their relationship with money",
+      "what drains their money or their peace about it",
+      "what helps it grow",
+      "a good habit to take up",
+    ],
+  },
+  willTheyCall: {
+    request: "Do a love tarot reading on whether someone will get in touch.",
+    positions: [
+      "what is on the other person's mind",
+      "what holds the other person back",
+      "whether the other person will reach out",
+      "what to do in the meantime",
+    ],
+  },
+  findingNewLove: {
+    request: "Do a love tarot reading on finding new love.",
+    positions: [
+      "what they are ready for in love",
+      "what has been getting in the way",
+      "what draws people to them",
+      "where to look for love",
+      "what this new love could be like",
+    ],
+  },
+  someoneNew: {
+    request: "Do a love tarot reading on someone they have just met.",
+    positions: [
+      "the energy the new person brings",
+      "what the new person wants",
+      "what the new person isn't saying",
+      "what the two of them spark in each other",
+      "where it could go",
+    ],
+  },
+  twoOfUs: {
+    request: "Do a love tarot reading for a couple.",
+    positions: [
+      "what they bring to the relationship",
+      "what their partner brings to the relationship",
+      "what bonds the couple",
+      "what pulls the couple apart",
+      "what to nurture together",
+    ],
+  },
+  mendingHeart: {
+    request: "Do a gentle tarot reading for healing after heartbreak.",
+    positions: [
+      "what this love gave them",
+      "what still hurts",
+      "what to forgive, in themself or the other person",
+      "what helps them heal",
+      "what is opening up for them",
+    ],
+  },
+  needAdvice: {
+    request: "Do an in-depth tarot reading that gives advice on a situation.",
+    positions: [
+      "the heart of the matter",
+      "what they already know",
+      "what they can't see yet",
+      "what to do",
+      "what to avoid",
+      "where this leads if they take the advice",
+    ],
+  },
+  yesNoMaybe: {
+    request: "Do a tarot reading for a yes or no question. Close by saying which way the cards lean.",
+    positions: ["the case for yes", "the case for no", "what tips the scale"],
+  },
+  pastPresentFuture: {
+    request: "Do a past, present and future tarot reading.",
+    positions: ["the past", "the present", "the future"],
+  },
+  twoPaths: {
+    request: "Do a tarot reading comparing two choices. The first path is the choice they name first, if they name any.",
+    positions: [
+      "where they are now",
+      "what the first path is like",
+      "where the first path leads",
+      "what the second path is like",
+      "where the second path leads",
+    ],
+  },
+  horseshoe: {
+    request: "Do a horseshoe tarot reading.",
+    positions: [
+      "the past",
+      "the present",
+      "hidden influences",
+      "what is in the way",
+      "the people around them",
+      "what to do",
+      "the likely outcome",
+    ],
+  },
+  celticCross: {
+    request: "Do a Celtic Cross tarot reading.",
+    positions: [
+      "the heart of the matter",
+      "what crosses them",
+      "the root of the matter",
+      "the recent past",
+      "what they are reaching for",
+      "what is coming soon",
+      "how they see themself in this",
+      "the people and surroundings that affect them",
+      "their hopes and fears",
+      "the likely outcome",
+    ],
+  },
+  mindBodySpirit: {
+    request: "Do a mind, body and spirit tarot reading.",
+    positions: ["their mind", "their body", "their spirit"],
+  },
+  fourElements: {
+    request: "Do a tarot reading on how the four elements are balanced in them.",
+    positions: [
+      "fire, their drive and passion",
+      "water, their feelings",
+      "air, their thoughts",
+      "earth, their everyday life and roots",
+    ],
+  },
+  meetYourShadow: {
+    request: "Do a kind tarot reading on their shadow, the part of themself that they keep out of sight.",
+    positions: [
+      "what they hide",
+      "where it came from",
+      "how it shows up in their life",
+      "what it needs from them",
+      "the gift it holds",
+    ],
+  },
+  innerChild: {
+    request: "Do a tender tarot reading with a message from their inner child.",
+    positions: [
+      "who they were as a child",
+      "what their inner child misses",
+      "what their inner child needs to hear",
+      "how to play again",
+    ],
+  },
+  moonWishes: {
+    request: "Do a tarot reading on a wish they are making to the moon.",
+    positions: [
+      "the wish itself",
+      "what feeds the wish",
+      "what blocks the wish",
+      "the first step toward it",
+      "how it could bloom",
+    ],
+  },
+  sunMoonRising: {
+    request: "Do a tarot reading modeled on the sun, moon and rising signs. The cards stand in for the signs, so don't guess what their signs are.",
+    positions: [
+      "the sun, who they are at the core",
+      "the moon, how they feel inside",
+      "the rising sign, what others see first",
+    ],
+  },
+  twelveHouses: {
+    request: "Do a tarot reading that visits the twelve houses of astrology. The cards stand in for the houses, so don't guess at their birth chart.",
+    positions: [
+      "the 1st house, their self and how they come across",
+      "the 2nd house, money and self-worth",
+      "the 3rd house, talking, learning and ideas",
+      "the 4th house, home and family",
+      "the 5th house, fun, creativity and romance",
+      "the 6th house, daily work and wellbeing",
+      "the 7th house, partners",
+      "the 8th house, change and trust",
+      "the 9th house, travel and beliefs",
+      "the 10th house, career and reputation",
+      "the 11th house, friends and hopes",
+      "the 12th house, dreams and secrets",
+    ],
+  },
+  yearAhead: {
+    request: "Do a tarot reading for their next twelve months, starting with the month ahead.",
+    positions: [
+      "the first month", "the second month", "the third month", "the fourth month",
+      "the fifth month", "the sixth month", "the seventh month", "the eighth month",
+      "the ninth month", "the tenth month", "the eleventh month", "the twelfth month",
+    ],
+  },
+  mainCharacter: {
+    request: "Do a playful tarot reading of their life right now as if it were a movie.",
+    positions: ["the hero, who is them", "the sidekick", "the plot twist", "the soundtrack", "the ending"],
+  },
+  petThoughts: {
+    request: "Do a silly, affectionate tarot reading of what their pet is thinking.",
+    positions: ["what the pet thinks of them", "what the pet wants", "the pet's big secret"],
+  },
+  friendCheck: {
+    request: "Do a tarot reading on a friendship.",
+    positions: [
+      "what they bring to the friendship",
+      "what their friend brings to it",
+      "the magic the two make together",
+      "what the friendship needs from both of them",
+    ],
+  },
+  roadTrip: {
+    request: "Do a playful tarot reading about a trip, real or dreamed of.",
+    positions: [
+      "what to pack",
+      "who has the map",
+      "the wrong turn",
+      "the best stop",
+      "what they bring home",
+    ],
+  },
 };
 
 // A spread that someone laid out themself and took a picture of. The site sends

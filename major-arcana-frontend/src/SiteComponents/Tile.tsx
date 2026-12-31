@@ -5,13 +5,14 @@ type Props = {
   text: string;
   // Colors the tile to match its category page.
   className?: string;
-  // Leave out for a spread that isn't built yet. The tile then says so.
-  onClick?: () => void;
+  // A few words under the text, such as how many cards a spread has.
+  note?: string;
+  onClick: () => void;
 }
 
-function Tile({ title, text, className = '', onClick }: Props) {
-  const content = (
-    <>
+function Tile({ title, text, className = '', note, onClick }: Props) {
+  return (
+    <button type="button" className={`tile ${className}`} onClick={onClick}>
       <div className="tile-art">
         <img src={cardBack} alt="" />
         <img src={cardBack} alt="" />
@@ -20,14 +21,10 @@ function Tile({ title, text, className = '', onClick }: Props) {
       <div className="tile-text">
         <h2>{title}</h2>
         <p>{text}</p>
-        {!onClick && <span className="soon-label">Coming soon</span>}
+        {note && <span className="tile-note">{note}</span>}
       </div>
-    </>
+    </button>
   );
-
-  return onClick
-    ? <button type="button" className={`tile ${className}`} onClick={onClick}>{content}</button>
-    : <div className={`tile soon ${className}`}>{content}</div>;
 }
 
 export default Tile;

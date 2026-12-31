@@ -9,26 +9,14 @@ import Journal from './routes/Journal/Journal';
 import Patterns from './routes/Journal/Patterns';
 import About from './routes/About/About';
 import PhotoSpread from './routes/Photo/PhotoSpread';
+import CategoryPage from './routes/Spreads/CategoryPage';
+import Spread from './SiteComponents/Spread';
+import { CATEGORIES, spreadPath } from './spreads';
 
-// Love Imports
-import Love from './routes/Love/Love';
-import HTF from './routes/Love/HTF';
-
-// Career Imports
-import Career from './routes/Career/Career';
-import ShootingForward from './routes/Career/ShootingForward';
-import SelfReflection from './routes/Career/SelfReflection';
-
-// Daily Imports
-import Daily from './routes/Daily/Daily';
-import LinearDay from './routes/Daily/LinearDay';
-import DreamMessages from './routes/Daily/DreamMessages';
-import TrustYourGut from './routes/Daily/TrustYourGut';
-
+import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
 import Footer from './SiteComponents/Footer';
 import Tips from './routes/Tips/Tips';
-import Completionist from './routes/Career/Completionist';
 
 // Loaded only when opened, because the star chart maths is large.
 const JournalEntry = lazy(() => import('./routes/Journal/JournalEntry'));
@@ -47,6 +35,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <div id="top-of-page">
         {user && <TopBar onLogout={handleLogout} />}
       </div>
@@ -56,23 +45,27 @@ function App() {
         ) : (
           <>
             <Route path="/" element={<Home onLogout={handleLogout} />} />
-            <Route path="/career" element={<Career />} />
-            <Route path="/love" element={<Love />} />
-            <Route path="/daily" element={<Daily />} />
+            {CATEGORIES.map((category) => (
+              <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
+            ))}
+            {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
+              const props = { spread, category: category.key };
+              return (
+                <Route
+                  key={spread.key}
+                  path={spreadPath(spread)}
+                  element={spread.key === 'moonlight'
+                    ? <Suspense fallback={<div className="page" />}><Moonlight {...props} /></Suspense>
+                    : <Spread key={spread.key} {...props} />}
+                />
+              );
+            }))}
             <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
             <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
             <Route path="/about" element={<About />} />
-            <Route path="/HTF" element={<HTF />} />
-            <Route path="/linearDay" element={<LinearDay />} />
-            <Route path="/moonlight" element={<Suspense fallback={<div className="page" />}><Moonlight /></Suspense>} />
-            <Route path="/dreamMessages" element={<DreamMessages />} />
-            <Route path="/trustYourGut" element={<TrustYourGut />} />
-            <Route path="/shootingForward" element={<ShootingForward />} />
-            <Route path="/selfReflection" element={<SelfReflection />} />
-            <Route path="/completionist" element={<Completionist />} />
             <Route path="/tips" element={<Tips />} />
             <Route path="*" element={<Navigate to="/" />} />
           </>

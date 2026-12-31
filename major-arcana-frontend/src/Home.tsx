@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { getProfile } from "./profile";
 import Tile from "./SiteComponents/Tile";
+import { CATEGORIES } from "./spreads";
 import logo from "./assets/logo.webp";
 
 const MoonPanel = lazy(() => import("./SiteComponents/MoonPanel"));
@@ -48,24 +49,9 @@ const Home: React.FC<Props> = () => {
       <div className="page-body" id="services">
         <h2 className="section-title">Pick your path</h2>
         <div className="tile-grid">
-          <Tile
-            className="career"
-            title="Career"
-            text="Find direction at work and in your goals."
-            onClick={() => navigate("/career")}
-          />
-          <Tile
-            className="love"
-            title="Love"
-            text="Explore matters of the heart."
-            onClick={() => navigate("/love")}
-          />
-          <Tile
-            className="daily"
-            title="Daily"
-            text="Start the day with a fresh perspective."
-            onClick={() => navigate("/daily")}
-          />
+          {CATEGORIES.map(({ key, name, tile }) => (
+            <Tile key={key} className={key} title={name} text={tile} onClick={() => navigate(`/${key}`)} />
+          ))}
           <Tile
             className="stars"
             title="My Stars"

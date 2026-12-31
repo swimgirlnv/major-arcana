@@ -351,12 +351,14 @@ function drawWords(ctx: Context, { cards, question, line, reader }: Poster, top:
     if (reader) add(label(reader), '#b03a10');
   } else {
     add(label(cards.length === 1 ? 'My card says' : 'My cards say'), INK);
+    // A long list reaches down to the logo, so it stays narrow enough to miss it.
+    const box = { width: cards.length > 5 ? 720 : width, height: room - 34 };
     const words = cards.map(({ id, reversed }) => {
       const card = ALL_CARDS[id];
       const [word] = (reversed ? card.reverse : card.upright).split(',');
       return word[0].toUpperCase() + word.slice(1);
     });
-    add(fit(ctx, words.map((word) => word.replace(/ /g, '\u00a0')).join('\u00a0• '), display, { max: 52, min: 22 }, { width, height: room - 34 }), INK);
+    add(fit(ctx, words.map((word) => word.replace(/ /g, '\u00a0')).join('\u00a0• '), display, { max: 52, min: 22 }, box), INK);
   }
 
   let y = top + (bottom - top - blocks.reduce((sum, { text, gap }) => sum + text.height + gap, 0)) / 2;

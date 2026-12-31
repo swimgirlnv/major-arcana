@@ -5,6 +5,7 @@ import { ArrowBackIcon } from '@chakra-ui/icons';
 import { DrawnCard } from '../cards';
 import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
 import { errorText, getReading } from '../reading';
+import type { SpreadInfo } from '../spreads';
 import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
 import ReadingActions from './ReadingActions';
@@ -13,17 +14,13 @@ import TarotCard from './TarotCard';
 import '../routes/spread.css';
 
 type Props = {
-  // The spread's key in backend/functions/src/spreads.ts.
-  spread: string;
-  title: string;
-  description: string;
-  heroClassName: string;
-  backTo: string;
-  // The heading over each card, in the order the backend expects.
-  positions: string[];
+  spread: SpreadInfo;
+  // The key of the category it belongs to, which colors the heading.
+  category: string;
 }
 
-function Spread({ spread, title, description, heroClassName, backTo, positions }: Props) {
+function Spread({ spread, category }: Props) {
+  const { key, title, description, positions } = spread;
   const navigate = useNavigate();
   // Empty until the person has shuffled and picked.
   const [cards, setCards] = useState<DrawnCard[]>([]);
@@ -51,7 +48,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
     setStatus('loading');
     setReading(`${READERS[reader].name} is looking at your cards...`);
     try {
-      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...asked });
+      const result = await getReading({ spread: key, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...asked });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
@@ -63,10 +60,10 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
 
   return (
     <div className="spread-page">
-      <div className="hero-container">
-        <div className={heroClassName}>
+      <div className={`hero-container ${category}`}>
+        <div className="spread-hero">
           <h1>
-            <Button aria-label="Back" onClick={() => navigate(backTo)} background="transparent" size="m" _hover={{ backgroundColor: 'transparent' }}><ArrowBackIcon /></Button>
+            <Button aria-label="Back" onClick={() => navigate(`/${category}`)} background="transparent" size="m" _hover={{ backgroundColor: 'transparent' }}><ArrowBackIcon /></Button>
             {title}
           </h1>
           <p>{description}</p>
@@ -107,7 +104,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
           {status === 'done' && (
             <ReadingActions
               entry={{
-                spread,
+                spread: key,
                 title,
                 positions,
                 cards: cards.map(({ id, reversed }) => ({ id, reversed })),
