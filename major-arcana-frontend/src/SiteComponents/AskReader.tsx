@@ -36,6 +36,7 @@ function AskReader({ question, onQuestion, reader, onReader, disabled }: Props) 
         <div className="reader-options">
           {READER_KEYS.map((key) => (
             <label key={key} className={`reader-option ${key}`}>
+              <ReaderPortrait reader={key} />
               <input
                 type="radio"
                 name={`${id}-reader`}
@@ -43,9 +44,8 @@ function AskReader({ question, onQuestion, reader, onReader, disabled }: Props) 
                 checked={reader === key}
                 onChange={() => onReader(key)}
               />
-              <ReaderPortrait reader={key} />
               <span className="reader-name">{READERS[key].name}</span>
-              <span>{READERS[key].about}</span>
+              <span className="reader-about">{READERS[key].about}</span>
             </label>
           ))}
         </div>

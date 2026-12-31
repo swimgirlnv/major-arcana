@@ -71,9 +71,6 @@ function ChartWheel({ chart }: { chart: Chart }) {
           </g>
         );
       })}
-      <circle cx={CENTER} cy={CENTER} r="64" className="wheel-sun" />
-      <circle cx={CENTER} cy={CENTER} r="46" className="wheel-sun middle" />
-      <circle cx={CENTER} cy={CENTER} r="28" className="wheel-sun inner" />
       {chart.rising !== undefined && (() => {
         const [x1, y1] = point(chart.rising, OUTER + 6);
         const [x2, y2] = point(chart.rising, INNER - 6);
