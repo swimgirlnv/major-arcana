@@ -36,6 +36,7 @@
   padding: 32px clamp(14px, 3vw, 36px) 40px;
   border: var(--outline);
   border-radius: 32px;
+  box-shadow: var(--lift);
   /* Clears the top bar, which stays put. */
   scroll-margin-top: 100px;
   text-align: center;
