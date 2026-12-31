@@ -314,6 +314,15 @@ export const CATEGORIES: Category[] = [
     intro: 'Tarot and the stars go way back. These spreads borrow from the moon, the zodiac and the turning year.',
     spreads: [
       {
+        key: 'cosmicMatch',
+        card: 14,
+        title: 'Cosmic Match',
+        tile: 'You and a friend, a crush or your favorite cousin. Put your charts side by side, then pull cards for the pair.',
+        // routes/Match/CosmicMatch.tsx compares the two charts first.
+        description: 'Put two birth charts side by side, see where you click and where you clash, then pull five cards for the pair of you.',
+        positions: ['What You Bring', 'What They Bring', 'Your Spark', 'Your Homework', 'Where This Could Go'],
+      },
+      {
         key: 'moonlight',
         card: 18,
         title: 'By Moonlight',
@@ -422,7 +431,8 @@ export const ALL_SPREADS = CATEGORIES.flatMap((category) => category.spreads.map
 
 // Never the spread whose page is at `pathname`, so that picking again always changes it.
 export function randomSpread(pathname = ''): SpreadInfo {
-  const others = ALL_SPREADS.filter((spread) => spreadPath(spread) !== pathname);
+  // Cosmic Match needs someone else's birthday, so it isn't one to land on by chance.
+  const others = ALL_SPREADS.filter((spread) => spreadPath(spread) !== pathname && spread.key !== 'cosmicMatch');
   return others[Math.floor(Math.random() * others.length)];
 }
 

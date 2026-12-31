@@ -88,7 +88,7 @@ function JournalEntry() {
               <Notes key={entry.id} entry={entry} />
             </div>
             <DeleteEntry id={entry.id} />
-            <Onward stops={[findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${entry.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
+            <Onward stops={[findSpread(entry.spread) ? { ...spreadStop(entry.spread), title: 'Ask again', text: `Shuffle for a fresh ${findSpread(entry.spread)!.title} reading.` } : OWN_DECK, PATTERNS, STARS]} />
           </>
         )}
       </div>

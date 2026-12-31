@@ -63,6 +63,10 @@ On `/build`, people name a spread, write what each card stands for, find each ca
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
 
+## Cosmic Match
+
+`/cosmicMatch` compares the person's birth chart with someone else's and deals five cards for the pair. `major-arcana-frontend/src/match.ts` works out the comparison in the browser and holds its words. The other person's birth details are never saved or sent anywhere. Their name is saved only if the reading goes into the journal, as part of its title. Claude is told the kind of relationship, their signs and the angles between the two charts, and only if the person lets their own signs color their readings. Deploy the functions before the site, or these readings will fail.
+
 ## Birth charts and horoscopes
 
 The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astrology`, which only that person can reach. The site works out the chart in the browser (`major-arcana-frontend/src/astrology.ts`, with the astronomy-engine package) and sends the backend only the names of signs, planets and the angles between them. Birth dates, times and places never go to Claude.
