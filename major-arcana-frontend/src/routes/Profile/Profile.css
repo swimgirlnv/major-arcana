@@ -86,6 +86,12 @@
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 0 24px;
+  align-items: baseline;
+}
+
+/* No gap for a message that isn't there. */
+.account-row > [role='status']:empty {
+  margin-top: -14px;
 }
 
 .account-form {
