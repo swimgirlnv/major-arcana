@@ -47,6 +47,10 @@ Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads a
 
 On `/photo`, people take a picture of a spread they laid out themselves. `readSpreadPhoto` asks Claude which cards are in it, the person corrects any mistakes, and `getReading` gives the reading. The photo goes to Claude but isn't stored. These spreads can include the 56 minor arcana, listed in `major-arcana-frontend/src/minorCards.ts` and `backend/functions/src/cards.ts`. Keep the two lists the same.
 
+## The card of the day
+
+Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
+
 ## Birth charts and horoscopes
 
 The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astrology`, which only that person can reach. The site works out the chart in the browser (`major-arcana-frontend/src/astrology.ts`, with the astronomy-engine package) and sends the backend only the names of signs, planets and the angles between them. Birth dates, times and places never go to Claude.
