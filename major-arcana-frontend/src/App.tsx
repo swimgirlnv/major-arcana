@@ -8,6 +8,7 @@ import TopBar from './SiteComponents/TopBar';
 import Journal from './routes/Journal/Journal';
 import JournalEntry from './routes/Journal/JournalEntry';
 import About from './routes/About/About';
+import PhotoSpread from './routes/Photo/PhotoSpread';
 
 // Love Imports
 import Love from './routes/Love/Love';
@@ -52,6 +53,7 @@ function App() {
             <Route path="/career" element={<Career />} />
             <Route path="/love" element={<Love />} />
             <Route path="/daily" element={<Daily />} />
+            <Route path="/photo" element={<PhotoSpread />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/:id" element={<JournalEntry />} />
             <Route path="/about" element={<About />} />

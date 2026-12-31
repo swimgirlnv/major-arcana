@@ -1,7 +1,7 @@
-import { CARDS } from '../../cards';
+import { ALL_CARDS } from '../../minorCards';
 
 function DrawnCardImage({ card }: { card: { id: number; reversed: boolean } }) {
-  const { name, image } = CARDS[card.id];
+  const { name, image } = ALL_CARDS[card.id];
 
   return (
     <img

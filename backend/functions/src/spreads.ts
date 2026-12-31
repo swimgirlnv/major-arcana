@@ -67,3 +67,24 @@ export const SPREADS: Record<string, Spread> = {
     ],
   },
 };
+
+// A spread that someone laid out themself and took a picture of. The site sends
+// what each spot stands for along with the cards.
+export const PHOTO_SPREAD = "photo";
+export const MAX_PHOTO_CARDS = 22;
+export const MAX_POSITION_LENGTH = 60;
+
+export function parsePhotoSpread(positions: unknown): Spread | undefined {
+  if (
+    !Array.isArray(positions) ||
+    positions.length < 1 ||
+    positions.length > MAX_PHOTO_CARDS ||
+    !positions.every((p) => typeof p === "string" && p.trim() && p.length <= MAX_POSITION_LENGTH)
+  ) {
+    return undefined;
+  }
+  return {
+    request: "Do a tarot reading of a spread that they laid out themself with their own deck.",
+    positions: positions.map((p: string) => `"${p.replace(/\s+/g, " ").trim()}"`),
+  };
+}

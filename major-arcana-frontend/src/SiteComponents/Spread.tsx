@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FirebaseError } from 'firebase/app';
-import { httpsCallable } from 'firebase/functions';
 import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
-import { functions } from '../../firebase';
 import { drawCards } from '../cards';
 import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
+import { errorText, getReading } from '../reading';
 import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
@@ -23,22 +21,6 @@ type Props = {
   // The heading over each card, in the order the backend expects.
   positions: string[];
 }
-
-type ReadingRequest = {
-  spread: string;
-  cards: { id: number; reversed: boolean }[];
-  question?: string;
-  reader: ReaderKey;
-};
-
-const getReading = httpsCallable<ReadingRequest, { reading: string }>(
-  functions,
-  'getReading',
-  { timeout: 120_000 },
-);
-
-// These errors carry a message that the backend wrote for the reader.
-const READER_ERRORS = ['functions/unauthenticated', 'functions/resource-exhausted', 'functions/unavailable'];
 
 function Spread({ spread, title, description, heroClassName, backTo, positions }: Props) {
   const navigate = useNavigate();
@@ -61,11 +43,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
       setStatus('done');
     } catch (error) {
       console.error(error);
-      setReading(
-        error instanceof FirebaseError && READER_ERRORS.includes(error.code)
-          ? error.message
-          : 'Something went wrong. Please try again.',
-      );
+      setReading(errorText(error));
       setStatus('ready');
     }
   };
