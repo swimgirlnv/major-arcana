@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { auth } from "../firebase";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Access, getAccess } from "./access";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from "./Home";
 import Login from "./Login";
 import TopBar from './SiteComponents/TopBar';
@@ -14,6 +15,11 @@ import CategoryPage from './routes/Spreads/CategoryPage';
 import Spread from './SiteComponents/Spread';
 import { CATEGORIES, spreadPath } from './spreads';
 import BuildSpread from './routes/Build/BuildSpread';
+
+import Doorway from './routes/Join/Doorway';
+import Join from './routes/Join/Join';
+import NoInvite from './routes/Join/NoInvite';
+import Invites from './routes/Invites/Invites';
 
 import ScrollToTop from './SiteComponents/ScrollToTop';
 import Surprise from './SiteComponents/Surprise';
@@ -34,59 +40,122 @@ const SPECIAL_SPREADS: Record<string, typeof Moonlight | undefined> = {
   cosmicMatch: CosmicMatch,
 };
 
+const handleLogout = () => signOut(auth);
+
+function useInviteCode(): string {
+  const { pathname, hash } = useLocation();
+  return pathname === '/join' ? hash.slice(1) : '';
+}
+
+function LoggedOut() {
+  const code = useInviteCode();
+  return (
+    <>
+      {code ? <Join key={code} code={code} /> : <Login />}
+      <Footer />
+    </>
+  );
+}
+
+// Lets members in, and turns an invite link into membership.
+function LoggedIn({ user }: { user: User }) {
+  const code = useInviteCode();
+  const [access, setAccess] = useState<Access>();
+  const [failed, setFailed] = useState(false);
+  // Counts up to check again after a failure.
+  const [attempt, setAttempt] = useState(0);
+  const isMember = access?.member === true;
+
+  useEffect(() => {
+    if (isMember) return;
+    let current = true;
+    setFailed(false);
+    getAccess(user, code)
+      .then((found) => current && setAccess(found))
+      .catch((error) => {
+        console.error(error);
+        if (current) setFailed(true);
+      });
+    return () => {
+      current = false;
+    };
+  }, [user, code, attempt, isMember]);
+
+  if (isMember) return <Site access={access} />;
+
+  return (
+    <>
+      {failed ? (
+        <Doorway title="We couldn't open the door" cards={[9, 16, 12]}>
+          <p>Something went wrong while letting you in. Your account is fine.</p>
+          <button type="button" className="groovy-button" onClick={() => setAttempt(attempt + 1)}>Try again</button>
+          <button type="button" className="text-link" onClick={handleLogout}>Log out</button>
+        </Doorway>
+      ) : access ? (
+        <NoInvite email={user.email} isOld={code !== ''} onLogout={handleLogout} />
+      ) : (
+        <Doorway title="Opening the door" cards={[6, 0, 19]}><p role="status">One moment...</p></Doorway>
+      )}
+      <Footer />
+    </>
+  );
+}
+
+function Site({ access }: { access: Access }) {
+  return (
+    <>
+      <TopBar onLogout={handleLogout} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/spreads" element={<AllSpreads />} />
+        {CATEGORIES.map((category) => (
+          <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
+        ))}
+        {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
+          const props = { spread, category: category.key };
+          const Special = SPECIAL_SPREADS[spread.key];
+          return (
+            <Route
+              key={spread.key}
+              path={spreadPath(spread)}
+              element={Special
+                ? <Suspense fallback={<div className="page" />}><Special {...props} /></Suspense>
+                : <Spread key={spread.key} {...props} />}
+            />
+          );
+        }))}
+        <Route path="/photo" element={<PhotoSpread />} />
+        <Route path="/build" element={<BuildSpread />} />
+        <Route path="/journal" element={<Journal />} />
+        <Route path="/journal/patterns" element={<Patterns />} />
+        <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
+        <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
+        <Route path="/about" element={<About />} />
+        <Route path="/tips" element={<Tips />} />
+        <Route path="/quiz" element={<Quiz />} />
+        <Route path="/invites" element={<Invites />} />
+        <Route path="/join" element={<Navigate to="/" replace state={{ welcome: access.isNew }} />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+      <Surprise />
+      <SoundSwitch />
+      <Footer onLogout={handleLogout} isOwner={access.owner} />
+    </>
+  );
+}
+
 function App() {
   // undefined until Firebase has checked for a saved login.
   const [user, setUser] = useState<User | null | undefined>(undefined);
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);
 
-  const handleLogout = () => signOut(auth);
-
   if (user === undefined) return null;
 
   return (
     <Router>
       <ScrollToTop />
-      {user && <TopBar onLogout={handleLogout} />}
-      <Routes>
-        {!user ? (
-          <Route path="*" element={<Login />} />
-        ) : (
-          <>
-            <Route path="/" element={<Home />} />
-            <Route path="/spreads" element={<AllSpreads />} />
-            {CATEGORIES.map((category) => (
-              <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
-            ))}
-            {CATEGORIES.flatMap((category) => category.spreads.map((spread) => {
-              const props = { spread, category: category.key };
-              const Special = SPECIAL_SPREADS[spread.key];
-              return (
-                <Route
-                  key={spread.key}
-                  path={spreadPath(spread)}
-                  element={Special
-                    ? <Suspense fallback={<div className="page" />}><Special {...props} /></Suspense>
-                    : <Spread key={spread.key} {...props} />}
-                />
-              );
-            }))}
-            <Route path="/photo" element={<PhotoSpread />} />
-            <Route path="/build" element={<BuildSpread />} />
-            <Route path="/journal" element={<Journal />} />
-            <Route path="/journal/patterns" element={<Patterns />} />
-            <Route path="/journal/:id" element={<Suspense fallback={<div className="page" />}><JournalEntry /></Suspense>} />
-            <Route path="/astrology" element={<Suspense fallback={<div className="page" />}><Astrology /></Suspense>} />
-            <Route path="/about" element={<About />} />
-            <Route path="/tips" element={<Tips />} />
-            <Route path="/quiz" element={<Quiz />} />
-            <Route path="*" element={<Navigate to="/" />} />
-          </>
-        )}
-      </Routes>
-      <Surprise />
-      {user && <SoundSwitch />}
-      <Footer onLogout={user ? handleLogout : undefined} />
+      {user ? <LoggedIn key={user.uid} user={user} /> : <LoggedOut />}
     </Router>
   );
 }

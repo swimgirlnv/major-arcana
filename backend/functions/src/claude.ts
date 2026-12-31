@@ -3,6 +3,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
 import { HttpsError } from "firebase-functions/v2/https";
+import type { MemberId } from "./members";
 
 export const anthropicApiKey = defineSecret("ANTHROPIC_API_KEY");
 
@@ -11,7 +12,7 @@ const DAILY_READINGS_PER_USER = 20;
 const DAILY_READINGS_TOTAL = 200;
 
 // Counts one call against the daily limits, or throws when they are used up.
-export async function countReading(uid: string): Promise<void> {
+export async function countReading(uid: MemberId): Promise<void> {
   const db = getFirestore();
   const day = new Date().toISOString().slice(0, 10);
   const userRef = db.doc(`readingCounts/${day}/users/${uid}`);

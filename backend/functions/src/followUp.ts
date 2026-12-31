@@ -1,5 +1,6 @@
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { requireMember } from "./members";
 import { parseQuestion, parseReader, questionLine, Reader, readerVoice, SAFETY_RULE } from "./readers";
 import { parseRequest } from "./reading";
 
@@ -59,9 +60,7 @@ function parseNewQuestion(value: unknown): string {
 export const askFollowUp = onCall(
   { secrets: [anthropicApiKey], timeoutSeconds: 120, maxInstances: 5 },
   async (request): Promise<{ answer: string }> => {
-    if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please log in to talk with your reader.");
-    }
+    const uid = requireMember(request);
     const { reading, chat, followUp, reader } = (request.data ?? {}) as Record<string, unknown>;
     const { prompt } = parseRequest(request.data);
     if (!isText(reading, MAX_READING_LENGTH)) {
@@ -70,7 +69,7 @@ export const askFollowUp = onCall(
     const turns = parseChat(chat);
     const question = parseNewQuestion(followUp);
 
-    await countReading(request.auth.uid);
+    await countReading(uid);
     const answer = await askClaude({
       system: systemPrompt(parseReader(reader)),
       history: [

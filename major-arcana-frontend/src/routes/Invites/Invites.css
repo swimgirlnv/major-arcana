@@ -1,0 +1,54 @@
+.invites {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.invite-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px clamp(20px, 5vw, 36px);
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  font-size: 1.1rem;
+}
+
+.invite-panel h2 {
+  font-size: 1.7rem;
+}
+
+.invite-panel input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--bark);
+  border-radius: 14px;
+  background: var(--cream);
+  text-overflow: ellipsis;
+}
+
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.invite-confirm {
+  padding: 18px 20px;
+  border: 2px solid var(--bark);
+  border-radius: 20px;
+  background: var(--peach);
+}
+
+.invite-confirm p {
+  margin-bottom: 14px;
+}
+
+.invite-actions .text-link {
+  min-height: 44px;
+}
