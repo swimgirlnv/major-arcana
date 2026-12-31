@@ -7,6 +7,8 @@
       "**/node_modules/**"
     ],
     "rewrites": [
+      { "source": "/join", "destination": "/join.html" },
+      { "source": "/build", "destination": "/build.html" },
       {
         "source": "!/assets/**",
         "destination": "/index.html"
