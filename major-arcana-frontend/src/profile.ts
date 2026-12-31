@@ -5,8 +5,10 @@ import {
   getDoc,
   getDocs,
   setDoc,
+  updateDoc,
   writeBatch,
 } from 'firebase/firestore/lite';
+import { updateProfile } from 'firebase/auth';
 import { httpsCallable } from 'firebase/functions';
 import { auth, db, functions } from '../firebase';
 import { withReading } from './allowance';
@@ -47,11 +49,36 @@ function horoscopeDoc(date: string) {
 
 export async function getProfile(): Promise<Profile | null> {
   const snapshot = await getDoc(profileDoc());
-  return snapshot.exists() ? (snapshot.data() as Profile) : null;
+  if (!snapshot.exists()) return null;
+  const profile = snapshot.data() as Profile;
+  return { ...profile, name: accountName() || profile.name };
 }
 
 export async function saveProfile(profile: Profile): Promise<void> {
   await setDoc(profileDoc(), profile);
+  await saveAccountName(profile.name);
+}
+
+// The name belongs to the account, so people can have one without birth
+// details. The profile keeps a copy, the only one for people who chose their
+// name before that.
+export const MAX_NAME_LENGTH = 40;
+
+export const accountName = () => auth.currentUser?.displayName ?? '';
+
+async function saveAccountName(name: string): Promise<void> {
+  if (auth.currentUser && name !== accountName()) {
+    await updateProfile(auth.currentUser, { displayName: name });
+  }
+}
+
+export async function getName(): Promise<string> {
+  return accountName() || ((await getProfile())?.name ?? '');
+}
+
+export async function saveName(name: string): Promise<void> {
+  if ((await getDoc(profileDoc())).exists()) await updateDoc(profileDoc(), { name });
+  await saveAccountName(name);
 }
 
 // Removes the birth details and every horoscope written from them.

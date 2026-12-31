@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { auth } from '../../../firebase';
 import { Allowance, refreshAllowance, resetTime, useAllowance } from '../../allowance';
 import { CARD_BACK } from '../../cards';
 import { JOURNAL, SPREADS, STARS } from '../../onward';
-import { getProfile } from '../../profile';
+import { getName } from '../../profile';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
+import Account from './Account';
+import '../Join/Doorway.css';
+import '../Journal/Journal.css';
 import './Profile.css';
 
 // A card for each reading of the day, faded once it's used.
@@ -28,7 +29,7 @@ function Readings({ allowance }: { allowance: Allowance }) {
   );
 }
 
-function ProfilePage({ onLogout }: { onLogout: () => void }) {
+function ProfilePage({ onLogout, isOwner }: { onLogout: () => void; isOwner: boolean }) {
   const allowance = useAllowance();
   const [checking, setChecking] = useState(!allowance);
   const [name, setName] = useState('');
@@ -42,7 +43,7 @@ function ProfilePage({ onLogout }: { onLogout: () => void }) {
   useEffect(() => {
     void check();
     // The page works without a name.
-    getProfile().then((profile) => setName(profile?.name ?? '')).catch(console.error);
+    getName().then(setName).catch(console.error);
   }, []);
 
   return (
@@ -63,6 +64,8 @@ function ProfilePage({ onLogout }: { onLogout: () => void }) {
           )}
         </section>
 
+        <Account name={name} onName={setName} isOwner={isOwner} onLogout={onLogout} />
+
         <section className="profile-panel">
           <h2>What uses one up</h2>
           <ul>
@@ -72,15 +75,6 @@ function ProfilePage({ onLogout }: { onLogout: () => void }) {
             <li>Your horoscope, once a day</li>
           </ul>
           <p>Your card of the day, the daily quiz and everything in your journal are always free.</p>
-        </section>
-
-        <section className="profile-panel">
-          <h2>Your account</h2>
-          <p className="profile-email">{auth.currentUser?.email}</p>
-          <div className="profile-actions">
-            <Link className="text-link" to="/astrology">{name ? 'Change your name or birth details' : 'Add your name and birth details'}</Link>
-            <button type="button" className="text-link" onClick={onLogout}>Log out</button>
-          </div>
         </section>
         <Onward stops={[SPREADS, JOURNAL, STARS]} />
       </div>

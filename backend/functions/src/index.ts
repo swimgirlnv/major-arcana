@@ -5,6 +5,7 @@ import { anthropicApiKey, askClaude } from "./claude";
 import { requireMember } from "./members";
 import { parseRequest } from "./reading";
 
+export { deleteAccount } from "./account";
 export { getAllowance } from "./allowance";
 export { askFollowUp } from "./followUp";
 export { getHoroscope } from "./horoscope";

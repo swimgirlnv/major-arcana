@@ -55,6 +55,12 @@ OWNER_UID=the account's User UID, from Firebase console > Authentication > Users
 
 Deploy from a folder that has this file, or nobody will be able to make links. To remove someone, disable their account in Firebase console > Authentication; it stops working within an hour.
 
+## Profiles
+
+On `/profile` people change their name, email and password (`major-arcana-frontend/src/account.ts`, after asking for the password again). The name is the account's display name in Firebase Authentication, with a copy in the birth details. A new email only takes effect when the person opens the link sent to it; the words of that message are in Firebase console > Authentication > Templates. Everything is stored under the account's User UID, so a new email changes nothing else.
+
+`deleteAccount` (`backend/functions/src/account.ts`) deletes an account and everything under `users/{uid}`. It refuses the owner's account. Anything new that belongs to a person should go under `users/{uid}` too, so that it's deleted with the rest.
+
 ## Add a spread
 
 The spreads and their categories are listed in `major-arcana-frontend/src/spreads.ts`, which the menu, home page, category pages and routes all read. `card` is the painted card shown on it. Add the same key to `backend/functions/src/spreads.ts`, with what each card stands for in the same order. The two lists must have the same number of cards. Deploy the functions before the site, or readings for a new spread will fail.

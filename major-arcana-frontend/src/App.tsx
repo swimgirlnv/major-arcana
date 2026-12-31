@@ -133,7 +133,7 @@ function Site({ access }: { access: Access }) {
             <Route path="/journal/patterns" element={<Patterns />} />
             <Route path="/journal/:id" element={<JournalEntry />} />
             <Route path="/astrology" element={<Astrology />} />
-            <Route path="/profile" element={<ProfilePage onLogout={handleLogout} />} />
+            <Route path="/profile" element={<ProfilePage onLogout={handleLogout} isOwner={access.owner} />} />
             <Route path="/about" element={<About />} />
             <Route path="/tips" element={<Tips />} />
             <Route path="/quiz" element={<Quiz />} />

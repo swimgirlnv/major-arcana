@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Focus, FOCUSES, today } from '../../astrology';
-import { BirthPlace, deleteHoroscope, Profile, saveProfile } from '../../profile';
+import { accountName, BirthPlace, deleteHoroscope, MAX_NAME_LENGTH, Profile, saveProfile } from '../../profile';
 import PlaceField from './PlaceField';
 
 type Props = {
@@ -15,7 +15,7 @@ const horoscopeInputs = ({ birthDate, birthTime, birthPlace, focus }: Profile) =
 );
 
 function ProfileForm({ profile, onSaved, onCancel }: Props) {
-  const [name, setName] = useState(profile?.name ?? '');
+  const [name, setName] = useState(profile?.name ?? accountName());
   const [birthDate, setBirthDate] = useState(profile?.birthDate ?? '');
   const [birthTime, setBirthTime] = useState(profile?.birthTime ?? '');
   const [birthPlace, setBirthPlace] = useState<BirthPlace | null>(profile?.birthPlace ?? null);
@@ -52,7 +52,7 @@ function ProfileForm({ profile, onSaved, onCancel }: Props) {
       <h2>{profile ? 'Edit your details' : 'When did you arrive on Earth?'}</h2>
       <div className="stars-field">
         <label htmlFor="name">What should we call you? <span>(optional)</span></label>
-        <input id="name" value={name} maxLength={40} autoComplete="given-name" onChange={(event) => setName(event.target.value)} />
+        <input id="name" value={name} maxLength={MAX_NAME_LENGTH} autoComplete="given-name" onChange={(event) => setName(event.target.value)} />
       </div>
       <div className="stars-row">
         <div className="stars-field">

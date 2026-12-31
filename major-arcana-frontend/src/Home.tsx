@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { CARD_BACK, smallPicture } from "./cards";
 import { formatDate, JournalEntry, listEntries } from "./journal";
-import { getProfile } from "./profile";
+import { getName } from "./profile";
 import DrawnCardImage from "./routes/Journal/DrawnCardImage";
 import CardFan from "./SiteComponents/CardFan";
 import SurpriseMe from "./SiteComponents/SurpriseMe";
@@ -44,8 +44,8 @@ function Home() {
 
   useEffect(() => {
     // The page works without a name or a reading.
-    getProfile()
-      .then((profile) => setUserName(profile?.name ?? ""))
+    getName()
+      .then(setUserName)
       .catch(console.error);
     listEntries(undefined, 1)
       .then(({ entries }) => setLatest(entries[0]))
