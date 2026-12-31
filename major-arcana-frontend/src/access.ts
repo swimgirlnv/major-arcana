@@ -1,6 +1,7 @@
 import type { User } from 'firebase/auth';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
+import { LINK_ORIGIN } from './links';
 
 // The site is invite-only. backend/functions/src/members.ts decides who gets in
 // and marks them as a member in their login token.
@@ -39,7 +40,7 @@ export const manageInvite = httpsCallable<InviteRequest, Invites>(
 );
 
 // The code goes after the #, which browsers don't send to the web server.
-export const inviteLink = (code: string) => `${window.location.origin}/join#${code}`;
+export const inviteLink = (code: string) => `${LINK_ORIGIN}/join#${code}`;
 
 // Reads the person's login token. If it doesn't make them a member, asks the
 // backend to let them in, with the code if they have one.

@@ -9,6 +9,8 @@
     "rewrites": [
       { "source": "/join", "destination": "/join.html" },
       { "source": "/build", "destination": "/build.html" },
+      { "source": "/friends/add", "destination": "/friend.html" },
+      { "source": "/friends/spread/*", "destination": "/group.html" },
       {
         "source": "!/assets/**",
         "destination": "/index.html"

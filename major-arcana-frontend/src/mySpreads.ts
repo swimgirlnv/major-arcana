@@ -11,6 +11,7 @@ import {
   updateDoc,
 } from 'firebase/firestore/lite';
 import { auth, db } from '../firebase';
+import { LINK_ORIGIN } from './links';
 
 // A spread without its question or cards. Saved ones are stored at
 // users/{uid}/spreads/{id}. backend/firestore.rules lists the allowed fields,
@@ -70,7 +71,7 @@ export function shareLink({ name, positions }: Layout): string {
   if (name) params.set('name', name);
   // Last, because chat apps can drop a full stop from the end of a link.
   params.set('shared', '1');
-  return `${window.location.origin}/build#${params}`;
+  return `${LINK_ORIGIN}/build#${params}`;
 }
 
 // Anyone can write a link, so this keeps only what fits the limits.
