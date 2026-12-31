@@ -29,7 +29,7 @@ function TarotCard({ header, card, onReveal }: Props) {
   return (
     <Card maxW="sm" justifyContent='center' alignItems='center' maxWidth='301' minWidth="300">
       <CardHeader>{header}</CardHeader>
-      <div className="card-stage">
+      <div className={`card-stage ${isRevealed ? "revealed" : ""}`}>
         <button
           type="button"
           className={`card ${isFlipped ? "flip" : ""}`}
