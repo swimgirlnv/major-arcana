@@ -1,15 +1,32 @@
 /* The birth details form */
 .stars-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  max-width: 640px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
   padding: 32px clamp(20px, 5vw, 40px) 36px;
   border: var(--outline);
   border-radius: 32px;
   background: var(--paper);
-  box-shadow: 8px 8px 0 var(--bark);
+  box-shadow: var(--lift);
+}
+
+/* The last choice and its checkbox share a row. Everything else gets its own. */
+.stars-form > :not(.stars-field:has(select), .stars-check) {
+  grid-column: 1 / -1;
+}
+
+.stars-form > .groovy-button {
+  justify-self: start;
+}
+
+.stars-form > .stars-check {
+  align-self: end;
+}
+
+@media (max-width: 760px) {
+  .stars-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .stars-form h2 {
@@ -19,7 +36,7 @@
 .stars-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 20px;
+  gap: inherit;
 }
 
 .stars-field label {
@@ -93,8 +110,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 720px;
-  margin: 0 auto 64px;
+  margin-bottom: 64px;
+}
+
+.horoscope .journal-panel {
+  padding-inline: var(--text-inset);
 }
 
 .horoscope .section-title {

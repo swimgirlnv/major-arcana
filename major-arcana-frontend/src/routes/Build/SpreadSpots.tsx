@@ -43,7 +43,7 @@ function SpreadSpots({ spots, onChange, disabled }: Props) {
 
   return (
     <fieldset className="spread-spots" disabled={disabled}>
-      <ol>
+      <ol className="card-row small">
         {spots.map((spot, i) => {
           const name = spotName(spot, i);
           const card = spot.id === undefined ? undefined : ALL_CARDS[spot.id];

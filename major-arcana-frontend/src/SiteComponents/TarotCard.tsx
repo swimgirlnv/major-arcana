@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Card, CardBody, CardHeader, Image } from '@chakra-ui/react';
 import { CARD_BACK, DrawnCard } from '../cards';
 import { playSound } from '../sounds';
-import { showSurprise } from '../surprises';
 import './TarotCard.css';
 
 type Props = {
@@ -19,7 +18,6 @@ type Props = {
 function TarotCard({ header, card, onReveal }: Props) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
-  const stageRef = useRef<HTMLDivElement>(null);
 
   const cardTitle = card.reversed ? `${card.name}, reversed` : card.name;
 
@@ -27,14 +25,13 @@ function TarotCard({ header, card, onReveal }: Props) {
     setIsFlipped(!isFlipped);
     setIsRevealed(true);
     playSound('flip');
-    if (!isRevealed) showSurprise(card.id, stageRef.current);
     onReveal();
   }
 
   return (
-    <Card maxW="sm" justifyContent='center' alignItems='center' maxWidth='301' minWidth="300">
+    <Card alignItems="center">
       <CardHeader>{header}</CardHeader>
-      <div ref={stageRef} className={`card-stage ${isRevealed ? "revealed" : ""}`}>
+      <div className="card-stage">
         <button
           type="button"
           className={`card ${isFlipped ? "flip" : ""}`}
@@ -49,11 +46,10 @@ function TarotCard({ header, card, onReveal }: Props) {
           </span>
         </button>
       </div>
-      <CardBody>
+      <CardBody className="card-meaning" aria-live="polite">
         {/* The card shows its own name, which is upside down when it's reversed. */}
         {isRevealed && card.reversed && <p><span className="reversed-label">{cardTitle}</span></p>}
-        <p className={isRevealed && card.reversed ? "other-meaning" : ""}>Upright: {isRevealed ? card.upright : "?"}</p>
-        <p className={isRevealed && !card.reversed ? "other-meaning" : ""}>Reverse: {isRevealed ? card.reverse : "?"}</p>
+        {isRevealed && <p>{card.reversed ? card.reverse : card.upright}</p>}
       </CardBody>
     </Card>
   );

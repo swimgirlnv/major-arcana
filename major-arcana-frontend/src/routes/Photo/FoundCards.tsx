@@ -26,7 +26,7 @@ function FoundCards({ cards, onChange, disabled }: Props) {
 
   return (
     <fieldset className="found-cards" disabled={disabled}>
-      <ol>
+      <ol className="card-row small">
         {cards.map((card, i) => {
           const { name } = ALL_CARDS[card.id];
           return (

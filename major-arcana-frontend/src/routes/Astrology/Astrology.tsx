@@ -25,7 +25,7 @@ function BigThree({ chart }: { chart: Chart }) {
   ];
 
   return (
-    <ul className="journal-cards">
+    <ul className="journal-cards card-row small">
       {parts.map(({ title, text, signs }) => {
         const card = CARDS[SIGNS[signs[0]].card];
         return (
