@@ -13,10 +13,15 @@
   margin: 0 auto;
 }
 
-/* The card */
-.daily-card-flip {
-  position: relative;
+/* The card. The wrapper moves for surprises, because the card's own transform
+   turns it over. */
+.daily-card-stage {
   flex: none;
+}
+
+.daily-card-flip {
+  display: block;
+  position: relative;
   width: 190px;
   height: 326px;
   transform: perspective(1100px);

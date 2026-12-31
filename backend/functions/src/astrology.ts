@@ -3,7 +3,7 @@ import { HttpsError } from "firebase-functions/v2/https";
 // The site works out the star chart itself and sends only names from these
 // lists, so birth dates, times and places never reach this backend or Claude.
 // They must match major-arcana-frontend/src/astrology.ts.
-const SIGNS = [
+export const SIGNS = [
   "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
 ];
