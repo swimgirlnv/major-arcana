@@ -3,6 +3,8 @@
 }
 
 .spread-name {
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 32px 24px 0;
   text-align: center;
 }
@@ -17,7 +19,6 @@
 
 .spread-name input {
   width: 100%;
-  max-width: 640px;
   padding: 14px 20px;
   border: var(--outline);
   border-radius: 24px;
@@ -43,12 +44,7 @@
 }
 
 .spread-spots ol {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
   margin-bottom: 28px;
-  list-style: none;
 }
 
 .spread-spots > ol > li {
@@ -56,7 +52,6 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: 230px;
   overflow: hidden;
   padding-bottom: 14px;
   border: var(--outline);
@@ -279,16 +274,7 @@
   font-weight: 700;
 }
 
-/* Two spots to a row on phones */
 @media (max-width: 520px) {
-  .spread-spots ol {
-    gap: 20px 12px;
-  }
-
-  .spread-spots > ol > li {
-    width: calc(50% - 6px);
-  }
-
   .spot-actions {
     padding: 0 4px;
   }
@@ -307,7 +293,7 @@
 /* Saved and shared spreads */
 .shared-note {
   width: calc(100% - 48px);
-  max-width: 640px;
+  max-width: var(--wide);
   margin: 32px auto 0;
   padding: 16px 24px;
   border: var(--outline);
@@ -323,18 +309,9 @@
   padding: 40px 24px 16px;
 }
 
-.saved-spreads > ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  list-style: none;
-}
-
 .saved-spreads > ul > li {
   display: flex;
   flex-direction: column;
-  width: 300px;
   padding: 20px 22px;
   border: var(--outline);
   border-radius: 24px;
@@ -413,7 +390,6 @@
   align-items: center;
   gap: 16px;
   width: 100%;
-  max-width: 720px;
   margin-top: 24px;
   padding: 28px 24px;
   border: var(--outline);

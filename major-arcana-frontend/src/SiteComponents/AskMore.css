@@ -1,7 +1,6 @@
 /* The conversation under a reading */
 .ask-more {
   width: 100%;
-  max-width: 720px;
   margin: 48px auto 0;
   text-align: left;
 }
@@ -15,7 +14,7 @@
 .chat-question,
 .chat-answer {
   width: fit-content;
-  max-width: 88%;
+  max-width: min(88%, 70ch);
   margin-bottom: 18px;
   padding: 14px 20px;
   border: var(--outline);

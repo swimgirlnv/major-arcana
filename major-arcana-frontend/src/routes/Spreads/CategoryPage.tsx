@@ -18,7 +18,7 @@ function CategoryPage({ category }: { category: Category }) {
       {key === 'daily' && <CardOfTheDay />}
       <div className="page-body">
         <CategoryPills />
-        <div className="spread-grid">
+        <div className="card-row">
           {spreads.map((spread) => <SpreadTile key={spread.key} spread={spread} category={key} />)}
         </div>
         <p className="category-intro">{intro}</p>

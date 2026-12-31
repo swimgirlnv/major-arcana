@@ -23,17 +23,12 @@
 
 /* The cards */
 .content-box {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 32px;
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 32px 24px 40px;
 }
 
 .content-box .chakra-card {
-  height: 100%;
   overflow: hidden;
   justify-content: flex-start;
   border: var(--outline);
@@ -72,7 +67,7 @@
   width: 190px;
   height: 326px;
   transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition: transform 0.6s ease-in-out;
 }
 
 .card:not(.flip):hover {
@@ -113,7 +108,7 @@
 }
 
 .reading .chakra-card {
-  max-width: 720px;
+  max-width: var(--wide);
   background: transparent;
   color: inherit;
 }
@@ -146,7 +141,7 @@
 
 .reading .chakra-card__body {
   margin-top: 28px;
-  padding: 28px clamp(20px, 5vw, 40px);
+  padding: 28px var(--text-inset);
   border: var(--outline);
   border-radius: 24px;
   background: var(--paper);

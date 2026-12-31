@@ -104,7 +104,7 @@ function Spread({ spread, category, children, isReady = true, match, savedTitle 
       {isReady && (!cards.length ? (
         <ShuffleRitual positions={positions} onDeal={setCards} />
       ) : (
-        <div className="content-box dealt" ref={cardsRef} tabIndex={-1} aria-label="Your cards" role="group">
+        <div className="content-box card-row dealt" ref={cardsRef} tabIndex={-1} aria-label="Your cards" role="group">
           {cards.map((card, i) => (
             <TarotCard
               key={card.id}
@@ -116,7 +116,7 @@ function Spread({ spread, category, children, isReady = true, match, savedTitle 
         </div>
       ))}
       <div className="reading" hidden={!cards.length}>
-        <Card maxW="lg" w="100%" boxShadow="none">
+        <Card w="100%" boxShadow="none">
           <Button
             className="CotD"
             onClick={handleReading}

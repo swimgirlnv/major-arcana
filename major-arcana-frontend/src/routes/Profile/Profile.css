@@ -10,14 +10,19 @@
   align-items: flex-start;
   gap: 16px;
   width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
   padding: 28px clamp(20px, 5vw, 36px);
   border: var(--outline);
   border-radius: 32px;
   background: var(--paper);
   box-shadow: var(--lift);
   font-size: 1.1rem;
+}
+
+/* What's left, and what uses it up */
+.profile-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
 }
 
 .profile-panel h2 {
@@ -76,6 +81,23 @@
   gap: 16px;
 }
 
+.account-row-top > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 24px;
+  align-items: baseline;
+}
+
+/* No gap for a message that isn't there. */
+.account-row > [role='status']:empty {
+  margin-top: -14px;
+}
+
+.account-form {
+  max-width: 560px;
+}
+
 .account-row h3 {
   font-family: inherit;
   font-size: 1.1rem;
@@ -90,9 +112,10 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  justify-content: flex-end;
+  min-width: 90px;
   min-height: 44px;
 }
-
 
 .profile-panel.thanks {
   background: var(--mint);
@@ -111,6 +134,7 @@
 }
 
 .level {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,6 +160,22 @@
 
 .level h3 {
   font-size: 1.6rem;
+}
+
+/* Hangs over the top edge, like the names on the home page's cards. */
+.level-badge {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  padding: 5px 16px 6px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--gold);
+  font-family: var(--display);
+  line-height: 1.2;
+  white-space: nowrap;
+  translate: -50% 0;
+  rotate: -3deg;
 }
 
 .level :is(.groovy-button, .level-current) {
@@ -168,16 +208,29 @@
 }
 
 @media (max-width: 960px) {
+  .profile-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .level-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 640px;
-    margin: 0 auto;
+    row-gap: 36px;
   }
 }
 
 @media (max-width: 460px) {
+  .account-row-top > div {
+    display: block;
+  }
+
   .level-list {
-    gap: 14px;
+    column-gap: 14px;
+  }
+
+  .level-badge {
+    top: -16px;
+    padding: 3px 10px 4px;
+    font-size: 0.85rem;
   }
 
   .level {
