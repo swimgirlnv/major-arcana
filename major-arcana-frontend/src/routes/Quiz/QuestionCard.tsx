@@ -29,18 +29,13 @@ function Closeup({ card }: { card: number }) {
   );
 }
 
-// Such as "The Star", "Death" or "the Three of Cups".
-function inSentence(card: number): string {
-  const { name } = ALL_CARDS[card];
-  return name.includes(' of ') ? `the ${name}` : name;
-}
-
 function prompt({ kind, card }: Question): string {
   const { name } = ALL_CARDS[card];
   if (kind === 'closeup') return 'Which card is this a little piece of?';
   if (kind === 'picture') return 'Which card goes with these words?';
+  // Only here, because the name printed on the card is upside down.
   if (kind === 'reversed') return `${name} landed upside down. What does it mean now?`;
-  return `What does ${inSentence(card)} stand for?`;
+  return 'What does this card stand for?';
 }
 
 type Props = {
@@ -90,7 +85,7 @@ function QuestionCard({ question, number, onAnswer, onNext, nextLabel }: Props) 
         {kind === 'closeup' && <Closeup card={card} />}
         {kind === 'picture' && <p className="quiz-words">{info.upright}</p>}
         {(kind === 'upright' || kind === 'reversed') && (
-          <img className={`quiz-card ${kind}`} src={info.image} alt="" />
+          <img className={`quiz-card ${kind}`} src={info.image} alt={info.name} />
         )}
         <ul className={`quiz-options ${kind === 'picture' ? 'pictures' : ''}`}>
           {options.map((option) => (
@@ -112,7 +107,7 @@ function QuestionCard({ question, number, onAnswer, onNext, nextLabel }: Props) 
             {kind === 'closeup' && <img src={smallPicture(card)} alt="" />}
             <div>
               <h3 ref={verdict} tabIndex={-1}>
-                {picked === card ? CHEERS[number % CHEERS.length] : `Not quite. It's ${inSentence(card)}.`}
+                {picked === card ? CHEERS[number % CHEERS.length] : `Not quite. ${kind === 'closeup' || kind === 'picture' ? `It's ${info.name}.` : "Here's what it means."}`}
               </h3>
               {CARD_NOTES[card] && <p>{CARD_NOTES[card]}</p>}
               <p><b>Upright:</b> {info.upright}</p>
