@@ -26,6 +26,10 @@ export type NewEntry = {
   // Look up the rest of a card in cards.ts by its id.
   cards: { id: number; reversed: boolean }[];
   reading: string;
+  // Both are missing on older readings. The question is left out when blank.
+  question?: string;
+  // A key of READERS in readers.ts.
+  reader?: string;
 };
 
 export type JournalEntry = NewEntry & {

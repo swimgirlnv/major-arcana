@@ -50,6 +50,7 @@ function Journal() {
               <div className="tile-text">
                 <h2>{entry.title}</h2>
                 <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
+                {entry.question && <p className="journal-asked">"{entry.question}"</p>}
                 <p className="journal-preview">{entry.notes || entry.reading}</p>
               </div>
             </Link>

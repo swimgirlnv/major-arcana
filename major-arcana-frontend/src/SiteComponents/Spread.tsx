@@ -6,6 +6,8 @@ import { Button, Card, CardBody } from '@chakra-ui/react';
 import { ArrowBackIcon } from '@chakra-ui/icons';
 import { functions } from '../../firebase';
 import { DrawnCard } from '../cards';
+import { DEFAULT_READER, ReaderKey, READERS } from '../readers';
+import AskReader from './AskReader';
 import FlipCardPrompt from './FlipCardPrompt';
 import SaveReading from './SaveReading';
 import ShuffleRitual from './ShuffleRitual';
@@ -23,7 +25,14 @@ type Props = {
   positions: string[];
 }
 
-const getReading = httpsCallable<{ spread: string; cards: { id: number; reversed: boolean }[] }, { reading: string }>(
+type ReadingRequest = {
+  spread: string;
+  cards: { id: number; reversed: boolean }[];
+  question?: string;
+  reader: ReaderKey;
+};
+
+const getReading = httpsCallable<ReadingRequest, { reading: string }>(
   functions,
   'getReading',
   { timeout: 120_000 },
@@ -38,9 +47,12 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
   const [cards, setCards] = useState<DrawnCard[]>([]);
   const cardsRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
+  const [question, setQuestion] = useState('');
+  const [reader, setReader] = useState<ReaderKey>(DEFAULT_READER);
   const [reading, setReading] = useState('');
   const [status, setStatus] = useState<'ready' | 'loading' | 'done'>('ready');
 
+  const asked = { reader, ...(question.trim() && { question: question.trim() }) };
   const allRevealed = revealed.length === positions.length;
 
   // The cards take the shuffle table's place, so bring them into view.
@@ -55,9 +67,9 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
 
   const handleReading = async () => {
     setStatus('loading');
-    setReading('Waiting on the spirits...');
+    setReading(`${READERS[reader].name} is looking at your cards...`);
     try {
-      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })) });
+      const result = await getReading({ spread, cards: cards.map(({ id, reversed }) => ({ id, reversed })), ...asked });
       setReading(result.data.reading);
       setStatus('done');
     } catch (error) {
@@ -83,6 +95,13 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
           <FlipCardPrompt />
         </div>
       </div>
+      <AskReader
+        question={question}
+        onQuestion={setQuestion}
+        reader={reader}
+        onReader={setReader}
+        disabled={status !== 'ready'}
+      />
       {!cards.length ? (
         <ShuffleRitual positions={positions} onDeal={setCards} />
       ) : (
@@ -115,6 +134,7 @@ function Spread({ spread, title, description, heroClassName, backTo, positions }
                 positions,
                 cards: cards.map(({ id, reversed }) => ({ id, reversed })),
                 reading,
+                ...asked,
               }}
             />
           )}
