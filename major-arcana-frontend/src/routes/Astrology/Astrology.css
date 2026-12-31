@@ -1,0 +1,196 @@
+/* The birth details form */
+.stars-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 5vw, 40px) 36px;
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--bark);
+}
+
+.stars-form h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.stars-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+}
+
+.stars-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.stars-field label span {
+  font-weight: 400;
+}
+
+.stars-field input,
+.stars-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--bark);
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.stars-field input::placeholder {
+  color: #76625f;
+}
+
+.stars-field p {
+  margin-top: 6px;
+}
+
+.stars-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.stars-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--blue);
+}
+
+.place-matches {
+  margin-top: 8px;
+  overflow: hidden;
+  border: 2px solid var(--bark);
+  border-radius: 14px;
+  list-style: none;
+}
+
+.place-matches button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  text-align: left;
+}
+
+.place-matches button:is(:hover, :focus-visible) {
+  background: var(--mint);
+}
+
+.place-matches button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The horoscope */
+.horoscope {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto 64px;
+}
+
+.horoscope .section-title {
+  margin-bottom: 20px;
+}
+
+.horoscope .groovy-button {
+  margin-top: 24px;
+}
+
+.horoscope-date {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* The chart */
+.chart-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: center;
+  gap: 40px;
+}
+
+.chart-wheel {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.chart-wheel text {
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.wheel-sign {
+  stroke: var(--bark);
+  stroke-width: 3;
+}
+
+.wheel-sign.fire { fill: var(--orange); }
+.wheel-sign.earth { fill: var(--mint); }
+.wheel-sign.air { fill: var(--gold); }
+.wheel-sign.water { fill: var(--turquoise); }
+
+.wheel-sign-glyph { font-size: 26px; }
+.wheel-planet-glyph { font-size: 20px; }
+
+.wheel-planet {
+  fill: var(--paper);
+  stroke: var(--bark);
+  stroke-width: 2;
+}
+
+.wheel-line {
+  stroke: var(--bark);
+  stroke-width: 1.5;
+}
+
+.wheel-rising {
+  stroke: var(--blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.wheel-sun { fill: var(--gold); }
+.wheel-sun.middle { fill: var(--peach); }
+.wheel-sun.inner { fill: var(--orange); }
+
+.placements {
+  list-style: none;
+}
+
+.placements li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--mint);
+}
+
+.placements li:last-child {
+  border-bottom: 0;
+}
+
+.chart-note {
+  margin-top: 20px;
+}
+
+.stars-manage {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.stars-manage .journal-delete {
+  margin-top: 20px;
+}

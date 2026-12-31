@@ -48,3 +48,13 @@ On `/photo`, people take a picture of a spread they laid out themselves. `readSp
 ## The card of the day
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
+
+## Birth charts and horoscopes
+
+The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astrology`, which only that person can reach. The site works out the chart in the browser (`major-arcana-frontend/src/astrology.ts`, with the astronomy-engine package) and sends the backend only the names of signs, planets and the angles between them. Birth dates, times and places never go to Claude.
+
+`getHoroscope` writes one horoscope a day for each person, saved at `users/{uid}/horoscopes/{date}`. It counts toward the same daily limits as readings.
+
+The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
+
+To publish this, deploy the functions and Firestore rules before the site.

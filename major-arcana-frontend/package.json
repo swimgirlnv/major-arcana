@@ -17,6 +17,7 @@
     "@fontsource-variable/dm-sans": "^6.0.2",
     "@fontsource/shrikhand": "^6.0.0",
     "@react-oauth/google": "^0.12.1",
+    "astronomy-engine": "^2.1.19",
     "axios": "^1.7.7",
     "chakra": "^0.0.3",
     "firebase": "^10.14.1",

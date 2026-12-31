@@ -1,6 +1,7 @@
 import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
+import { getReadingSigns, ReadingSigns } from './profile';
 import type { ReaderKey } from './readers';
 
 type ReadingRequest = {
@@ -12,11 +13,17 @@ type ReadingRequest = {
   reader: ReaderKey;
 };
 
-export const getReading = httpsCallable<ReadingRequest, { reading: string }>(
+const callGetReading = httpsCallable<ReadingRequest & { astrology?: ReadingSigns }, { reading: string }>(
   functions,
   'getReading',
   { timeout: 120_000 },
 );
+
+// Adds the person's signs, if their profile allows it.
+export async function getReading(request: ReadingRequest) {
+  const astrology = await getReadingSigns();
+  return callGetReading({ ...request, ...(astrology && { astrology }) });
+}
 
 export type PhotoCard = { id: number; reversed: boolean; position: string };
 
