@@ -43,6 +43,7 @@ a.journal-tile .tile-art img.reversed,
   font-weight: 700;
 }
 
+.tile-text .journal-asked,
 .tile-text .journal-preview {
   display: -webkit-box;
   overflow: hidden;
