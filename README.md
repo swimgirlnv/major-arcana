@@ -54,3 +54,7 @@ The My Stars page keeps birth details in Firestore at `users/{uid}/profile/astro
 The birthplace list, `major-arcana-frontend/public/cities.json`, was made from the city-timezones package (MIT).
 
 To publish this, deploy the functions and Firestore rules before the site.
+
+## Card art
+
+The painted cards are in `major-arcana-frontend/src/assets/cards`, with the border, number and name already on them. To change a painting or add one, run `node scripts/frame-cards.mjs <folder of paintings>` from `major-arcana-frontend`; the script explains the file names. Each minor arcana suit shares one painting. The moon paintings are in `src/assets/moon`.
