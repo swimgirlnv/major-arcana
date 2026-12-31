@@ -1,20 +1,28 @@
 import { initializeApp } from "firebase-admin/app";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { describeSigns } from "./astrology";
-import { anthropicApiKey, askClaude, countReading } from "./claude";
 import { CARDS } from "./cards";
-import { SPREADS } from "./spreads";
+import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { parseQuestion, parseReader, QUESTION_RULES, questionLine, Reader, readerVoice } from "./readers";
+import { parsePhotoSpread, PHOTO_SPREAD, SPREADS } from "./spreads";
+
+export { getHoroscope } from "./horoscope";
+export { readSpreadPhoto } from "./photo";
 
 initializeApp();
 
-export { getHoroscope } from "./horoscope";
+function systemPrompt(reader: Reader): string {
+  return `You give tarot readings on Major Arcana, a warm and playful tarot website.
+${readerVoice(reader)}
 
-const SYSTEM_PROMPT = `You are the tarot reader for Major Arcana, a warm and playful tarot website.
 Interpret each card in its position, then close with how the cards fit together.
-Speak directly to the reader as "you". Each card is upright or reversed, and its keywords fit the way it landed.
+Speak directly to the person as "you". Each card is upright or reversed, and its keywords fit the way it landed.
 When a card is reversed, say so and read it by its reversed meaning, as a nudge rather than bad luck.
 Write 150 to 250 words of plain text in short paragraphs, with no headings, lists or Markdown.
-Offer reflection, not certainty, and don't give medical, legal or financial instructions.`;
+Offer reflection, not certainty, and don't give medical, legal or financial instructions.
+
+${QUESTION_RULES}`;
+}
 
 type DrawnCard = { id: number; reversed: boolean };
 
@@ -23,12 +31,14 @@ function isDrawnCard(card: unknown): card is DrawnCard {
   return typeof id === "number" && Object.hasOwn(CARDS, id) && typeof reversed === "boolean";
 }
 
-function parseRequest(data: unknown): string {
-  const { spread: key, cards, astrology } = (data ?? {}) as Record<string, unknown>;
+function parseRequest(data: unknown): { system: string; prompt: string } {
+  const { spread: key, cards, positions, question, reader, astrology } = (data ?? {}) as Record<string, unknown>;
   const spread =
-    typeof key === "string" && Object.hasOwn(SPREADS, key)
-      ? SPREADS[key]
-      : undefined;
+    key === PHOTO_SPREAD
+      ? parsePhotoSpread(positions)
+      : typeof key === "string" && Object.hasOwn(SPREADS, key)
+        ? SPREADS[key]
+        : undefined;
   if (
     !spread ||
     !Array.isArray(cards) ||
@@ -44,9 +54,15 @@ function parseRequest(data: unknown): string {
     const drawn = reversed ? `reversed (${reverse})` : `upright (${upright})`;
     return `The card representing ${position} is ${name}, ${drawn}.`;
   });
-  // Sent only when the person asked for it in their profile.
+  if (cards.length > 5) {
+    lines.push(`With ${cards.length} cards, you may use up to 450 words.`);
+  }
+  // Sent only when the person allows it in their profile.
   if (astrology !== undefined) lines.push(describeSigns(astrology));
-  return [spread.request, ...lines].join("\n");
+  return {
+    system: systemPrompt(parseReader(reader)),
+    prompt: [spread.request, ...lines, questionLine(parseQuestion(question))].join("\n").trim(),
+  };
 }
 
 export const getReading = onCall(
@@ -55,10 +71,8 @@ export const getReading = onCall(
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "Please log in to get a reading.");
     }
-    const prompt = parseRequest(request.data);
+    const ask = parseRequest(request.data);
     await countReading(request.auth.uid);
-
-    const reading = await askClaude({ system: SYSTEM_PROMPT, prompt });
-    return { reading };
+    return { reading: await askClaude(ask) };
   },
 );

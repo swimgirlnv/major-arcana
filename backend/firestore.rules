@@ -51,7 +51,7 @@ service cloud.firestore {
       allow create: if isOwner(uid)
         && validNotes()
         && request.resource.data.keys().hasOnly(
-          ['spread', 'title', 'positions', 'cards', 'reading', 'notes', 'createdAt'])
+          ['spread', 'title', 'positions', 'cards', 'reading', 'question', 'reader', 'notes', 'createdAt'])
         && request.resource.data.spread is string
         && request.resource.data.spread.size() <= 100
         && request.resource.data.title is string
@@ -62,6 +62,11 @@ service cloud.firestore {
         && request.resource.data.cards.size() == request.resource.data.positions.size()
         && request.resource.data.reading is string
         && request.resource.data.reading.size() <= 20000
+        // Readings saved by an older copy of the site have neither of these.
+        && request.resource.data.get('question', '') is string
+        && request.resource.data.get('question', '').size() <= 300
+        && request.resource.data.get('reader', '') is string
+        && request.resource.data.get('reader', '').size() <= 50
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(uid)
         && validNotes()

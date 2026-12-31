@@ -49,7 +49,7 @@ export function describeSigns(data: unknown): string {
     ...(moon === undefined ? [] : [`moon sign is ${oneOf(SIGNS, moon)}`]),
     ...(rising === undefined ? [] : [`rising sign is ${oneOf(SIGNS, rising)}`]),
   ];
-  return `The reader's ${signs.join(", their ")}. Let this color the reading lightly; the cards come first.`;
+  return `The person's ${signs.join(", their ")}. Let this color the reading lightly; the cards come first.`;
 }
 
 // The facts that a horoscope is written from.

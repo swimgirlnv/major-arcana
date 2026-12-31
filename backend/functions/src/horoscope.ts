@@ -4,7 +4,7 @@ import { describeSky } from "./astrology";
 import { anthropicApiKey, askClaude, countReading } from "./claude";
 
 const SYSTEM_PROMPT = `You are the astrologer for Major Arcana, a warm and playful tarot website.
-Write a personal horoscope for today from the chart facts you are given, speaking directly to the reader as "you".
+Write a personal horoscope for today from the chart facts you are given, speaking directly to the person as "you".
 Build it around the one or two strongest contacts between today's sky and their birth chart, and name the planets and signs involved in plain words.
 Use only the placements you are given. Don't mention any that are missing.
 End with one small, concrete thing to try today.

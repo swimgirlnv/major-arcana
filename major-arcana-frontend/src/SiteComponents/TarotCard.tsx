@@ -29,13 +29,20 @@ function TarotCard({ header, card, onReveal }: Props) {
   return (
     <Card maxW="sm" justifyContent='center' alignItems='center' maxWidth='301' minWidth="300">
       <CardHeader>{header}</CardHeader>
-      <div className={`card ${isFlipped ? "flip" : ""}`} onClick={onClick}>
-        <div className="front">
-          <Image className="clickable" alt="Face-down card" src={CARD_BACK} />
-        </div>
-        <div className="back">
-          <Image className={`clickable ${isRevealed && card.reversed ? "reversed" : ""}`} alt={isRevealed ? cardTitle : ""} src={isRevealed ? card.image : CARD_BACK} />
-        </div>
+      <div className={`card-stage ${isRevealed ? "revealed" : ""}`}>
+        <button
+          type="button"
+          className={`card ${isFlipped ? "flip" : ""}`}
+          aria-label={isRevealed ? cardTitle : `Turn over the card for: ${header}`}
+          onClick={onClick}
+        >
+          <span className="front">
+            <Image alt="" src={CARD_BACK} />
+          </span>
+          <span className="back">
+            <Image className={isRevealed && card.reversed ? "reversed" : ""} alt="" src={isRevealed ? card.image : CARD_BACK} />
+          </span>
+        </button>
       </div>
       <CardBody>
         {isRevealed && (
