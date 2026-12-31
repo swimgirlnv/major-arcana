@@ -14,6 +14,7 @@ export default function Footer({ onLogout, isOwner }: Props) {
       {onLogout && (
         <nav aria-label="More">
           <Link to="/spreads">All spreads</Link>
+          <Link to="/profile">Your profile</Link>
           <Link to="/astrology">My Stars</Link>
           <Link to="/journal">Journal</Link>
           <Link to="/quiz">Daily quiz</Link>

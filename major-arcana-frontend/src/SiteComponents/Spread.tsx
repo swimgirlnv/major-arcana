@@ -12,6 +12,7 @@ import { JOURNAL, nextSpread, STARS } from '../onward';
 import Onward from './Onward';
 import PageHero from './PageHero';
 import ReadingActions from './ReadingActions';
+import ReadingsLeft from './ReadingsLeft';
 import ShuffleRitual from './ShuffleRitual';
 import SurpriseMe from './SurpriseMe';
 import TarotCard from './TarotCard';
@@ -123,6 +124,7 @@ function Spread({ spread, category, children, isReady = true, match, savedTitle 
           >
             {allRevealed ? 'Get your reading!' : 'Flip every card to get your reading'}
           </Button>
+          {status === 'ready' && <ReadingsLeft />}
           <CardBody whiteSpace="pre-wrap" aria-live="polite">{reading}</CardBody>
           {status === 'done' && (
             <ReadingActions

@@ -9,6 +9,7 @@ import {
 } from 'firebase/firestore/lite';
 import { httpsCallable } from 'firebase/functions';
 import { auth, db, functions } from '../firebase';
+import { withReading } from './allowance';
 import type { Focus, Sky } from './astrology';
 
 // Stored at users/{uid}/profile/astrology. backend/firestore.rules lists the
@@ -82,7 +83,7 @@ const callGetHoroscope = httpsCallable<{ date: string; sky: Sky }, { text: strin
 );
 
 export async function askForHoroscope(date: string, sky: Sky): Promise<string> {
-  return (await callGetHoroscope({ date, sky })).data.text;
+  return (await withReading(callGetHoroscope({ date, sky }))).data.text;
 }
 
 // Undefined when the person has no profile or keeps it out of their readings.

@@ -1,5 +1,6 @@
 import { HttpsError, onCall } from "firebase-functions/v2/https";
-import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { spendReading } from "./allowance";
+import { anthropicApiKey, askClaude } from "./claude";
 import { requireMember } from "./members";
 import { parseQuestion, parseReader, questionLine, Reader, readerVoice, SAFETY_RULE } from "./readers";
 import { parseRequest } from "./reading";
@@ -69,8 +70,7 @@ export const askFollowUp = onCall(
     const turns = parseChat(chat);
     const question = parseNewQuestion(followUp);
 
-    await countReading(uid);
-    const answer = await askClaude({
+    const answer = await spendReading(uid, () => askClaude({
       system: systemPrompt(parseReader(reader)),
       history: [
         { role: "user", content: prompt },
@@ -81,7 +81,7 @@ export const askFollowUp = onCall(
         ]),
       ],
       prompt: questionLine(question),
-    });
+    }));
     return { answer: answer.slice(0, MAX_ANSWER_LENGTH) };
   },
 );

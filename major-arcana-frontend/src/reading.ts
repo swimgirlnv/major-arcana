@@ -1,6 +1,7 @@
 import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../firebase';
+import { withReading } from './allowance';
 import type { FollowUp, NewEntry } from './journal';
 import type { Match } from './match';
 import type { Moon } from './moon';
@@ -33,7 +34,7 @@ export async function getReading(request: ReadingRequest) {
   const astrology = await getReadingSigns();
   const { moonOn } = await import('./moon');
   const { phase, sign } = moonOn(new Date());
-  return callGetReading({ ...request, moon: { phase, sign }, ...(astrology && { astrology }) });
+  return withReading(callGetReading({ ...request, moon: { phase, sign }, ...(astrology && { astrology }) }));
 }
 
 type FollowUpRequest = Omit<ReadingRequest, 'reader'> & {
@@ -53,7 +54,7 @@ const callAskFollowUp = httpsCallable<FollowUpRequest, { answer: string }>(
 // Asks the reader something about a reading they gave.
 export async function askFollowUp(entry: NewEntry, chat: FollowUp[], followUp: string): Promise<string> {
   const { spread, title, positions, cards, reading, question, reader = DEFAULT_READER } = entry;
-  const { data } = await callAskFollowUp({
+  const { data } = await withReading(callAskFollowUp({
     spread,
     cards,
     positions,
@@ -64,18 +65,20 @@ export async function askFollowUp(entry: NewEntry, chat: FollowUp[], followUp: s
     reading,
     chat,
     followUp,
-  });
+  }));
   return data.answer;
 }
 
 export type PhotoCard = { id: number; reversed: boolean; position: string };
 
-// Names the cards in a JPEG, given as base64.
-export const readSpreadPhoto = httpsCallable<{ image: string }, { cards: PhotoCard[]; unreadable: number }>(
+const callReadSpreadPhoto = httpsCallable<{ image: string }, { cards: PhotoCard[]; unreadable: number }>(
   functions,
   'readSpreadPhoto',
   { timeout: 120_000 },
 );
+
+// Names the cards in a JPEG, given as base64.
+export const readSpreadPhoto = (image: string) => withReading(callReadSpreadPhoto({ image }));
 
 // These errors carry a message that the backend wrote for the person.
 const READER_ERRORS = ['functions/unauthenticated', 'functions/permission-denied', 'functions/resource-exhausted', 'functions/unavailable'];

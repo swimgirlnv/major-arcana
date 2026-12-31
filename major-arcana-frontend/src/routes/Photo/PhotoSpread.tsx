@@ -6,6 +6,7 @@ import { JOURNAL, SPREADS, STARS } from '../../onward';
 import Onward from '../../SiteComponents/Onward';
 import PageHero from '../../SiteComponents/PageHero';
 import ReadingActions from '../../SiteComponents/ReadingActions';
+import ReadingsLeft from '../../SiteComponents/ReadingsLeft';
 import FoundCards from './FoundCards';
 import { shrinkPhoto } from './shrinkPhoto';
 import '../Journal/Journal.css';
@@ -46,7 +47,7 @@ function PhotoSpread() {
     setBusy('cards');
     setProblem('');
     try {
-      const { data } = await readSpreadPhoto({ image: photo.slice(photo.indexOf(',') + 1) });
+      const { data } = await readSpreadPhoto(photo.slice(photo.indexOf(',') + 1));
       setCards(data.cards);
       setUnreadable(data.unreadable);
     } catch (error) {
@@ -132,6 +133,7 @@ function PhotoSpread() {
           </section>
         )}
 
+        {photo && !reading && !busy && <ReadingsLeft />}
         <p role="alert">{problem}</p>
 
         <div className="photo-section" aria-live="polite">

@@ -35,7 +35,9 @@ firebase functions:secrets:set ANTHROPIC_API_KEY
 firebase deploy --only functions,firestore
 ```
 
-`backend/functions/src/claude.ts` limits calls to Claude to 20 a day for each account and 200 a day in total. A reading is one call, finding the cards in a photo is another, and so is each follow-up question.
+`backend/functions/src/allowance.ts` limits calls to Claude to 20 a day for each account and 200 a day in total, starting over at midnight UTC. A reading is one call, finding the cards in a photo is another, and so are each follow-up question and the day's horoscope. If Claude doesn't answer, the person gets that one back.
+
+`getAllowance` tells the site how many are left, for the top bar, the profile page (`/profile`) and the reading buttons. Deploy the functions before the site, or the number won't show.
 
 ## Invites
 
@@ -43,7 +45,7 @@ The site is invite-only. The owner's account has an "Invite friends" page (`/inv
 
 The first link, at `settings/invite`, could be used by any number of people. It works until the owner turns it off, and people who joined with it are listed by email.
 
-Anyone can still make a Firebase account, but it can't do anything until `join` in `backend/functions/src/members.ts` marks it as a member. The functions and the Firestore rules both check for that. Every function that calls Claude must start with `requireMember`; `countReading` won't compile without the id it returns. Accounts made before `INVITES_BEGAN` become members the next time they open the site.
+Anyone can still make a Firebase account, but it can't do anything until `join` in `backend/functions/src/members.ts` marks it as a member. The functions and the Firestore rules both check for that. Every function that calls Claude must start with `requireMember`; `spendReading` won't compile without the id it returns. Accounts made before `INVITES_BEGAN` become members the next time they open the site.
 
 To say who the owner is, create `backend/functions/.env.<project id>`, which Git ignores, before deploying the functions:
 

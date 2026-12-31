@@ -42,6 +42,21 @@
   background: var(--gold);
 }
 
+.profile-link {
+  gap: 8px;
+}
+
+.left-badge {
+  min-width: 28px;
+  padding: 2px 7px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  background: var(--tangerine);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .nav-link.log-out {
   border: 2px solid var(--bark);
   padding-block: 7px;
@@ -129,6 +144,12 @@
   outline-color: var(--gold);
 }
 
+@media (max-width: 860px) {
+  .nav-link.wide-only {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .top-bar {
     gap: 0;
@@ -140,17 +161,31 @@
   }
 
   .nav-link {
-    padding-inline: clamp(4px, 2.6vw, 14px);
+    padding-inline: clamp(3px, 2.3vw, 14px);
     font-size: clamp(0.8rem, 3.9vw, 1rem);
   }
 
-  .nav-link.wide-only {
+  /* Only the number fits next to the other links. */
+  .profile-word:not(:last-child) {
     display: none;
+  }
+
+  .left-badge {
+    min-width: 34px;
+    padding-block: 4px;
   }
 }
 
 @media (max-width: 340px) {
   .top-bar-logo img {
     height: 42px;
+  }
+
+  .nav-link {
+    padding-inline: 3px;
+  }
+
+  .left-badge {
+    padding-inline: 4px;
   }
 }

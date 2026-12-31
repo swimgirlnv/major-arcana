@@ -1,7 +1,8 @@
 import * as logger from "firebase-functions/logger";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { CARDS } from "./cards";
-import { anthropicApiKey, askClaude, countReading } from "./claude";
+import { spendReading } from "./allowance";
+import { anthropicApiKey, askClaude } from "./claude";
 import { requireMember } from "./members";
 import { MAX_PHOTO_CARDS, MAX_POSITION_LENGTH } from "./spreads";
 
@@ -88,22 +89,22 @@ export const readSpreadPhoto = onCall(
   async (request): Promise<PhotoCards> => {
     const uid = requireMember(request);
     const image = parseImage(request.data);
-    await countReading(uid);
-
-    const answer = await askClaude({
-      system: SYSTEM_PROMPT,
-      prompt: [
-        { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
-        { type: "text", text: "Which cards are in this spread?" },
-      ],
-      effort: "medium",
-      schema: SCHEMA,
+    return spendReading(uid, async () => {
+      const answer = await askClaude({
+        system: SYSTEM_PROMPT,
+        prompt: [
+          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
+          { type: "text", text: "Which cards are in this spread?" },
+        ],
+        effort: "medium",
+        schema: SCHEMA,
+      });
+      try {
+        return toPhotoCards(JSON.parse(answer) as Answer);
+      } catch (error) {
+        logger.error("Unreadable answer about a photo", error);
+        throw new HttpsError("unavailable", "The spirits are quiet. Please try again.");
+      }
     });
-    try {
-      return toPhotoCards(JSON.parse(answer) as Answer);
-    } catch (error) {
-      logger.error("Unreadable answer about a photo", error);
-      throw new HttpsError("unavailable", "The spirits are quiet. Please try again.");
-    }
   },
 );
