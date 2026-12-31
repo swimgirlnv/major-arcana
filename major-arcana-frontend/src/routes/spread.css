@@ -4,33 +4,20 @@
   flex: 1;
 }
 
-.hero-container:has(.career-hero) { background: var(--turquoise); }
-.hero-container:has(.love-hero) { background: var(--peach); }
-.hero-container:has(.moon-hero) { background: var(--blue); color: var(--cream); }
-
-.moon-hero .chakra-button {
+.hero-container .chakra-button {
   color: inherit;
 }
 
-.career-hero,
-.daily-hero,
-.love-hero,
-.moon-hero {
+.spread-hero {
   max-width: 820px;
   margin: 0 auto;
 }
 
-.career-hero h1,
-.daily-hero h1,
-.love-hero h1,
-.moon-hero h1 {
+.spread-hero h1 {
   font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
-.career-hero > p,
-.daily-hero > p,
-.love-hero > p,
-.moon-hero > p {
+.spread-hero > p {
   margin: 14px 0 22px;
   font-size: 1.1rem;
   text-wrap: pretty;

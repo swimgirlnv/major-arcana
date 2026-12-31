@@ -18,6 +18,8 @@ type LooseCard = { x: number; y: number; r: number; vx: number; vy: number; vr: 
 const DECK_SIZE = CARDS.length;
 const TABLE_HEIGHT = 420;
 const SLOT = { width: 46, height: 79, gap: 10, y: 152 };
+// Used when the slots don't fit in one row, as on a phone.
+const SMALL_SLOT = { width: 38, height: 65, gap: 8 };
 
 // Where the three piles of the cut start in the deck.
 const PILE_STARTS = [0, 8, 15];
@@ -60,7 +62,17 @@ function fanned(i: number, tableWidth: number): Place {
   return { x: offset * step, y: top + row * 58 + Math.abs(offset) * 1.5, r: offset * 1.5, z: i };
 }
 
-const slotX = (slot: number, slots: number) => (slot - (slots - 1) / 2) * (SLOT.width + SLOT.gap);
+// Where each picked card goes, in one row or two.
+function slotPlace(slot: number, slots: number, tableWidth: number) {
+  if (slots * (SLOT.width + SLOT.gap) <= tableWidth) {
+    return { ...SLOT, x: (slot - (slots - 1) / 2) * (SLOT.width + SLOT.gap) };
+  }
+  const { width, height, gap } = SMALL_SLOT;
+  const columns = Math.ceil(slots / 2);
+  const row = Math.floor(slot / columns);
+  const inRow = row ? slots - columns : columns;
+  return { width, height, x: ((slot % columns) - (inRow - 1) / 2) * (width + gap), y: row ? 169 : 97 };
+}
 
 function ShuffleRitual({ positions, onDeal }: Props) {
   const [phase, setPhase] = useState<Phase>('shuffle');
@@ -279,11 +291,12 @@ function ShuffleRitual({ positions, onDeal }: Props) {
 
     const slot = picked.indexOf(i);
     if (slot === -1) return fanned(i, tableWidth);
+    const { x, y, width } = slotPlace(slot, positions.length, tableWidth);
     return {
-      x: slotX(slot, positions.length),
-      y: SLOT.y,
+      x,
+      y,
       r: 0,
-      scale: SLOT.width / cardSize(tableWidth).width,
+      scale: width / cardSize(tableWidth).width,
       z: DECK_SIZE + slot,
     };
   };
@@ -317,20 +330,25 @@ function ShuffleRitual({ positions, onDeal }: Props) {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
       >
-        {isPicking && positions.map((position, slot) => (
-          <span
-            key={position}
-            className={`ritual-slot ${slot === picked.length ? 'next' : ''}`}
-            style={{
-              width: SLOT.width,
-              height: SLOT.height,
-              transform: toTransform({ x: slotX(slot, positions.length), y: SLOT.y, r: 0 }),
-            }}
-            aria-hidden="true"
-          >
-            {slot + 1}
-          </span>
-        ))}
+        {isPicking && positions.map((position, slot) => {
+          const { x, y, width, height } = slotPlace(slot, positions.length, tableWidth);
+          return (
+            <span
+              key={position}
+              className={`ritual-slot ${slot === picked.length ? 'next' : ''}`}
+              style={{
+                top: `calc(50% - ${height / 2}px)`,
+                left: `calc(50% - ${width / 2}px)`,
+                width,
+                height,
+                transform: toTransform({ x, y, r: 0 }),
+              }}
+              aria-hidden="true"
+            >
+              {slot + 1}
+            </span>
+          );
+        })}
 
         {deck.map((_, i) => {
           const { z, ...rest } = place(i);

@@ -121,8 +121,6 @@
 
 .ritual-slot {
   position: absolute;
-  top: calc(50% - 39.5px);
-  left: calc(50% - 23px);
   display: grid;
   place-items: center;
   border: 2px dashed var(--bark);

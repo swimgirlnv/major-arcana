@@ -14,7 +14,7 @@ return (
         <h2>How to use Major Arcana</h2>
         <p>
           Major Arcana is meant to be a fun way for mystics of all levels to interact with tarot, so the first tip is to 
-          have fun and explore the different tarot spreads within the Career, Daily, and Love pages.
+          have fun and explore the different tarot spreads on the site, from a quick three cards to the big Celtic Cross.
         </p>
         <p>
           Within those spreads, you can flip the cards and then generate an AI reading, but we also encourage you to consider your own 

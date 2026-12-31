@@ -2,13 +2,12 @@ import './TopBar.css';
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { Menu, MenuButton, MenuList, MenuItem } from '@chakra-ui/react'
-
-const CATEGORIES = ['Career', 'Daily', 'Love'];
+import { CATEGORIES } from '../spreads';
 
 function TarotSpreads() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isActive = ['/photo', '/build'].includes(pathname) || CATEGORIES.some((name) => pathname.toLowerCase() === `/${name.toLowerCase()}`);
+  const isActive = ['/photo', '/build'].includes(pathname) || CATEGORIES.some(({ key }) => pathname.toLowerCase() === `/${key}`);
 
   return (
     <Menu>
@@ -16,8 +15,8 @@ function TarotSpreads() {
         Tarot Spreads <ChevronDownIcon />
       </MenuButton>
       <MenuList className="spreads-menu">
-        {CATEGORIES.map((name) => (
-          <MenuItem key={name} className={name.toLowerCase()} onClick={() => navigate(`/${name.toLowerCase()}`)}>
+        {CATEGORIES.map(({ key, name }) => (
+          <MenuItem key={key} className={key} onClick={() => navigate(`/${key}`)}>
             {name}
           </MenuItem>
         ))}

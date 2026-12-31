@@ -37,6 +37,10 @@ firebase deploy --only functions,firestore
 
 `backend/functions/src/claude.ts` limits calls to Claude to 20 a day for each account and 200 a day in total. A reading is one call, and finding the cards in a photo is another.
 
+## Add a spread
+
+The spreads and their categories are listed in `major-arcana-frontend/src/spreads.ts`, which the menu, home page, category pages and routes all read. Add the same key to `backend/functions/src/spreads.ts`, with what each card stands for in the same order. The two lists must have the same number of cards. Deploy the functions before the site, or readings for a new spread will fail.
+
 ## The journal
 
 Saved readings are in Firestore at `users/{uid}/readings/{id}`. The site reads and writes them directly, and `backend/firestore.rules` lets each person reach only their own. Deploy the rules before the site, or saving will fail.
