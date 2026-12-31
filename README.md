@@ -127,6 +127,8 @@ People can save a spread's name and what each card stands for, at `users/{uid}/s
 
 They can also publish it for every member. Published spreads are listed under "Made by members" on `/spreads`, and each has a page at `/spreads/made/{id}`. They're at `publishedSpreads/{id}`, which only `backend/functions/src/published.ts` can reach, so the site never gets the user id of who made one, or a name they chose not to show. Each person can publish up to 20. Whoever published one can take it down on its page, and so can the owner of the site for any of them. Deleting an account takes its published spreads down.
 
+A link to one of these pages gets the same link preview as a shared spread.
+
 Deploy the functions and rules before the site, or publishing will fail.
 
 ## Link previews
