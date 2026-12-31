@@ -3,6 +3,7 @@ import "./Home.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import CardOfTheDay from "./CardOfTheDay";
 import { CARD_BACK, smallPicture } from "./cards";
+import { useWaitingRequests } from "./friends";
 import { formatDate, JournalEntry, listEntries } from "./journal";
 import { getName } from "./profile";
 import DrawnCardImage from "./routes/Journal/DrawnCardImage";
@@ -20,6 +21,9 @@ const STAR_CARDS = [19, 18, 17];
 // The High Priestess, The Hermit and The Magician, for the quiz.
 const QUIZ_CARDS = [2, 9, 1];
 
+// The Empress, The Lovers and The Sun, for friends.
+const FRIEND_CARDS = [3, 6, 19];
+
 function greeting(): string {
   const hour = new Date().getHours();
   if (hour < 5) return "Up late";
@@ -29,6 +33,7 @@ function greeting(): string {
 }
 
 function Home() {
+  const waiting = useWaitingRequests();
   const [userName, setUserName] = useState("");
   // The newest saved reading, if there is one.
   const [latest, setLatest] = useState<JournalEntry>();
@@ -101,6 +106,19 @@ function Home() {
             </div>
             <div className="wander-cards" aria-hidden="true">
               {STAR_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
+            </div>
+          </Link>
+          <Link className="wander-panel wander-friends" to="/friends">
+            <div>
+              <h3>{waiting > 0 ? "Someone wants to be friends" : "Bring your friends"}</h3>
+              <p>
+                {waiting > 0
+                  ? `You have ${waiting === 1 ? "a friend request" : `${waiting} friend requests`} waiting.`
+                  : "Find people you know, see how your stars match, or do a spread together."}
+              </p>
+            </div>
+            <div className="wander-cards" aria-hidden="true">
+              {FRIEND_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
             </div>
           </Link>
           <Link className="wander-panel wander-quiz" to="/quiz">

@@ -42,7 +42,8 @@
   background: var(--gold);
 }
 
-.profile-link {
+.profile-link,
+.friends-link {
   gap: 8px;
 }
 
@@ -144,7 +145,7 @@
   outline-color: var(--gold);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 940px) {
   .nav-link.wide-only {
     display: none;
   }

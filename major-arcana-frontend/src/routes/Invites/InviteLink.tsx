@@ -1,8 +1,9 @@
 import { ReactNode, useState } from 'react';
-import { inviteLink } from '../../access';
 
 type Props = {
-  code: string;
+  link: string;
+  // Goes with the link in the phone's share menu.
+  message: string;
   title: string;
   // What to know about the link.
   children: ReactNode;
@@ -14,13 +15,12 @@ type Props = {
 };
 
 // A link that still works, with ways to send it or turn it off.
-function InviteLink({ code, title, children, warning, isNew, onOff }: Props) {
+function InviteLink({ link, message, title, children, warning, isNew, onOff }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   // Shown for copying by hand, where the browser won't do it.
   const [manual, setManual] = useState(false);
-  const link = inviteLink(code);
 
   const copy = async () => {
     try {
@@ -33,7 +33,7 @@ function InviteLink({ code, title, children, warning, isNew, onOff }: Props) {
   };
 
   // Closing the share menu is an error too, and needs no message.
-  const share = () => navigator.share({ title: 'Come join Major Arcana', url: link }).catch(console.error);
+  const share = () => navigator.share({ title: message, url: link }).catch(console.error);
 
   const turnOff = async () => {
     setBusy(true);

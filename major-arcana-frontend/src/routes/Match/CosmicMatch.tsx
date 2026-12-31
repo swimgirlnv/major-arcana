@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { birthChart } from '../../astrology';
-import { compareCharts, matchFor } from '../../match';
+import { compareSigns, findLinks, matchFor, signsOf } from '../../match';
 import { getProfile, Profile } from '../../profile';
 import Spread from '../../SiteComponents/Spread';
 import type { SpreadInfo } from '../../spreads';
@@ -15,8 +16,14 @@ import './CosmicMatch.css';
 function matchUp(profile: Profile, person: Person) {
   const yours = birthChart(profile);
   const theirs = birthChart(person);
-  const comparison = compareCharts(yours, theirs);
-  return { yours, theirs, comparison, match: matchFor(person.bond, theirs, comparison.links, profile.useInReadings) };
+  const links = findLinks(yours, theirs);
+  return {
+    yours,
+    theirs,
+    links,
+    comparison: compareSigns(signsOf(yours), signsOf(theirs)),
+    match: matchFor(person.bond, signsOf(theirs), links, profile.useInReadings),
+  };
 }
 
 function CosmicMatch({ spread, category }: { spread: SpreadInfo; category: string }) {
@@ -85,6 +92,11 @@ function CosmicMatch({ spread, category }: { spread: SpreadInfo; category: strin
             <p className="match-note">First, your own stars. We'll keep these in My Stars, so you only do this once.</p>
             <ProfileForm profile={null} onSaved={(saved) => { setProfile(saved); window.scrollTo(0, 0); }} />
           </>
+        )}
+        {profile && !isMatched && (
+          <p className="match-note">
+            Is it someone on Major Arcana? <Link className="text-link" to="/friends">Match with a friend</Link>, no birthday needed.
+          </p>
         )}
         {profile && !isMatched && (
           <PersonForm

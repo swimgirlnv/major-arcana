@@ -2,6 +2,8 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { endMembership, stripeKey } from "./billing";
+import { forgetFriend } from "./friends";
+import { forgetGroups } from "./groups";
 import { isOwner, requireMember } from "./members";
 
 // Deletes the person's account and everything they saved, for good. The site
@@ -17,6 +19,8 @@ export const deleteAccount = onCall({ secrets: [stripeKey], maxInstances: 5, tim
   }
   // First, so nobody is left paying for an account that's gone.
   await endMembership(uid);
+  await forgetFriend(uid);
+  await forgetGroups(uid);
   const db = getFirestore();
   await db.recursiveDelete(db.doc(`users/${uid}`));
   // Last, so the person can try again if something above fails.

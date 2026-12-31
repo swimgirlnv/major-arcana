@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Invites as InviteList, manageInvite, MAX_INVITE_NAME_LENGTH, Member } from '../../access';
+import { inviteLink, Invites as InviteList, manageInvite, MAX_INVITE_NAME_LENGTH, Member } from '../../access';
 import { errorText } from '../../reading';
 import PageHero from '../../SiteComponents/PageHero';
 import InviteLink from './InviteLink';
@@ -7,6 +7,8 @@ import './Invites.css';
 
 const day = (time: number) =>
   new Date(time).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+const MESSAGE = 'Come join Major Arcana';
 
 const HOW: Record<Member['via'], string> = {
   link: 'Joined',
@@ -94,7 +96,8 @@ function Invites() {
               {list.waiting.map(({ code, name: friend, createdAt }) => (
                 <InviteLink
                   key={code}
-                  code={code}
+                  link={inviteLink(code)}
+                  message={MESSAGE}
                   title={friend}
                   isNew={code === newCode}
                   warning={`${friend} won't be able to join with this link.`}
@@ -105,7 +108,8 @@ function Invites() {
               ))}
               {list.shared && (
                 <InviteLink
-                  code={list.shared.code}
+                  link={inviteLink(list.shared.code)}
+                  message={MESSAGE}
                   title="Your shared link"
                   warning="Nobody else will be able to join with this link, and you can't turn it back on. People who already joined keep their accounts."
                   onOff={() => turnOff(list.shared!.code)}

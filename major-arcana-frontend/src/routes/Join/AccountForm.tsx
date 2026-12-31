@@ -1,8 +1,9 @@
 import { FormEvent, useRef, useState } from 'react';
 import { FirebaseError } from 'firebase/app';
-import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '../../../firebase';
 import { accountProblem } from '../../account';
+import { MAX_NAME_LENGTH } from '../../profile';
 
 const MISMATCH = "That email and password don't match. Please try again.";
 const PROBLEMS = {
@@ -14,6 +15,7 @@ const PROBLEMS = {
 
 // Logs in, or makes an account. App notices either one and moves on.
 function AccountForm({ isNew = false }: { isNew?: boolean }) {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -27,7 +29,9 @@ function AccountForm({ isNew = false }: { isNew?: boolean }) {
     setProblem('');
     setNote('');
     try {
-      await (isNew ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, email, password);
+      const { user } = await (isNew ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, email, password);
+      // They can also say it later, so a failure here is no reason to stop.
+      if (isNew && name.trim()) await updateProfile(user, { displayName: name.trim() }).catch(console.error);
     } catch (error) {
       console.error(error);
       setProblem(accountProblem(error, PROBLEMS));
@@ -58,6 +62,13 @@ function AccountForm({ isNew = false }: { isNew?: boolean }) {
 
   return (
     <form className="account-form" onSubmit={handleSubmit}>
+      {isNew && (
+        <label>
+          Your name
+          <input autoComplete="name" maxLength={MAX_NAME_LENGTH} value={name} onChange={(event) => setName(event.target.value)} />
+          <small>Optional. Friends on the site can find you by it.</small>
+        </label>
+      )}
       <label>
         Email
         <input ref={emailField} type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />

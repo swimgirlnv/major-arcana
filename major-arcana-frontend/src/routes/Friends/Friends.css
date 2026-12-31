@@ -1,0 +1,382 @@
+/* Adding a friend */
+.friend-find,
+.friend-add {
+  margin-top: 72px;
+}
+
+/* The links that are waiting go beside the form. */
+@media (min-width: 861px) {
+  .friend-add:has(ul) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    gap: 18px 48px;
+  }
+
+  .friend-add > * {
+    grid-column: 1;
+  }
+
+  .friend-add > ul {
+    grid-area: 1 / 2 / span 4;
+  }
+}
+
+/* Requests, people found by name and requests that were sent */
+.friend-requests,
+.friend-name {
+  margin-bottom: 56px;
+}
+
+.friend-requests ul,
+.friend-find ul {
+  display: grid;
+}
+
+.person-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 14px 0;
+  border-top: 2px dashed var(--bark);
+}
+
+.person-row > div:first-child {
+  min-width: 0;
+}
+
+.person-row b {
+  display: block;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.friend-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.friend-search .friend-field {
+  flex: 1 1 240px;
+}
+
+.friend-find h3 {
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.friend-find + .friend-add {
+  margin-top: 32px;
+}
+
+.friend-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.friend-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.friend-fine-print {
+  font-size: 1rem;
+}
+
+.friends-message {
+  margin: 0 0 32px;
+}
+
+.friends-message:empty {
+  display: none;
+}
+
+.friends-problem {
+  margin-top: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.friends-problem:empty {
+  display: none;
+}
+
+.friends-section {
+  margin-top: 72px;
+}
+
+/* The list of friends to pick from */
+.friend-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 22px;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.friend-card.picked {
+  background: var(--mint);
+}
+
+.friend-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.friend-pick input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  accent-color: var(--blue);
+}
+
+.friend-pick span {
+  min-width: 0;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.friend-card .stars-check {
+  overflow-wrap: anywhere;
+}
+
+.friend-card .text-link {
+  min-height: 44px;
+}
+
+.friend-confirm .text-link + .text-link {
+  margin-left: 24px;
+}
+
+.friend-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 20px;
+  margin-top: 36px;
+}
+
+.friend-choices p {
+  flex-basis: 100%;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.friend-choices p:empty {
+  display: none;
+}
+
+.journal-tile h3 {
+  font-size: 1.5rem;
+}
+
+.journal-tile .group-status {
+  font-weight: 700;
+}
+
+/* Matching with a few friends at once */
+.friends-end {
+  padding-bottom: 72px;
+}
+
+.friend-matches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.friend-matches li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.friend-matches li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.friend-matches figure {
+  flex: none;
+  width: 118px;
+  text-align: center;
+}
+
+.friend-matches img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgb(63 49 48 / 0.45);
+}
+
+.friend-matches figcaption b {
+  display: none;
+}
+
+.friend-matches h2 {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+}
+
+.friend-matches .text-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.friend-bonds {
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.friend-bonds legend {
+  width: 100%;
+  text-align: center;
+}
+
+/* Choosing a spread for the group */
+.group-new .ask-reader {
+  margin-top: 40px;
+}
+
+.group-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+.group-options legend {
+  width: 100%;
+  font-family: var(--display);
+}
+
+.group-options label {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border: var(--outline);
+  border-radius: 28px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.group-options label:has(:checked) {
+  background: var(--gold);
+  box-shadow: var(--lift);
+}
+
+.group-options label:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.group-options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.group-options img {
+  flex: none;
+  width: 72px;
+  height: 124px;
+  border-radius: 6px;
+}
+
+.group-options b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* The group's table */
+.group-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 60ch;
+  margin: 28px auto 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.group-hint .text-link {
+  min-height: 44px;
+}
+
+.group-cards h2 {
+  overflow-wrap: anywhere;
+}
+
+.group-cards .mine h2 {
+  background: var(--gold);
+}
+
+.group-cards button img {
+  transition: transform 0.2s ease;
+}
+
+.group-cards button:enabled:hover img {
+  transform: translateY(-5px);
+}
+
+.group-cards button:disabled {
+  opacity: 0.75;
+}
+
+.group-card {
+  animation: group-card-turn 0.4s ease-out;
+}
+
+@keyframes group-card-turn {
+  from { transform: rotateY(90deg); }
+}
+
+.group-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.group-reading .section-title {
+  margin-bottom: 2px;
+}
+
+.group-reading .journal-panel {
+  padding-inline: var(--text-inset);
+  text-align: left;
+}

@@ -130,10 +130,8 @@ a.wander-panel:hover {
 .wander-journal { background: var(--mint); }
 .wander-stars { background: var(--blue); color: var(--cream); }
 
-.wander-quiz {
-  grid-column: 1 / -1;
-  background: var(--avocado);
-}
+.wander-friends { background: var(--peach); }
+.wander-quiz { background: var(--avocado); }
 
 .wander-deck {
   grid-column: 1 / -1;

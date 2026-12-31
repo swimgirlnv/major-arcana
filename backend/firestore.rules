@@ -38,6 +38,24 @@ service cloud.firestore {
       allow create, update: if isOwner(uid) && validProfile(request.resource.data);
     }
 
+    // Just the names of the signs, worked out by the site from the birth
+    // details. The backend shows them to friends that the person agreed to
+    // compare with. See backend/functions/src/friends.ts.
+    match /users/{uid}/profile/signs {
+      function validSign(signs, key) {
+        return signs.get(key, 'Aries') in ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
+          'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+      }
+      function validSigns(signs) {
+        return signs.keys().hasOnly(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Rising'])
+          && validSign(signs, 'Sun') && validSign(signs, 'Moon') && validSign(signs, 'Mercury')
+          && validSign(signs, 'Venus') && validSign(signs, 'Mars') && validSign(signs, 'Rising');
+      }
+
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validSigns(request.resource.data);
+    }
+
     // Written by the backend, one a day.
     match /users/{uid}/horoscopes/{date} {
       allow read, delete: if isOwner(uid);
@@ -155,7 +173,23 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // Everything else, such as readingCounts and the invites, is for the backend only.
+    // Spreads that friends do together. Everyone in one can see it, and only the
+    // backend changes it, so nobody can pick their own card.
+    match /groupSpreads/{id} {
+      allow read: if request.auth != null
+        && request.auth.token.get('member', false) == true
+        && request.auth.uid in resource.data.members;
+    }
+
+    // The site counts the requests that wait for a person. The sender can't
+    // read them, so nobody finds out that they were declined.
+    match /friendRequests/{id} {
+      allow read: if isOwner(resource.data.to)
+        && resource.data.status == 'waiting'
+        && resource.data.cancelled == false;
+    }
+
+    // Everything else, such as friends, friendLinks, readingCounts and the invites, is for the backend only.
     match /{document=**} {
       allow read, write: if false;
     }
