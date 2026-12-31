@@ -2,26 +2,31 @@ import './TopBar.css';
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { Menu, MenuButton, MenuList, MenuItem } from '@chakra-ui/react'
-import { CATEGORIES } from '../spreads';
+import { ALL_SPREADS, CATEGORIES, randomSpread, spreadPath } from '../spreads';
+
+const PAGES = ['/spreads', '/photo', '/build', ...CATEGORIES.map(({ key }) => `/${key}`), ...ALL_SPREADS.map(spreadPath)]
+  .map((path) => path.toLowerCase());
 
 function TarotSpreads() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isActive = ['/photo', '/build'].includes(pathname) || CATEGORIES.some(({ key }) => pathname.toLowerCase() === `/${key}`);
+  const isActive = PAGES.includes(pathname.toLowerCase());
 
   return (
     <Menu>
       <MenuButton className={`nav-link ${isActive ? 'active' : ''}`}>
-        Tarot Spreads <ChevronDownIcon />
+        Spreads <ChevronDownIcon />
       </MenuButton>
       <MenuList className="spreads-menu">
+        <MenuItem className="wide" onClick={() => navigate('/spreads')}>See all {ALL_SPREADS.length} spreads</MenuItem>
         {CATEGORIES.map(({ key, name }) => (
-          <MenuItem key={key} className={key} onClick={() => navigate(`/${key}`)}>
-            {name}
-          </MenuItem>
+          <MenuItem key={key} className={`kind ${key}`} onClick={() => navigate(`/${key}`)}>{name}</MenuItem>
         ))}
-        <MenuItem className="photo" onClick={() => navigate('/photo')}>Your Own Cards</MenuItem>
-        <MenuItem className="build" onClick={() => navigate('/build')}>Build Your Own</MenuItem>
+        <MenuItem className="kind surprise-item" onClick={() => navigate(spreadPath(randomSpread(pathname)), { state: { surprise: true } })}>
+          Surprise me
+        </MenuItem>
+        <MenuItem className="wide" onClick={() => navigate('/photo')}>Read a photo of my cards</MenuItem>
+        <MenuItem className="wide" onClick={() => navigate('/build')}>Build my own spread</MenuItem>
       </MenuList>
     </Menu>
   );

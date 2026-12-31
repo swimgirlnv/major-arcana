@@ -68,7 +68,7 @@
 .reader-option input {
   width: 20px;
   height: 20px;
-  margin: 12px 0 8px;
+  margin: 10px 0 8px;
   accent-color: var(--blue);
 }
 
@@ -90,8 +90,8 @@
 /* The wavy stripes, until the reader has a painted portrait */
 .reader-portrait.stripes {
   aspect-ratio: auto;
-  height: 104px;
-  background: url(../assets/stripes.svg) center bottom -2px / 180px repeat-x, var(--gold);
+  height: 76px;
+  background: url(../assets/stripes.svg) center bottom -2px / 150px repeat-x, var(--gold);
 }
 
 .cosmicGrandma .reader-portrait.stripes { background-color: var(--mint); }
@@ -129,5 +129,27 @@
   .reader-options {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+
+  .reader-option {
+    padding-bottom: 12px;
+  }
+
+  .reader-portrait.stripes {
+    height: 48px;
+    background-size: 110px, auto;
+  }
+
+  .reader-name {
+    font-size: 1.1rem;
+  }
+
+  .reader-about {
+    margin-top: 2px;
+    font-size: 0.95rem;
+  }
+
+  .ask-hint {
+    margin-bottom: 24px;
   }
 }

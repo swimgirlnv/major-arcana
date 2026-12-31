@@ -1,26 +1,24 @@
-/* The heading. .page-hero in index.css sets the band and its wave stripes. */
-.spread-page,
-.LinearDayPage {
+/* PageHero has the heading. */
+.spread-page {
   flex: 1;
 }
 
-.hero-container .chakra-button {
-  color: inherit;
+.page-hero .surprise-pick {
+  font-weight: 700;
 }
 
-.spread-hero {
-  max-width: 820px;
-  margin: 0 auto;
+.shuffle-again {
+  align-self: center;
+  min-height: 44px;
+  margin-top: 20px;
 }
 
-.spread-hero h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
+.spread-onward {
+  padding: 0 24px 72px;
 }
 
-.spread-hero > p {
-  margin: 14px 0 22px;
-  font-size: 1.1rem;
-  text-wrap: pretty;
+.spread-onward .onward {
+  margin-top: 0;
 }
 
 /* The cards */

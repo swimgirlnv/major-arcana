@@ -1,14 +1,16 @@
 import CardLibrary from './CardLibrary';
+import { spreadStop, SPREADS } from '../../onward';
+import Onward from '../../SiteComponents/Onward';
+import PageHero from '../../SiteComponents/PageHero';
 
 
 function Tips(){
 
 return (
     <div className="page">
-      <div className="page-hero tips">
-        <h1>Tips and Tricks for Understanding Tarot</h1>
+      <PageHero className="tips" title="Tips and Tricks for Understanding Tarot" cards={[1, 5, 8]}>
         <p>A guide to Major Arcana, the cards, and more resources!</p>
-      </div>
+      </PageHero>
       <div className="page-body">
       <section className="prose">
         <h2>How to use Major Arcana</h2>
@@ -28,8 +30,10 @@ return (
       </section>
       <section>
         <h2 className="section-title">Library of Cards</h2>
+        <p className="library-lead">Tap a card to find out what it's about.</p>
         <CardLibrary />
       </section>
+      <Onward title="Ready to try it?" stops={[spreadStop('pastPresentFuture'), spreadStop('celticCross'), SPREADS]} />
       {/* <section className="section">
         <h2>More Tarot Resources</h2>
         <ResourceLibrary />

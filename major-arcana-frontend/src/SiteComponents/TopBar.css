@@ -1,6 +1,8 @@
 .top-bar {
   display: flex;
-  flex-wrap: wrap;
+  position: sticky;
+  z-index: 40;
+  top: 0;
   align-items: center;
   gap: 4px 8px;
   padding: 8px clamp(12px, 3vw, 32px);
@@ -14,10 +16,17 @@
 }
 
 .top-bar-logo img {
-  height: 64px;
+  height: 60px;
+  transition: rotate 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.top-bar-logo:hover img {
+  rotate: -14deg;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 9px 16px;
   border-radius: 999px;
@@ -39,64 +48,109 @@
 }
 
 .top-bar .spreads-menu {
-  position: relative;
-  z-index: 10;
-  overflow: hidden;
-  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 350px;
+  max-width: calc(100vw - 24px);
+  padding: 16px;
   border: var(--outline);
-  border-radius: 18px;
+  border-radius: 28px;
   background: var(--paper);
-  box-shadow: 4px 4px 0 var(--bark);
+  box-shadow: var(--lift);
 }
 
 .top-bar .spreads-menu button {
-  padding: 12px 20px;
-  background: transparent;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--paper);
   font-weight: 700;
+  transition: rotate 0.15s ease;
 }
 
-.top-bar .spreads-menu .career:is(:hover, :focus) { background: var(--turquoise); }
-.top-bar .spreads-menu .daily:is(:hover, :focus) { background: var(--gold); }
-.top-bar .spreads-menu .love:is(:hover, :focus) { background: var(--peach); }
-.top-bar .spreads-menu .classics:is(:hover, :focus) { background: var(--cream); }
-.top-bar .spreads-menu .soul:is(:hover, :focus) { background: var(--mint); }
-.top-bar .spreads-menu .cosmic:is(:hover, :focus) { background: var(--blue); color: var(--cream); }
-.top-bar .spreads-menu .fun:is(:hover, :focus) { background: var(--avocado); }
-.top-bar .spreads-menu .photo:is(:hover, :focus) { background: var(--mint); }
-.top-bar .spreads-menu .build:is(:hover, :focus) { background: var(--peach); }
+.top-bar .spreads-menu button:is(:hover, :focus) {
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+  rotate: -1.5deg;
+}
+
+.top-bar .spreads-menu .wide {
+  grid-column: 1 / -1;
+}
+
+.top-bar .spreads-menu .kind {
+  padding-inline: 6px;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.top-bar .spreads-menu .career { background: var(--turquoise); }
+.top-bar .spreads-menu .daily { background: var(--gold); }
+.top-bar .spreads-menu .love { background: var(--peach); }
+.top-bar .spreads-menu .classics { background: var(--cream); }
+.top-bar .spreads-menu .soul { background: var(--mint); }
+.top-bar .spreads-menu .cosmic { background: var(--blue); color: var(--cream); }
+.top-bar .spreads-menu .fun { background: var(--avocado); }
+.top-bar .spreads-menu .surprise-item { background: var(--orange); }
 
 .footer {
-  padding: 22px;
-  border-top: var(--outline);
+  padding: 26px 22px;
   background: var(--bark);
   color: var(--cream);
   text-align: center;
 }
 
-@media (max-width: 700px) {
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8px;
+  margin-bottom: 14px;
+}
+
+.footer :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-weight: 700;
+}
+
+.footer :is(a, button):hover {
+  color: var(--gold);
+}
+
+.footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+@media (max-width: 760px) {
   .top-bar {
-    justify-content: center;
-    gap: 6px 0;
+    gap: 0;
+    padding: 6px clamp(4px, 2.4vw, 10px);
   }
 
-  /* Logo, About and Log Out share the first row, the links sit below. */
-  .top-bar-logo {
-    flex: 1 0 35%;
-    order: -2;
+  .top-bar-logo img {
+    height: 48px;
   }
 
   .nav-link {
-    padding-inline: 7px;
-    font-size: 0.9rem;
+    padding-inline: clamp(4px, 2.6vw, 14px);
+    font-size: clamp(0.8rem, 3.9vw, 1rem);
   }
 
-  .nav-link[href='/about'] {
-    order: -1;
-    margin-right: 8px;
+  .nav-link.wide-only {
+    display: none;
   }
+}
 
-  .nav-link.log-out {
-    order: -1;
-    padding-inline: 16px;
+@media (max-width: 340px) {
+  .top-bar-logo img {
+    height: 42px;
   }
 }

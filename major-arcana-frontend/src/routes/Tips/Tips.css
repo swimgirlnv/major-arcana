@@ -1,47 +1,104 @@
-.CardLibrary,
-.ResourceLibrary {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 28px;
-  margin-top: 32px;
-}
-
-.library-card .chakra-card {
-  height: 100%;
-  overflow: hidden;
-  border: var(--outline);
-  border-radius: 24px;
-  background: var(--paper);
-  color: inherit;
-  box-shadow: var(--lift);
-}
-
-.library-card .chakra-card__header {
-  padding: 14px 18px;
-  border-bottom: var(--outline);
-  background: var(--gold);
-  font-family: var(--display);
-  font-size: 1.2rem;
+.library-lead {
+  margin: -16px 0 32px;
+  font-size: 1.1rem;
   text-align: center;
 }
 
-.library-card:nth-child(4n + 2) .chakra-card__header { background: var(--turquoise); }
-.library-card:nth-child(4n + 3) .chakra-card__header { background: var(--peach); }
-.library-card:nth-child(4n + 4) .chakra-card__header { background: var(--mint); }
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 26px 22px;
+  list-style: none;
+}
 
-.library-card .chakra-card__body {
+/* Laid down by hand, so none sits quite straight. */
+.library li { rotate: -1.6deg; }
+.library li:nth-child(even) { rotate: 1.4deg; }
+.library li:nth-child(3n) { rotate: 2.2deg; }
+.library li:nth-child(5n) { rotate: -2.4deg; }
+
+.library button {
+  display: block;
+  width: 100%;
+  border-radius: 9%/5.2%;
+  box-shadow: 0 0 0 2px var(--cream), 5px 6px 0 1px rgb(74 59 58 / 0.6);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.library button:is(:hover, :focus-visible) {
+  transform: translateY(-10px) rotate(2deg) scale(1.04);
+}
+
+.library img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.library-dialog {
+  width: min(820px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--outline);
+  border-radius: 32px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.library-dialog::backdrop {
+  background: rgb(63 49 48 / 0.7);
+}
+
+.library-open {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 5vw, 48px);
+  padding: clamp(20px, 5vw, 40px);
+}
+
+.library-open > img {
   flex: none;
-  padding: 24px 24px 0;
+  width: clamp(120px, 34vw, 270px);
+  aspect-ratio: 380 / 652;
+  border-radius: 9%/5.2%;
+  box-shadow: 5px 6px 0 rgb(74 59 58 / 0.6);
+  rotate: -2deg;
+  animation: library-pick 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-.library-card img {
-  width: 160px;
-  height: 278px;
-  margin: 0 auto;
-  border-radius: 10px;
-  object-fit: fill;
+@keyframes library-pick {
+  from { rotate: 8deg; scale: 0.85; }
 }
 
-.library-card .chakra-card__footer {
-  padding: 18px 22px 24px;
+.library-open h3 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
 }
+
+.library-note {
+  margin: 12px 0 16px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.library-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .library-open {
+    flex-direction: column;
+  }
+}
+

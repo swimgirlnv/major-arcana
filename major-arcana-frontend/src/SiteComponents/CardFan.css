@@ -1,0 +1,104 @@
+.card-fan {
+  --card: clamp(118px, 13.5vw, 186px);
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+/* --i counts from the middle card, so the cards on each side lean outward. */
+.card-fan a {
+  --i: 0;
+  --lean: 6deg;
+  --drop: 9px;
+  position: relative;
+  flex: none;
+  width: var(--card);
+  margin: 0 -9px;
+  transform: translateY(calc(var(--i) * var(--i) * var(--drop))) rotate(calc(var(--i) * var(--lean)));
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: card-fan-in 0.7s cubic-bezier(0.3, 1.25, 0.5, 1) backwards;
+  animation-delay: calc((var(--i) + 3) * 55ms);
+}
+
+.card-fan a:nth-child(1) { --i: -3; }
+.card-fan a:nth-child(2) { --i: -2; }
+.card-fan a:nth-child(3) { --i: -1; }
+.card-fan a:nth-child(5) { --i: 1; }
+.card-fan a:nth-child(6) { --i: 2; }
+.card-fan a:nth-child(7) { --i: 3; }
+
+.card-fan a:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translateY(calc(var(--i) * var(--i) * var(--drop) - 30px)) rotate(calc(var(--i) * 2deg)) scale(1.06);
+}
+
+@keyframes card-fan-in {
+  from { translate: 0 110%; }
+}
+
+.card-fan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9%/5.2%;
+  box-shadow: 0 0 0 2px var(--cream), -5px 5px 0 2px rgb(74 59 58 / 0.55);
+}
+
+.card-fan-name {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  left: 50%;
+  padding: 5px 16px 6px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.career .card-fan-name { background: var(--turquoise); }
+.love .card-fan-name { background: var(--peach); }
+.daily .card-fan-name { background: var(--gold); }
+.soul .card-fan-name { background: var(--mint); }
+.cosmic .card-fan-name { background: var(--blue); color: var(--cream); }
+.fun .card-fan-name { background: var(--avocado); }
+
+/* Two smaller hands on a phone, so that every card can be seen and tapped. */
+@media (max-width: 760px) {
+  .card-fan {
+    --card: min(27vw, 150px);
+    flex-wrap: wrap;
+    max-width: calc(var(--card) * 4);
+    margin: 0 auto;
+    padding-top: 28px;
+  }
+
+  .card-fan a {
+    --lean: 5deg;
+    --drop: 8px;
+    margin: 0 -8px;
+  }
+
+  .card-fan a:nth-child(1) { --i: -1.5; }
+  .card-fan a:nth-child(2) { --i: -0.5; }
+  .card-fan a:nth-child(3) { --i: 0.5; }
+  .card-fan a:nth-child(4) { --i: 1.5; }
+  .card-fan a:nth-child(5) { --i: -1; }
+  .card-fan a:nth-child(6) { --i: 0; }
+  .card-fan a:nth-child(7) { --i: 1; }
+
+  .card-fan a:nth-child(n + 5) {
+    margin-top: -34px;
+  }
+
+  .card-fan-name {
+    top: -14px;
+    padding: 3px 10px 4px;
+    font-size: 0.95rem;
+  }
+}

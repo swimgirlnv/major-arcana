@@ -2,6 +2,9 @@ import { ChangeEvent, useRef, useState } from 'react';
 import { DEFAULT_READER, ReaderKey, READERS } from '../../readers';
 import { errorText, getReading, PhotoCard, readSpreadPhoto } from '../../reading';
 import AskReader from '../../SiteComponents/AskReader';
+import { JOURNAL, SPREADS, STARS } from '../../onward';
+import Onward from '../../SiteComponents/Onward';
+import PageHero from '../../SiteComponents/PageHero';
 import ReadingActions from '../../SiteComponents/ReadingActions';
 import FoundCards from './FoundCards';
 import { shrinkPhoto } from './shrinkPhoto';
@@ -77,10 +80,9 @@ function PhotoSpread() {
 
   return (
     <div className="page">
-      <div className="page-hero journal">
-        <h1>{TITLE}</h1>
+      <PageHero className="journal" title={TITLE} cards={[0, 21, 7]}>
         <p>Lay out your own cards, take a picture from above, and find out what they say about your question.</p>
-      </div>
+      </PageHero>
       <AskReader
         question={question}
         onQuestion={setQuestion}
@@ -141,6 +143,7 @@ function PhotoSpread() {
             </>
           )}
         </div>
+        {reading && <Onward stops={[SPREADS, JOURNAL, STARS]} />}
       </div>
     </div>
   );

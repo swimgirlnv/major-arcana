@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { QueryDocumentSnapshot } from 'firebase/firestore/lite';
 import { formatDate, JournalEntry, listEntries } from '../../journal';
+import PageHero from '../../SiteComponents/PageHero';
 import DrawnCardImage from './DrawnCardImage';
 import './Journal.css';
 
@@ -29,16 +30,15 @@ function Journal() {
 
   return (
     <div className="page">
-      <div className="page-hero journal">
-        <h1>Your Tarot Journal</h1>
+      <PageHero className="journal" title="Your Tarot Journal" cards={[2, 9, 17]}>
         <p>Look back at the readings you've saved, and write down what they meant to you.</p>
-      </div>
+      </PageHero>
       <div className="page-body">
         {status === 'ready' && entries.length === 0 && (
           <div className="journal-message">
             <h2 className="section-title">No saved readings yet</h2>
             <p>Get a reading, then choose "Save to journal" underneath it.</p>
-            <Link className="groovy-button" to="/daily">Try a daily spread</Link>
+            <Link className="groovy-button" to="/spreads">Find a spread</Link>
             <p>
               Been pulling a card of the day? <Link className="text-link" to="/journal/patterns">See your patterns</Link>
             </p>
@@ -52,7 +52,7 @@ function Journal() {
         <div className="journal-grid">
           {entries.map((entry) => (
             <Link key={entry.id} className="tile journal-tile" to={`/journal/${entry.id}`}>
-              <div className="tile-art">
+              <div className="tile-art" style={{ '--cards': entry.cards.length } as CSSProperties}>
                 {entry.cards.map((card) => <DrawnCardImage key={card.id} card={card} />)}
               </div>
               <div className="tile-text">

@@ -6,6 +6,7 @@ import { ELEMENTS } from '../../elements';
 import { listAllEntries } from '../../journal';
 import { ALL_CARDS } from '../../minorCards';
 import { closestPair, countCards, countElements, Draw, joinNames, plural } from '../../patterns';
+import PageHero from '../../SiteComponents/PageHero';
 import DrawnCardImage from './DrawnCardImage';
 import MonthPatterns from './MonthPatterns';
 import './Journal.css';
@@ -160,12 +161,15 @@ function Patterns() {
 
   return (
     <div className="page">
-      <div className="page-hero journal">
-        <h1>Your Patterns</h1>
+      <PageHero
+        className="journal"
+        title="Your Patterns"
+        cards={[10, 21, 14]}
+        before={<Link className="hero-back" to="/journal">Back to your journal</Link>}
+      >
         <p>The cards that keep finding you, and how each month has looked, from your saved readings and cards of the day.</p>
-      </div>
+      </PageHero>
       <div className="page-body">
-        <Link className="text-link" to="/journal">Back to your journal</Link>
         {!draws && (
           <div className="journal-message" aria-live="polite">
             {failed ? (
@@ -180,7 +184,7 @@ function Patterns() {
           <div className="journal-message">
             <h2 className="section-title">Your patterns start with one card</h2>
             <p>Pull your card of the day, or get a reading and save it to your journal.</p>
-            <Link className="groovy-button" to="/daily">Pull a card</Link>
+            <Link className="groovy-button" to="/">Pull a card</Link>
           </div>
         )}
         {draws && draws.length > 0 && (

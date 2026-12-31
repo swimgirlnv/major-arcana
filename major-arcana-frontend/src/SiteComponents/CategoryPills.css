@@ -1,0 +1,45 @@
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.category-pills a,
+.pill {
+  min-height: 44px;
+  padding: 7px 18px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+
+.category-pills a:hover,
+.pill:hover {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+.category-pills a.active {
+  box-shadow: 0 0 0 3px var(--bark);
+}
+
+.category-pills .career { background: var(--turquoise); }
+.category-pills .love { background: var(--peach); }
+.category-pills .daily { background: var(--gold); }
+.category-pills .classics { background: var(--cream); }
+.category-pills .soul { background: var(--mint); }
+.category-pills .cosmic { background: var(--blue); color: var(--cream); }
+.category-pills .fun { background: var(--avocado); }
+
+@media (max-width: 480px) {
+  .category-pills {
+    gap: 8px;
+  }
+
+  .category-pills a {
+    padding-inline: 14px;
+  }
+}

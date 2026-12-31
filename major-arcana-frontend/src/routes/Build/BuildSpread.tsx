@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { DEFAULT_READER, ReaderKey, READERS } from '../../readers';
 import { errorText, getReading } from '../../reading';
 import AskReader from '../../SiteComponents/AskReader';
+import { JOURNAL, SPREADS, STARS } from '../../onward';
+import Onward from '../../SiteComponents/Onward';
+import PageHero from '../../SiteComponents/PageHero';
 import ReadingActions from '../../SiteComponents/ReadingActions';
 import SpreadSpots, { Spot, spotName } from './SpreadSpots';
 import '../Journal/Journal.css';
@@ -49,10 +52,9 @@ function BuildSpread() {
 
   return (
     <div className="page">
-      <div className="page-hero build">
-        <h1>Build Your Own Spread</h1>
+      <PageHero className="build" title="Build Your Own Spread" cards={[1, 3, 4]}>
         <p>Ask your question, decide what each card stands for, then choose the cards you pulled and find out what they mean together.</p>
-      </div>
+      </PageHero>
       <div className="spread-name">
         <label htmlFor="spread-name">Name your spread</label>
         <input
@@ -96,6 +98,7 @@ function BuildSpread() {
             </>
           )}
         </div>
+        {reading && <Onward stops={[SPREADS, JOURNAL, STARS]} />}
       </div>
     </div>
   );

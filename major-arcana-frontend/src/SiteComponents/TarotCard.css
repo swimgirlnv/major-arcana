@@ -16,7 +16,7 @@
 
 /* The picked cards land one after the other. */
 .content-box.dealt {
-  scroll-margin-top: 8px;
+  scroll-margin-top: 92px;
   outline: none;
 }
 

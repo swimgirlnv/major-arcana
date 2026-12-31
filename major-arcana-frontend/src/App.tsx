@@ -9,6 +9,7 @@ import Journal from './routes/Journal/Journal';
 import Patterns from './routes/Journal/Patterns';
 import About from './routes/About/About';
 import PhotoSpread from './routes/Photo/PhotoSpread';
+import AllSpreads from './routes/Spreads/AllSpreads';
 import CategoryPage from './routes/Spreads/CategoryPage';
 import Spread from './SiteComponents/Spread';
 import { CATEGORIES, spreadPath } from './spreads';
@@ -37,15 +38,14 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div id="top-of-page">
-        {user && <TopBar onLogout={handleLogout} />}
-      </div>
+      {user && <TopBar onLogout={handleLogout} />}
       <Routes>
         {!user ? (
           <Route path="*" element={<Login />} />
         ) : (
           <>
-            <Route path="/" element={<Home onLogout={handleLogout} />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/spreads" element={<AllSpreads />} />
             {CATEGORIES.map((category) => (
               <Route key={category.key} path={`/${category.key}`} element={<CategoryPage category={category} />} />
             ))}
@@ -74,7 +74,7 @@ function App() {
         )}
       </Routes>
       <Surprise />
-      <Footer />
+      <Footer onLogout={user ? handleLogout : undefined} />
     </Router>
   );
 }

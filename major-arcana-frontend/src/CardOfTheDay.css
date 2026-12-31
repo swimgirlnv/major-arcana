@@ -1,7 +1,5 @@
 .daily-card {
   padding: clamp(32px, 5vw, 56px) 24px;
-  border-bottom: var(--outline);
-  background: var(--peach);
 }
 
 .daily-card-inner {
