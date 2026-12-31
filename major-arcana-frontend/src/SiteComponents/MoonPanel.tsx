@@ -1,17 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { moonImage, moonOn, nextFullMoon, paintMoon, PHASES } from '../moon';
+import { moonOn, nextFullMoon, paintMoon, PHASES } from '../moon';
 import './MoonPanel.css';
 
 const LAST_NIGHT = 30;
-const POKE_LINES = [
-  'Mmf. Five more minutes.',
-  'Oh, it’s you! I was just reflecting.',
-  'That tickles. I have very sensitive craters.',
-  'Awoooo! Sorry. I spend a lot of time around wolves.',
-  'You know I pull the whole ocean around, right?',
-  'I’ve seen your cards. I’m not telling.',
-];
+
+// Painted pictures, once there are any: sky.webp goes behind the section, and
+// one named after a phase in moon.ts, such as fullMoon.webp, shows on its nights.
+// See assets/moon/README.md.
+const ART = import.meta.glob<string>('../assets/moon/*.webp', { eager: true, import: 'default', query: '?url' });
+const artFor = (name: string) => ART[`../assets/moon/${name}.webp`];
+const sky = artFor('sky');
 
 function nightsAhead(nights: number): Date {
   const date = new Date();
@@ -25,54 +24,36 @@ const shortDate = (date: Date) =>
 function MoonPanel() {
   const navigate = useNavigate();
   const [night, setNight] = useState(0);
-  const [pokes, setPokes] = useState(0);
-  const [isAwake, setIsAwake] = useState(false);
-  const sleepTimer = useRef(0);
 
   const date = nightsAhead(night);
   const moon = moonOn(date);
   const { name, message } = PHASES[moon.phase];
   const when = night === 0 ? 'Tonight' : shortDate(date);
+  const picture = artFor(moon.phase);
 
   // Looking ahead changes the whole page, so put tonight back on the way out.
-  useEffect(() => () => {
-    clearTimeout(sleepTimer.current);
-    paintMoon(moonOn(new Date()));
-  }, []);
+  useEffect(() => () => paintMoon(moonOn(new Date())), []);
 
   const showNight = (nights: number) => {
     setNight(nights);
     paintMoon(moonOn(nightsAhead(nights)));
   };
 
-  const poke = () => {
-    setPokes(pokes + 1);
-    setIsAwake(true);
-    clearTimeout(sleepTimer.current);
-    sleepTimer.current = window.setTimeout(() => setIsAwake(false), 4000);
-  };
-
   return (
-    <section className="moon-panel" aria-labelledby="moon-heading">
+    <section
+      className={`moon-panel ${sky ? 'painted' : ''}`}
+      style={sky ? { backgroundImage: `url(${sky})` } : undefined}
+      aria-labelledby="moon-heading"
+    >
       <div className="moon-panel-inner">
-        <div className="moon-stage">
-          <button type="button" className={`moon ${isAwake ? 'awake' : ''}`} aria-label="Say hello to the moon" onClick={poke}>
-            <img src={moonImage(moon.angle, isAwake)} alt="" />
-          </button>
-          <p className="moon-speech" role="status">
-            {isAwake && <span>{POKE_LINES[(pokes - 1) % POKE_LINES.length]}</span>}
-          </p>
-        </div>
+        {picture && <img className="moon-picture" src={picture} alt="" />}
         <div className="moon-text">
           <p className="moon-when">{when}</p>
-          <h2 id="moon-heading">{name} in {moon.sign}</h2>
+          <h2 id="moon-heading">{name}</h2>
+          <p className="moon-sign">in {moon.sign}, {Math.round(moon.lit * 100)}% lit</p>
           <p>{message}</p>
-          <p className="moon-facts">
-            {Math.round(moon.lit * 100)}% lit
-            {moon.phase !== 'fullMoon' && <>. Next full moon: {shortDate(nextFullMoon(date))}</>}
-          </p>
           <label className="moon-slider">
-            <span>Slide through the next month</span>
+            <span>Slide through the next month and watch the tide</span>
             <input
               type="range"
               min={0}
@@ -82,6 +63,9 @@ function MoonPanel() {
               onChange={(event) => showNight(Number(event.target.value))}
             />
           </label>
+          <p className="moon-next">
+            {moon.phase === 'fullMoon' ? 'The moon is full!' : `Next full moon: ${shortDate(nextFullMoon(date))}`}
+          </p>
           <div className="moon-actions">
             <button type="button" className="groovy-button" onClick={() => navigate('/moonlight')}>
               Read by tonight’s moon

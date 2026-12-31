@@ -6,13 +6,7 @@
 
 .hero-container:has(.career-hero) { background: var(--turquoise); }
 .hero-container:has(.love-hero) { background: var(--peach); }
-.hero-container:has(.moon-hero) { background: url(../assets/stars.svg), var(--night); color: var(--cream); }
-
-/* Keeps the stars out from behind the words. */
-.moon-hero {
-  background: var(--night);
-  box-shadow: 0 0 16px 16px var(--night);
-}
+.hero-container:has(.moon-hero) { background: var(--blue); color: var(--cream); }
 
 .moon-hero .chakra-button {
   color: inherit;

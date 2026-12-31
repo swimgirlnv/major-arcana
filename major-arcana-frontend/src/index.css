@@ -9,7 +9,10 @@
   --mint: #b0e1cd;
   --turquoise: #7fcbc2;
   --blue: #275c7b;
-  --night: #24395a;
+
+  /* How tall the wavy stripes are: lowest at a new moon, highest at a full one.
+     paintMoon in moon.ts sets --moon-lit. */
+  --tide: calc(84px + 52px * var(--moon-lit, 0.5));
 
   --display: 'Shrikhand', Georgia, serif;
   --outline: 3px solid var(--bark);
@@ -90,7 +93,7 @@ h3 {
 .page-hero,
 .hero-container {
   position: relative;
-  padding: 56px 24px 164px;
+  padding: 56px 24px 156px;
   background: var(--gold);
   text-align: center;
 }
@@ -100,54 +103,10 @@ h3 {
   content: '';
   position: absolute;
   inset: auto 0 -1px;
-  height: 112px;
-  background: url(./assets/stripes.svg) repeat-x center;
+  height: var(--tide);
+  background: url(./assets/stripes.svg) repeat-x center / auto 100%;
+  transition: height 0.4s ease;
   pointer-events: none;
-}
-
-/* The real moon, coming up behind the waves. It starts at the left when it is
-   new, is in the middle when it is full, and goes down on the right.
-   paintMoon in moon.ts sets these variables. */
-.page-hero::before,
-.hero-container::before {
-  content: '';
-  position: absolute;
-  bottom: 50px;
-  left: calc(16px + (100% - 136px) * var(--moon-age, 0.5));
-  width: 104px;
-  height: 104px;
-  background: var(--moon-image) center / contain no-repeat;
-  pointer-events: none;
-}
-
-/* Night falls over the wave artwork, and stars come out, as the moon fades. */
-.home-hero,
-.login-wrap-wrapper {
-  isolation: isolate;
-}
-
-.home-hero::before,
-.home-hero::after,
-.login-wrap-wrapper::before,
-.login-wrap-wrapper::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: calc(1 - var(--moon-lit, 1));
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.home-hero::before,
-.login-wrap-wrapper::before {
-  background: #6673b8;
-  mix-blend-mode: multiply;
-}
-
-.home-hero::after,
-.login-wrap-wrapper::after {
-  background: url(./assets/stars.svg);
 }
 
 .page-hero h1 {

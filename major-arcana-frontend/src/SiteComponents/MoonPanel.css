@@ -1,7 +1,7 @@
 .moon-panel {
   position: relative;
-  padding: 48px 24px 150px;
-  background: url(../assets/stars.svg), var(--night);
+  padding: 52px 24px 172px;
+  background: var(--blue) center / cover;
   color: var(--cream);
 }
 
@@ -9,102 +9,71 @@
   content: '';
   position: absolute;
   inset: auto 0 -1px;
-  height: 112px;
-  background: url(../assets/stripes.svg) repeat-x center;
+  height: var(--tide);
+  background: url(../assets/stripes.svg) repeat-x center / auto 100%;
+  transition: height 0.4s ease;
   pointer-events: none;
 }
 
 .moon-panel-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 32px clamp(32px, 6vw, 80px);
-  max-width: 940px;
+  gap: 32px 56px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
-.moon-stage {
-  position: relative;
-  flex: none;
-}
-
-.moon {
-  display: block;
-  width: clamp(190px, 26vw, 270px);
-  border-radius: 50%;
-  /* The glow grows with the moon. */
-  box-shadow: 0 0 calc(20px + 60px * var(--moon-lit, 1)) rgb(255 230 163 / calc(0.15 + 0.5 * var(--moon-lit, 1)));
-  transition: rotate 0.3s ease;
-}
-
-.moon:hover {
-  rotate: -5deg;
-}
-
-.moon img {
-  width: 100%;
-}
-
-.moon.awake {
-  animation: moon-wobble 0.6s ease;
-}
-
-@keyframes moon-wobble {
-  20% { rotate: -9deg; }
-  50% { rotate: 7deg; }
-  80% { rotate: -3deg; }
-}
-
-.moon-speech {
-  position: absolute;
-  top: calc(100% - 26px);
-  left: 50%;
-  width: max-content;
-  max-width: 270px;
-  translate: -50% 0;
-  text-align: center;
-}
-
-.moon-speech span {
-  display: block;
-  padding: 10px 18px;
+.moon-picture {
+  width: min(100%, 360px);
   border: var(--outline);
-  border-radius: 20px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 700;
+  border-radius: 24px;
 }
 
 .moon-text {
-  max-width: 480px;
-  /* Keeps the stars out from behind the words. */
-  background: var(--night);
-  box-shadow: 0 0 16px 16px var(--night);
+  flex: 0 1 640px;
+  text-align: center;
+}
+
+/* Leaves room for the picture beside the words. */
+.moon-picture + .moon-text {
+  flex-basis: 480px;
+}
+
+/* Keeps the words readable over a painted sky. */
+.moon-panel.painted .moon-text {
+  padding: 28px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--blue);
 }
 
 .moon-when {
   color: var(--gold);
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
 .moon-text h2 {
-  margin-bottom: 12px;
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
 }
 
-.moon-text > p {
+.moon-sign {
+  margin: 8px 0 14px;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+
+.moon-text > p:not([class]) {
   font-size: 1.1rem;
-}
-
-.moon-text > .moon-facts {
-  margin-top: 10px;
-  font-size: 1rem;
-  opacity: 0.85;
+  text-wrap: balance;
 }
 
 .moon-slider {
   display: block;
-  margin: 18px 0 16px;
+  margin-top: 20px;
   font-weight: 700;
 }
 
@@ -120,20 +89,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px 22px;
+  margin-top: 18px;
 }
 
 .moon-panel :focus-visible {
   outline-color: var(--gold);
-}
-
-@media (max-width: 700px) {
-  .moon-panel-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .moon-actions {
-    justify-content: center;
-  }
 }

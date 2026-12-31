@@ -1,12 +1,10 @@
 .home-hero {
-  position: relative;
   padding: clamp(32px, 7vw, 88px) 24px;
   border-bottom: var(--outline);
   background: url(./assets/waves.webp) center / cover;
 }
 
 .home-hero-panel {
-  position: relative;
   display: flex;
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
@@ -70,12 +68,12 @@
 
 /* Holds the moon section's place while it loads. */
 .moon-loading {
-  height: 520px;
-  background: var(--night);
+  height: 490px;
+  background: var(--blue);
 }
 
 @media (max-width: 700px) {
   .moon-loading {
-    height: 800px;
+    height: 560px;
   }
 }
