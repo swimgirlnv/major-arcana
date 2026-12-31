@@ -10,7 +10,7 @@ const PAGES = ['/spreads', '/photo', '/build', ...CATEGORIES.map(({ key }) => `/
 function TarotSpreads() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isActive = PAGES.includes(pathname.toLowerCase());
+  const isActive = PAGES.includes(pathname.toLowerCase()) || pathname.startsWith('/spreads/');
 
   return (
     <Menu>

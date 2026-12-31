@@ -27,6 +27,7 @@
 .spread-tile.soul { --tile: var(--mint); }
 .spread-tile.cosmic { --tile: var(--blue); }
 .spread-tile.fun { --tile: var(--avocado); }
+.spread-tile.made { --tile: var(--peach); }
 
 .spread-tile-art {
   --w: 112px;
@@ -77,6 +78,17 @@
   font-family: var(--display);
   font-size: 1.5rem;
   line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.spread-tile-about {
+  overflow-wrap: anywhere;
+}
+
+.spread-tile-by {
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .spread-tile-count {

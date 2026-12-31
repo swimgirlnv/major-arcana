@@ -30,6 +30,7 @@
 }
 
 .ritual-prompt p {
+  overflow-wrap: anywhere;
   margin-top: 6px;
   font-size: 1.1rem;
   text-wrap: balance;
@@ -127,7 +128,6 @@
   border-radius: 6px;
   background: rgb(251 243 225 / 0.8);
   font-family: var(--display);
-  font-size: 1.3rem;
 }
 
 .ritual-slot.next {

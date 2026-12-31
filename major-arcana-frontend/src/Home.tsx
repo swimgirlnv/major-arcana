@@ -137,7 +137,7 @@ function Home() {
             </div>
             <div className="wander-buttons">
               <Link className="groovy-button" to="/photo">Take a picture</Link>
-              <Link className="groovy-button" to="/build">Build it card by card</Link>
+              <Link className="groovy-button" to="/build?cards=mine">Build it card by card</Link>
             </div>
           </section>
         </div>

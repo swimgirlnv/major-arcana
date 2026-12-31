@@ -98,3 +98,29 @@
   text-align: center;
   text-wrap: pretty;
 }
+
+/* Spreads that members published */
+.made-group {
+  scroll-margin-top: 90px;
+}
+
+.spread-group h2 strong {
+  font-weight: 400;
+  padding: 5px 22px 7px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--peach);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  rotate: -2deg;
+}
+
+.made-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  font-size: 1.1rem;
+  text-align: center;
+}

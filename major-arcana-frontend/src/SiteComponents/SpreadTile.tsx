@@ -9,12 +9,14 @@ type Props = {
   category: string;
   // A short row instead of a tall tile, for long lists.
   compact?: boolean;
+  // Who made it, for one that a member published.
+  madeBy?: string;
 };
 
 // How far apart the cards lean, so that twelve take no more room than five.
 const lean = (count: number) => Math.min(15, 64 / Math.max(1, count - 1));
 
-function SpreadTile({ spread, category, compact }: Props) {
+function SpreadTile({ spread, category, compact, madeBy }: Props) {
   const count = spread.positions.length;
   // One card for each in the spread, with the painted one in front.
   const angles = Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * lean(count));
@@ -37,7 +39,8 @@ function SpreadTile({ spread, category, compact }: Props) {
       <span className="spread-tile-text">
         <span className="spread-tile-title">{spread.title}</span>
         <span className="spread-tile-about">{spread.tile}</span>
-        <span className="spread-tile-count">{count} cards</span>
+        {madeBy && <span className="spread-tile-by">Made by {madeBy}</span>}
+        <span className="spread-tile-count">{count} {count === 1 ? 'card' : 'cards'}</span>
       </span>
     </Link>
   );

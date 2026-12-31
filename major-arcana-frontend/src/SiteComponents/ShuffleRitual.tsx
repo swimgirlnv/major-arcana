@@ -72,8 +72,12 @@ function slotPlace(slot: number, slots: number, tableWidth: number) {
   if (slots * (SLOT.width + SLOT.gap) <= tableWidth) {
     return { ...SLOT, x: (slot - (slots - 1) / 2) * (SLOT.width + SLOT.gap) };
   }
-  const { width, height, gap } = SMALL_SLOT;
   const columns = Math.ceil(slots / 2);
+  // Smaller still for a lot of cards on a phone.
+  const fit = Math.min(1, (tableWidth - 16) / (columns * (SMALL_SLOT.width + SMALL_SLOT.gap)));
+  const width = SMALL_SLOT.width * fit;
+  const height = SMALL_SLOT.height * fit;
+  const gap = SMALL_SLOT.gap * fit;
   const row = Math.floor(slot / columns);
   const inRow = row ? slots - columns : columns;
   return { width, height, x: ((slot % columns) - (inRow - 1) / 2) * (width + gap), y: row ? 169 : 97 };
@@ -347,17 +351,18 @@ function ShuffleRitual({ positions, onDeal }: Props) {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
       >
-        {isPicking && positions.map((position, slot) => {
+        {isPicking && positions.map((_, slot) => {
           const { x, y, width, height } = slotPlace(slot, positions.length, tableWidth);
           return (
             <span
-              key={position}
+              key={slot}
               className={`ritual-slot ${slot === picked.length ? 'next' : ''}`}
               style={{
                 top: `calc(50% - ${height / 2}px)`,
                 left: `calc(50% - ${width / 2}px)`,
                 width,
                 height,
+                fontSize: Math.min(20.8, width * 0.55),
                 transform: toTransform({ x, y, r: 0 }),
               }}
               aria-hidden="true"

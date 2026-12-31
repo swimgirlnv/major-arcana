@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { listPublished, PublishedSpread, toSpreadInfo } from '../../published';
 import PageHero from '../../SiteComponents/PageHero';
 import SpreadTile from '../../SiteComponents/SpreadTile';
 import SurpriseMe from '../../SiteComponents/SurpriseMe';
@@ -14,28 +15,55 @@ const SIZES = [
   { name: 'The deep end, 7 or more', min: 7, max: Infinity },
 ];
 
-function matches(spread: SpreadInfo, category: Category, words: string[]): boolean {
+function matches(spread: SpreadInfo, category: Pick<Category, 'name'>, words: string[]): boolean {
   const text = [category.name, spread.title, spread.tile, spread.description, ...spread.positions].join(' ').toLowerCase();
   return words.every((word) => text.includes(word));
 }
 
+const MADE = 'Made by members';
+
 function AllSpreads() {
   const [search, setSearch] = useState('');
   const [size, setSize] = useState(SIZES[0]);
+  // undefined while loading, null when they didn't load.
+  const [made, setMade] = useState<PublishedSpread[] | null>();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    let current = true;
+    listPublished()
+      .then((found) => current && setMade(found))
+      .catch((error) => {
+        console.error(error);
+        if (current) setMade(null);
+      });
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  // The rest of the page moves down once these are in.
+  useEffect(() => {
+    if (made && hash === '#made') document.getElementById('made')?.scrollIntoView();
+  }, [made, hash]);
 
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const fits = ({ positions }: SpreadInfo) => positions.length >= size.min && positions.length <= size.max;
+  const isFiltered = words.length > 0 || size !== SIZES[0];
   const groups = CATEGORIES.map((category) => ({
     category,
-    spreads: category.spreads.filter((spread) => (
-      spread.positions.length >= size.min && spread.positions.length <= size.max && matches(spread, category, words)
-    )),
+    spreads: category.spreads.filter((spread) => fits(spread) && matches(spread, category, words)),
   })).filter(({ spreads }) => spreads.length > 0);
-  const found = groups.reduce((sum, { spreads }) => sum + spreads.length, 0);
+  const madeShown = (made ?? [])
+    .map((spread) => ({ spread, info: toSpreadInfo(spread) }))
+    .filter(({ info }) => fits(info) && matches(info, { name: MADE }, words));
+  const found = groups.reduce((sum, { spreads }) => sum + spreads.length, madeShown.length);
 
   return (
     <div className="page">
       <PageHero className="spreads" title="Every Spread in the Deck" cards={[1, 21, 0]}>
         <p>{ALL_SPREADS.length} ways to ask the cards something. Look for a word, pick a size, or let the deck decide.</p>
+        <p><Link className="text-link" to="#made">See the ones made by members</Link></p>
       </PageHero>
       <div className="page-body">
         <div className="spread-finder">
@@ -56,7 +84,7 @@ function AllSpreads() {
           ))}
         </div>
         <p className="spread-found" role="status">
-          {(words.length > 0 || size !== SIZES[0]) && (found
+          {isFiltered && (found
             ? `${found} ${found === 1 ? 'spread' : 'spreads'} for you`
             : 'Nothing by that name. Try another word, or press "Surprise me".')}
         </p>
@@ -71,11 +99,33 @@ function AllSpreads() {
             </div>
           </section>
         ))}
+        {(!isFiltered || madeShown.length > 0) && (
+          <section id="made" className="spread-group made-group" aria-labelledby="group-made">
+            <h2 id="group-made">
+              <strong>{MADE}</strong>
+              <span>Homemade spreads that people published for everyone.</span>
+            </h2>
+            {madeShown.length > 0 && (
+              <div className="spread-grid compact">
+                {madeShown.map(({ spread, info }) => (
+                  <SpreadTile key={info.key} spread={info} category="made" compact madeBy={spread.mine ? 'you' : spread.by || 'a member'} />
+                ))}
+              </div>
+            )}
+            {!isFiltered && (
+              <div className="made-note">
+                {made === null && <p>These didn't load. Refresh the page to try again.</p>}
+                {made?.length === 0 && <p>Nobody has published one yet. Yours could be the first.</p>}
+                <Link className="groovy-button" to="/build">Build your own spread</Link>
+              </div>
+            )}
+          </section>
+        )}
         <section className="own-deck">
           <h2>Got your own deck?</h2>
           <p>
             <Link className="text-link" to="/photo">Take a picture of your cards</Link> or{' '}
-            <Link className="text-link" to="/build">build your spread card by card</Link>.
+            <Link className="text-link" to="/build?cards=mine">build your spread card by card</Link>.
           </p>
         </section>
       </div>
