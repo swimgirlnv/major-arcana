@@ -79,6 +79,10 @@ On `/build`, people name a spread, write what each card stands for, find each ca
 
 People can save a spread's name and what each card stands for, at `users/{uid}/spreads/{id}` in Firestore. Deploy the rules before the site, or saving will fail. A shared spread isn't stored for others to read: the link carries it after the `#` (`src/mySpreads.ts`), and never includes the question or cards.
 
+## Link previews
+
+Messages and other chat apps show a picture and a title under a link. Invite links, shared spreads and every other page each have their own, listed in `major-arcana-frontend/vite.config.ts`. The build writes a page for each (`index.html`, `join.html`, `build.html`) and `backend/firebase.json` picks between them, so publish both with `--only hosting`. `scripts/share-pictures.mjs` draws the pictures. Their address in `index.html` is the test site's, and works from any domain while that site is up.
+
 ## The card of the day
 
 Each pull is in Firestore at `users/{uid}/dailyPulls/{date}`, with the date in the person's own time zone. What each card says is in `major-arcana-frontend/src/dailyMessages.ts`, so it never calls Claude or uses up a reading. Deploy the rules before the site, or pulling a card will fail.
