@@ -20,6 +20,9 @@ const STAR_CARDS = [19, 18, 17];
 // The High Priestess, The Hermit and The Magician, for the quiz.
 const QUIZ_CARDS = [2, 9, 1];
 
+// The Empress, The Lovers and The Sun, for friends.
+const FRIEND_CARDS = [3, 6, 19];
+
 function greeting(): string {
   const hour = new Date().getHours();
   if (hour < 5) return "Up late";
@@ -101,6 +104,15 @@ function Home() {
             </div>
             <div className="wander-cards" aria-hidden="true">
               {STAR_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
+            </div>
+          </Link>
+          <Link className="wander-panel wander-friends" to="/friends">
+            <div>
+              <h3>Bring your friends</h3>
+              <p>See how your stars match, or do a spread where everyone turns a card.</p>
+            </div>
+            <div className="wander-cards" aria-hidden="true">
+              {FRIEND_CARDS.map((id) => <img key={id} src={smallPicture(id)} alt="" loading="lazy" />)}
             </div>
           </Link>
           <Link className="wander-panel wander-quiz" to="/quiz">

@@ -151,7 +151,7 @@ function GroupSpread() {
             <CopyLink />
           </div>
         )}
-        <ol className="journal-cards group-cards">
+        <ol className="journal-cards card-row small group-cards">
           {positions.map((position, i) => {
             const card = cards[i];
             const owner = people[i];

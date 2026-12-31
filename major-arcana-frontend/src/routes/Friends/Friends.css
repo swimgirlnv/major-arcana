@@ -1,7 +1,24 @@
 /* Adding a friend */
 .friend-add {
-  max-width: 640px;
-  margin: 72px auto 0;
+  margin-top: 72px;
+}
+
+/* The links that are waiting go beside the form. */
+@media (min-width: 861px) {
+  .friend-add:has(ul) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    gap: 18px 48px;
+  }
+
+  .friend-add > * {
+    grid-column: 1;
+  }
+
+  .friend-add > ul {
+    grid-area: 1 / 2 / span 4;
+  }
 }
 
 .friend-form {
@@ -43,14 +60,6 @@
 }
 
 /* The list of friends to pick from */
-.friend-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 350px));
-  justify-content: center;
-  gap: 24px;
-  list-style: none;
-}
-
 .friend-card {
   display: flex;
   flex-direction: column;
@@ -140,7 +149,7 @@
 .friend-matches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  gap: 28px;
+  gap: 24px;
   list-style: none;
 }
 
@@ -307,8 +316,6 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  max-width: 720px;
-  margin: 0 auto;
   text-align: center;
 }
 
@@ -317,5 +324,6 @@
 }
 
 .group-reading .journal-panel {
+  padding-inline: var(--text-inset);
   text-align: left;
 }

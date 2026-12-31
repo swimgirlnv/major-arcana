@@ -110,7 +110,7 @@ function Friends() {
         {friends.length > 0 && (
           <section>
             <h2 className="section-title">Who's in?</h2>
-            <ul className="friend-list">
+            <ul className="card-row">
               {friends.map((friend) => (
                 <FriendCard
                   key={friend.uid}
