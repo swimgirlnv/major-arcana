@@ -177,6 +177,26 @@
   box-shadow: var(--lift);
 }
 
+/* What a saved horoscope suggested, above the notes about how it went */
+.journal-try {
+  margin-bottom: 28px;
+  padding: 20px clamp(18px, 4vw, 32px) 24px;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--gold);
+  box-shadow: var(--lift);
+}
+
+.journal-try h2 {
+  font-size: 1.5rem;
+}
+
+.journal-try p {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
 textarea.journal-panel {
   flex: 1;
   min-height: 260px;

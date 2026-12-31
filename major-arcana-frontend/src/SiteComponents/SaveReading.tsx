@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NewEntry, newEntryId, saveChat, saveEntry } from '../journal';
 
-function SaveReading({ entry }: { entry: NewEntry }) {
+type Props = {
+  entry: NewEntry;
+  // For an entry that can be in the journal only once.
+  id?: string;
+  alreadySaved?: boolean;
+};
+
+function SaveReading({ entry, id: ownId, alreadySaved = false }: Props) {
   // Trying again after a failed save reuses the id, so it can't save twice.
-  const [id] = useState(newEntryId);
-  const [status, setStatus] = useState<'ready' | 'saving' | 'saved' | 'failed'>('ready');
+  const [id] = useState(() => ownId ?? newEntryId());
+  const [status, setStatus] = useState<'ready' | 'saving' | 'saved' | 'failed'>(alreadySaved ? 'saved' : 'ready');
 
   const [chatFailed, setChatFailed] = useState(false);
   // How much of the conversation is in the journal.

@@ -125,6 +125,10 @@
   margin-top: 24px;
 }
 
+.horoscope .save-reading .groovy-button {
+  margin-top: 0;
+}
+
 .horoscope-date {
   margin-bottom: 8px;
   font-weight: 700;

@@ -105,7 +105,7 @@ function Astrology() {
               </button>
               <ConfirmDelete
                 label="Delete my birth details"
-                question="Delete your birth details and horoscopes for good?"
+                question="Delete your birth details and horoscopes for good? Horoscopes you saved to your journal will stay."
                 onDelete={async () => {
                   await deleteProfile();
                   setProfile(null);

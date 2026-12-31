@@ -8,7 +8,13 @@ const STATUS_TEXT = {
   failed: "Your notes didn't save. Please try again.",
 };
 
-function Notes({ entry }: { entry: JournalEntry }) {
+type Props = {
+  entry: JournalEntry;
+  // What a horoscope suggested doing.
+  tryThis?: string;
+};
+
+function Notes({ entry, tryThis }: Props) {
   const [notes, setNotes] = useState(entry.notes);
   const [status, setStatus] = useState<keyof typeof STATUS_TEXT>('idle');
   // The last text sent. Saves run one at a time so the newest text wins.
@@ -39,6 +45,12 @@ function Notes({ entry }: { entry: JournalEntry }) {
 
   return (
     <section>
+      {tryThis && (
+        <div className="journal-try">
+          <h2>Try this</h2>
+          <p>{tryThis}</p>
+        </div>
+      )}
       <h2 className="section-title"><label htmlFor="notes">Your notes</label></h2>
       {/* Leaving the box saves too, so clicking away can't lose notes. */}
       <textarea
@@ -46,7 +58,7 @@ function Notes({ entry }: { entry: JournalEntry }) {
         className="journal-panel"
         value={notes}
         maxLength={MAX_NOTES_LENGTH}
-        placeholder="What stood out to you? How did it turn out?"
+        placeholder={tryThis ? 'Did you try it? Write down what came up.' : 'What stood out to you? How did it turn out?'}
         onChange={(event) => {
           setNotes(event.target.value);
           setStatus('idle');
