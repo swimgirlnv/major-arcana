@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ALL_CARDS } from '../../minorCards';
 import { readerName } from '../../readers';
 import { formatDate, getEntry, JournalEntry as Entry } from '../../journal';
+import MakePoster from '../../SiteComponents/MakePoster';
 import DeleteEntry from './DeleteEntry';
 import DrawnCardImage from './DrawnCardImage';
 import Notes from './Notes';
@@ -71,6 +72,9 @@ function JournalEntry() {
               <section>
                 <h2 className="section-title">{readerName(entry.reader) ? `${readerName(entry.reader)} says` : 'Your reading'}</h2>
                 <p className="journal-panel">{entry.reading}</p>
+                <div className="journal-actions">
+                  <MakePoster reading={entry} date={entry.createdAt} />
+                </div>
               </section>
               <Notes key={entry.id} entry={entry} />
             </div>

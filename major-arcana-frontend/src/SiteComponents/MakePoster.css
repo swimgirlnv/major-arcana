@@ -1,0 +1,180 @@
+.groovy-button.poster-button {
+  background: var(--turquoise);
+}
+
+/* The buttons under a fresh reading */
+.reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px 20px;
+  margin-top: 32px;
+}
+
+.reading-actions .save-reading {
+  margin-top: 0;
+}
+
+.poster-dialog {
+  width: min(920px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: left;
+}
+
+.poster-dialog::backdrop {
+  background: rgb(63 49 48 / 0.7);
+}
+
+.poster-close {
+  position: sticky;
+  z-index: 1;
+  top: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px -56px auto;
+  place-items: center;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.poster-close svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.poster-maker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+}
+
+.poster-preview {
+  display: grid;
+  width: 100%;
+  max-width: calc((100dvh - 90px) * 0.8);
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  justify-self: center;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: 12px;
+  background: var(--gold);
+  font-weight: 700;
+}
+
+.poster-preview img {
+  width: 100%;
+  height: 100%;
+}
+
+.poster-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.poster-choices h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.poster-choices legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.poster-choices p:empty {
+  display: none;
+}
+
+.poster-looks {
+  display: flex;
+  gap: 18px;
+}
+
+.poster-looks label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* The swatch is the control. The input stays for keyboards and screen readers. */
+.poster-looks input {
+  position: absolute;
+  opacity: 0;
+}
+
+.poster-swatch {
+  width: 56px;
+  height: 56px;
+  border: var(--outline);
+  border-radius: 50%;
+}
+
+.poster-looks :checked + .poster-swatch {
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 7px var(--orange);
+}
+
+.poster-looks :focus-visible + .poster-swatch {
+  outline: 3px solid var(--blue);
+  outline-offset: 8px;
+}
+
+.poster-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.poster-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--blue);
+}
+
+.poster-choices fieldset .text-link {
+  min-height: 44px;
+}
+
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.groovy-button.poster-main {
+  background: var(--orange);
+}
+
+@media (max-width: 700px) {
+  .poster-maker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 72px 20px 24px;
+  }
+
+  .poster-preview {
+    max-width: calc(62dvh * 0.8);
+  }
+}
