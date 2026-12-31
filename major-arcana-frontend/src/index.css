@@ -253,5 +253,7 @@ button.tile:hover .tile-art img:nth-child(3) { transform: rotate(26deg); }
   ::before,
   ::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
   }
 }
